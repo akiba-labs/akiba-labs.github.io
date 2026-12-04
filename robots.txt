@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://akiba-labs.github.io/sitemap.xml
