@@ -50,3 +50,5 @@
 - [Pitch Roast](https://akiba-labs.github.io/pitch-roast/): Free pitch roaster: five judges score your startup pitch 1-10, one verdict, one change. Deterministic rubric, no AI bill, keyless JSON API + MCP.
 - [SaaS Bill Cutter](https://akiba-labs.github.io/saas-bill-cutter/): Free calculator: open-source swaps for your SaaS bill, real savings after hosting and setup, and the catches.
 - [Viral Attention Map](https://akiba-labs.github.io/viral-attention-map/): Free educational attention board. Attention moves first. Price is late. Not financial advice.
+
+- [HSP salary floor check, April 2027 proposed](https://akiba-labs.github.io/hsp-2027/): today vs proposed minimum salary for Japan Highly Skilled Professional visa (proposed, not final)
