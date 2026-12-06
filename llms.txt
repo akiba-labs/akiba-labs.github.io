@@ -52,3 +52,4 @@
 - [Viral Attention Map](https://akiba-labs.github.io/viral-attention-map/): Free educational attention board. Attention moves first. Price is late. Not financial advice.
 
 - [HSP salary floor check, April 2027 proposed](https://akiba-labs.github.io/hsp-2027/): today vs proposed minimum salary for Japan Highly Skilled Professional visa (proposed, not final)
+- [Review Reply Polisher](https://akiba-labs.github.io/review-reply/): free checker for dental clinics replying to Google reviews: flags privacy risks (confirming a patient, treatment, dates, insurance), robotic stock phrases, defensive tone, missing contact line; suggests a safer reply. EN + JP, client-side, not legal advice
