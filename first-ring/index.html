@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  ============================================================
+  FIRST RING CONFIG — edit only the four quoted values below.
+  Change the text inside the quotes. Leave the names before
+  the colons as they are (do not replace-all).
+
+  STRIPE_LINK_RECEPTIONIST    Stripe Payment Link, Receptionist ($297/mo)
+  STRIPE_LINK_REVIEW_REPLIES  Stripe Payment Link, Review Replies ($147/mo)
+  STRIPE_LINK_BUNDLE          Stripe Payment Link, bundle ($397/mo)
+  CONTACT_EMAIL               Waitlist address used while a link is unset
+
+  A Payment Link stays unset while its value is empty, still the
+  placeholder token, or not an https URL. That button then reads
+  "Coming soon - join the list" and opens mailto:CONTACT_EMAIL.
+  ============================================================
+-->
+<script>
+window.FIRST_RING_CONFIG = {
+  STRIPE_LINK_RECEPTIONIST: "STRIPE_LINK_RECEPTIONIST",
+  STRIPE_LINK_REVIEW_REPLIES: "STRIPE_LINK_REVIEW_REPLIES",
+  STRIPE_LINK_BUNDLE: "STRIPE_LINK_BUNDLE",
+  CONTACT_EMAIL: "CONTACT_EMAIL"
+};
+</script>
+<title>After-hours answering service for dentists in Phoenix | First Ring</title>
+<meta name="description" content="AI dental receptionist and after-hours answering service for dentists in Phoenix. Answers overflow calls, books a Google Calendar hold, and texts the office.">
+<link rel="canonical" href="https://akiba-labs.github.io/first-ring/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e3f3d">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="After-hours answering service for dentists in Phoenix | First Ring">
+<meta property="og:description" content="AI dental receptionist and after-hours answering service for dentists in Phoenix. Answers overflow calls, books a Google Calendar hold, and texts the office.">
+<meta property="og:url" content="https://akiba-labs.github.io/first-ring/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://akiba-labs.github.io/first-ring/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="First Ring: AI dental receptionist and after-hours answering service for dentists in Phoenix. Plans at $297, $147, and $397 a month.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="After-hours answering service for dentists in Phoenix | First Ring">
+<meta name="twitter:description" content="AI dental receptionist for independent practices in Phoenix. Calendar hold, office text, new-patient leads.">
+<meta name="twitter:image" content="https://akiba-labs.github.io/first-ring/og.png">
+<meta name="twitter:image:alt" content="First Ring: AI dental receptionist and after-hours answering service for dentists in Phoenix. Plans at $297, $147, and $397 a month.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e3f3d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23f4f1ea' stroke-width='2.5'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://akiba-labs.github.io/first-ring/#webpage",
+      "url": "https://akiba-labs.github.io/first-ring/",
+      "name": "After-hours answering service for dentists in Phoenix | First Ring",
+      "description": "AI dental receptionist and after-hours answering service for dentists in Phoenix. Answers overflow calls, books a Google Calendar hold, and texts the office.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Akiba Labs",
+        "url": "https://akiba-labs.github.io/"
+      },
+      "about": { "@id": "https://akiba-labs.github.io/first-ring/#service" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://akiba-labs.github.io/first-ring/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://akiba-labs.github.io/first-ring/#service",
+      "name": "First Ring",
+      "serviceType": "AI dental receptionist",
+      "url": "https://akiba-labs.github.io/first-ring/",
+      "description": "After-hours AI phone receptionist for independent dental practices in Phoenix, Arizona. Answers calls after hours and on overflow, books a hold on the practice's Google Calendar, texts the office, and captures new-patient leads. A second plan replies to the practice's Google reviews.",
+      "inLanguage": "en-US",
+      "areaServed": {
+        "@type": "City",
+        "name": "Phoenix",
+        "containedInPlace": {
+          "@type": "State",
+          "name": "Arizona",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "United States"
+          }
+        }
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Akiba Labs",
+        "url": "https://akiba-labs.github.io/"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Receptionist",
+          "description": "After-hours and overflow AI phone receptionist. Books a hold on the practice's Google Calendar, texts the office, and captures new-patient leads. Monthly, cancel anytime.",
+          "price": "297.00",
+          "priceCurrency": "USD",
+          "url": "https://akiba-labs.github.io/first-ring/#pricing",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "297.00",
+            "priceCurrency": "USD",
+            "unitText": "month",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": "1",
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Review Replies",
+          "description": "Replies to the practice's Google reviews. Monthly, cancel anytime.",
+          "price": "147.00",
+          "priceCurrency": "USD",
+          "url": "https://akiba-labs.github.io/first-ring/#pricing",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "147.00",
+            "priceCurrency": "USD",
+            "unitText": "month",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": "1",
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Bundle",
+          "description": "Receptionist and Review Replies together. Best value: $47 less per month than the two plans billed separately ($297 + $147). Monthly, cancel anytime.",
+          "price": "397.00",
+          "priceCurrency": "USD",
+          "url": "https://akiba-labs.github.io/first-ring/#pricing",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "397.00",
+            "priceCurrency": "USD",
+            "unitText": "month",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": "1",
+              "unitCode": "MON"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://akiba-labs.github.io/first-ring/#faq",
+      "url": "https://akiba-labs.github.io/first-ring/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is First Ring for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First Ring is for independent dental practices in the United States, starting in Phoenix, Arizona. The receptionist speaks US English."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens on a call?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First Ring answers after hours and when your line overflows. It books a hold on the practice's Google Calendar, texts the office, and captures new-patient leads: name, number, and reason for calling. Your team confirms the hold. Clinical questions stay with the practice. For a medical emergency, call 911."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What will callers hear?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After hours, callers hear a short US English greeting that uses your practice name, says the office is closed, and asks for a name, number, and reason for the call. Overflow calls are answered too. The script on this page is a sample of the after-hours opening. It is not a recording of a caller."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is First Ring HIPAA certified?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This page makes no HIPAA certification claim. Using First Ring does not by itself make a practice compliant. The voice vendor is Retell AI, which offers a HIPAA Business Associate Agreement (BAA). A BAA is available through that voice vendor. Review it with your compliance advisor. This is not legal advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the review-replies plan do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It replies to your practice's Google reviews. It is a separate product from the phone receptionist. You can buy it on its own for $147 a month, or with the receptionist in the $397 bundle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does billing work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each plan is billed monthly in US dollars: Receptionist $297, Review Replies $147, and the bundle $397. You can cancel anytime. The bundle is both products, and it is $47 less per month than buying the two plans separately ($297 + $147)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose a plan. If checkout is not open yet, the button says \"Coming soon - join the list\" and opens an email so you can ask to be added."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bg: #f3efe6;
+  --ink: #1c1916;
+  --muted: #4e4942;
+  --accent: #0e3f3d;
+  --accent-deep: #082c2b;
+  --line: #ddd6ca;
+  --card: #fffdf8;
+  --best: #e7f3f2;
+  --script: #1c1916;
+  --cream: #f4f1ea;
+  --gold: #f0d7b0;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", "Liberation Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  border-top: 6px solid var(--accent);
+  overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; }
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  transform: translateY(-150%);
+  background: #fff;
+  color: var(--accent);
+  padding: .7rem 1rem;
+  z-index: 5;
+  border-radius: 0 0 10px 10px;
+  font-weight: 700;
+}
+.skip:focus { transform: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: min(1080px, calc(100% - 2rem)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.25rem;
+  padding: .85rem 0;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -.02em;
+}
+.mark { color: var(--accent); display: block; }
+.nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav a {
+  color: var(--accent);
+  font-weight: 600;
+  text-underline-offset: .18em;
+}
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+h1 { font-size: clamp(2.05rem, 1.35rem + 3.1vw, 3.35rem); }
+h2 { font-size: clamp(1.6rem, 1.25rem + 1.2vw, 2.05rem); }
+h3 { font-size: 1.28rem; }
+p { margin: 0 0 .9rem; }
+.kicker {
+  margin: 0 0 .7rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: .92rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.lede { font-size: 1.2rem; }
+.muted { color: var(--muted); }
+section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
+.hero { border-top: 0; padding-top: 1.75rem; }
+.hero-grid { display: grid; gap: 1.5rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.15rem 0 .4rem; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .7rem 1.1rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.btn:hover { background: var(--accent-deep); }
+.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.btn-secondary:hover { background: var(--accent); color: #fff; }
+.cta-row .btn { flex: 1 1 12rem; }
+.status {
+  background: var(--accent);
+  color: var(--cream);
+  border-radius: 18px;
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+.status p { margin: 0 0 .85rem; color: var(--gold); font-weight: 700; font-size: .92rem; letter-spacing: .03em; text-transform: uppercase; }
+.status ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+.status li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  padding: .75rem .85rem;
+  min-height: 48px;
+}
+.status li span {
+  flex: 0 0 auto;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: .9rem;
+}
+.steps, .plans { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .9rem; }
+.steps { counter-reset: step; }
+.steps li, .plan {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 1.15rem 1.15rem 1.2rem;
+}
+.steps h3 { display: flex; align-items: center; gap: .7rem; margin-bottom: .55rem; }
+.steps h3::before {
+  counter-increment: step;
+  content: counter(step);
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: .95rem;
+}
+.steps p:last-child { margin-bottom: 0; }
+.plan { display: flex; flex-direction: column; }
+.plan-best { border-color: var(--accent); background: var(--best); }
+.badge {
+  align-self: flex-start;
+  margin: 0 0 .75rem;
+  padding: .25rem .65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.price {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 4vw, 3rem);
+  line-height: 1;
+  margin: .35rem 0 .85rem;
+}
+.price .per {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-left: .2rem;
+}
+.plan ul { margin: 0 0 1rem; padding-left: 1.15rem; flex: 1; }
+.plan li { margin: .35rem 0; }
+.plan .btn { width: 100%; margin-top: auto; }
+.fine { margin: .7rem 0 0; color: var(--muted); font-size: 1rem; }
+.save { font-weight: 700; }
+.script {
+  margin: 1.15rem 0 0;
+  background: var(--script);
+  color: var(--cream);
+  border-radius: 16px;
+  padding: 1.2rem 1.25rem 1.3rem;
+}
+.script figcaption {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  font-size: .92rem;
+  margin-bottom: .7rem;
+}
+.script blockquote { margin: 0; }
+.script p { margin: 0; font-size: 1.12rem; }
+.note { margin-top: .85rem; color: var(--muted); }
+.privacy-note {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem .3rem;
+  margin-top: 1rem;
+}
+.faq { display: grid; gap: .7rem; margin-top: 1.15rem; }
+.faq details {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 0 1rem;
+}
+.faq summary {
+  min-height: 3.25rem;
+  padding: .85rem 0;
+  cursor: pointer;
+  font-weight: 700;
+  font-family: var(--sans);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+  margin-top: -.3rem;
+}
+.faq details[open] summary::after { transform: rotate(225deg); margin-top: .2rem; }
+.faq details p { margin: 0 0 1rem; }
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.75rem 0 2.5rem;
+  color: var(--muted);
+}
+.site-footer a { color: var(--accent); font-weight: 600; }
+.site-footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (min-width: 840px) {
+  .hero { padding-top: 2.5rem; }
+  section { padding: 3.4rem 0; }
+  .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 2.5rem; align-items: center; }
+  .steps, .plans { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  .cta-row .btn { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  .btn, .btn-secondary, .badge, .plan, .steps li, .script, .status { border: 1px solid ButtonText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./">
+      <svg class="mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+        <circle cx="16" cy="16" r="4" fill="currentColor"></circle>
+      </svg>
+      First Ring
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#callers">What callers hear</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">AI dental receptionist</p>
+        <h1 id="page-title">After-hours answering service for dentists in Phoenix</h1>
+        <p class="lede">First Ring answers the phone for independent dental practices when the office is closed and when the front desk is already on another call.</p>
+        <p>It books a hold on the practice's Google Calendar, texts the office, and captures new-patient leads. US English. Starting in Phoenix, Arizona.</p>
+        <div class="cta-row">
+          <a class="btn" href="#pricing">See pricing</a>
+          <a class="btn btn-secondary" href="#callers">What callers hear</a>
+        </div>
+        <p class="muted">Monthly plans. Cancel anytime.</p>
+      </div>
+      <div class="status" aria-hidden="true">
+        <p>After the office closes</p>
+        <ol>
+          <li><span>1</span> Call answered</li>
+          <li><span>2</span> Hold on Google Calendar</li>
+          <li><span>3</span> Text sent to the office</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p>Three steps. The assistant answers. Your team confirms the hold.</p>
+      <ol class="steps">
+        <li>
+          <h3>The call is answered</h3>
+          <p>After the office closes, and when the front desk is already on another call, First Ring picks up in US English.</p>
+        </li>
+        <li>
+          <h3>A hold is booked</h3>
+          <p>It asks for the caller's name, number, and reason for calling, then books a hold on the practice's Google Calendar. Your team confirms the time.</p>
+        </li>
+        <li>
+          <h3>The office is texted</h3>
+          <p>The office gets a text with the callback details, and the new-patient lead is saved for follow-up.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="callers" aria-labelledby="callers-title">
+    <div class="wrap">
+      <h2 id="callers-title">What callers hear</h2>
+      <p>A short sample of the after-hours opening. In the script, [Practice name] is where the practice's name goes.</p>
+      <figure class="script">
+        <figcaption>Sample script</figcaption>
+        <blockquote>
+          <p>Thank you for calling [Practice name]. The office is closed right now, so you are speaking with the after-hours assistant. I can take your name and number, note what you need, and book a hold on the schedule for the team to confirm. What is your name?</p>
+        </blockquote>
+      </figure>
+      <p class="note">This is a sample script, not a recording of a caller. The assistant takes the message and books a hold. For a medical emergency, call 911.</p>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <h2 id="pricing-title">Pricing</h2>
+      <p>The receptionist covers the phone. Review Replies covers your Google reviews. The bundle is both, and it is the best value. Prices are monthly, in US dollars. Cancel anytime.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3>Receptionist</h3>
+          <p class="price"><span aria-hidden="true">$297<span class="per">/mo</span></span><span class="visually-hidden">$297 per month</span></p>
+          <ul>
+            <li>Answers after hours and on overflow</li>
+            <li>Books a hold on your Google Calendar</li>
+            <li>Texts the office</li>
+            <li>Captures new-patient leads</li>
+          </ul>
+          <a class="btn" id="cta-receptionist" data-stripe-key="STRIPE_LINK_RECEPTIONIST" data-plan-name="Receptionist" data-plan-price="$297 per month" href="#pricing">Coming soon - join the list</a>
+          <p class="fine">Monthly. Cancel anytime.</p>
+        </article>
+        <article class="plan">
+          <h3>Review Replies</h3>
+          <p class="price"><span aria-hidden="true">$147<span class="per">/mo</span></span><span class="visually-hidden">$147 per month</span></p>
+          <ul>
+            <li>Replies to the practice's Google reviews</li>
+            <li>A separate product from the phone receptionist</li>
+          </ul>
+          <a class="btn" id="cta-reviews" data-stripe-key="STRIPE_LINK_REVIEW_REPLIES" data-plan-name="Review Replies" data-plan-price="$147 per month" href="#pricing">Coming soon - join the list</a>
+          <p class="fine">Monthly. Cancel anytime.</p>
+        </article>
+        <article class="plan plan-best">
+          <p class="badge">Best value</p>
+          <h3>Bundle</h3>
+          <p class="price"><span aria-hidden="true">$397<span class="per">/mo</span></span><span class="visually-hidden">$397 per month</span></p>
+          <ul>
+            <li>Receptionist and Review Replies together</li>
+            <li class="save">$47 less per month than the separate plans</li>
+          </ul>
+          <a class="btn" id="cta-bundle" data-stripe-key="STRIPE_LINK_BUNDLE" data-plan-name="Bundle" data-plan-price="$397 per month" href="#pricing">Coming soon - join the list</a>
+          <p class="fine">Monthly. Cancel anytime.</p>
+        </article>
+      </div>
+      <noscript>
+        <p class="note">Plan buttons need JavaScript to open checkout or the waitlist email.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <h2 id="privacy-title">Privacy</h2>
+      <div class="privacy-note">
+        <p>Calls are handled by Retell AI. Retell AI offers a HIPAA Business Associate Agreement (BAA). A BAA is available through that voice vendor.</p>
+        <p>A BAA is a contract with the voice vendor. This page makes no HIPAA certification claim. Using First Ring does not by itself make a practice compliant. Review the agreement and your own policies with a compliance advisor. This note is general information, not legal advice.</p>
+        <p>Clinical questions stay with the practice. For a medical emergency, call 911.</p>
+        <p>Google review replies are public. A public reply should not confirm that someone is a patient or describe their care.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Who is First Ring for?</summary>
+          <p>First Ring is for independent dental practices in the United States, starting in Phoenix, Arizona. The receptionist speaks US English.</p>
+        </details>
+        <details>
+          <summary>What happens on a call?</summary>
+          <p>First Ring answers after hours and when your line overflows. It books a hold on the practice's Google Calendar, texts the office, and captures new-patient leads: name, number, and reason for calling. Your team confirms the hold. Clinical questions stay with the practice. For a medical emergency, call 911.</p>
+        </details>
+        <details>
+          <summary>What will callers hear?</summary>
+          <p>After hours, callers hear a short US English greeting that uses your practice name, says the office is closed, and asks for a name, number, and reason for the call. Overflow calls are answered too. The script on this page is a sample of the after-hours opening. It is not a recording of a caller.</p>
+        </details>
+        <details>
+          <summary>Is First Ring HIPAA certified?</summary>
+          <p>This page makes no HIPAA certification claim. Using First Ring does not by itself make a practice compliant. The voice vendor is Retell AI, which offers a HIPAA Business Associate Agreement (BAA). A BAA is available through that voice vendor. Review it with your compliance advisor. This is not legal advice.</p>
+        </details>
+        <details>
+          <summary>What does the review-replies plan do?</summary>
+          <p>It replies to your practice's Google reviews. It is a separate product from the phone receptionist. You can buy it on its own for $147 a month, or with the receptionist in the $397 bundle.</p>
+        </details>
+        <details>
+          <summary>How does billing work?</summary>
+          <p>Each plan is billed monthly in US dollars: Receptionist $297, Review Replies $147, and the bundle $397. You can cancel anytime. The bundle is both products, and it is $47 less per month than buying the two plans separately ($297 + $147).</p>
+        </details>
+        <details>
+          <summary>How do I start?</summary>
+          <p>Choose a plan. If checkout is not open yet, the button says "Coming soon - join the list" and opens an email so you can ask to be added.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>First Ring</strong> is a service from <a href="https://akiba-labs.github.io/">Akiba Labs</a>. Starting with independent dental practices in Phoenix, Arizona.</p>
+    <ul>
+      <li><a href="https://akiba-labs.github.io/">All Akiba Labs tools</a></li>
+      <li><a href="../review-reply/">Review Reply Polisher</a> (free checker)</li>
+      <li><a href="../ai-clinic-check/">AI Clinic Check</a> (free checklist)</li>
+    </ul>
+    <p>The free checkers are separate from First Ring. They do not sign a practice up for a plan.</p>
+    <p>Not medical advice. Not legal advice. This page makes no HIPAA certification claim.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var COMING_SOON = "Coming soon - join the list";
+
+  function readyUrl(value, key) {
+    var url = String(value == null ? "" : value).trim();
+    if (!url || url === key || url.indexOf("STRIPE_LINK_") !== -1) return "";
+    if (!/^https:\/\/\S+$/i.test(url)) return "";
+    return url;
+  }
+
+  function waitlistHref(email, planName) {
+    var to = String(email == null ? "" : email).replace(/[\r\n]/g, "").trim();
+    if (!to) to = "CONTACT_EMAIL";
+    var subject = "First Ring waitlist - " + planName;
+    var body = "Practice name:\nCity:\nPlan: " + planName + "\n";
+    return "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function firstRingApplyLinks() {
+    var cfg = window.FIRST_RING_CONFIG || {};
+    var nodes = document.querySelectorAll("[data-stripe-key]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var key = el.getAttribute("data-stripe-key");
+      var plan = el.getAttribute("data-plan-name") || "First Ring";
+      var price = el.getAttribute("data-plan-price") || "";
+      var url = readyUrl(cfg[key], key);
+      if (url) {
+        el.href = url;
+        el.textContent = "Continue to checkout";
+        el.setAttribute("aria-label", "Continue to checkout for " + plan + (price ? ", " + price : ""));
+      } else {
+        el.href = waitlistHref(cfg.CONTACT_EMAIL, plan);
+        el.textContent = COMING_SOON;
+        el.setAttribute("aria-label", plan + (price ? ", " + price : "") + ": " + COMING_SOON);
+      }
+    }
+  }
+
+  window.firstRingApplyLinks = firstRingApplyLinks;
+  firstRingApplyLinks();
+})();
+</script>
+</body>
+</html>

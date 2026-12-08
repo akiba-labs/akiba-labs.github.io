@@ -55,3 +55,7 @@
 - [HSP salary floor check, April 2027 proposed](https://akiba-labs.github.io/hsp-2027/): today vs proposed minimum salary for Japan Highly Skilled Professional visa (proposed, not final)
 - [Review Reply Polisher](https://akiba-labs.github.io/review-reply/): free checker for dental clinics replying to Google reviews: flags privacy risks (confirming a patient, treatment, dates, insurance), robotic stock phrases, defensive tone, missing contact line; suggests a safer reply. EN + JP, client-side, not legal advice
 - [AI Clinic Check](https://akiba-labs.github.io/ai-clinic-check/): free 15-point checklist for dental clinics on the public signals maps and AI assistants draw on (Google Business Profile, Google reviews, website NAP + Dentist schema, after-hours phone); 0-100 score, top 3 fixes, copyable summary. Client-side, nothing stored, not marketing or legal advice
+
+## Services
+
+- [First Ring](https://akiba-labs.github.io/first-ring/): paid after-hours AI phone receptionist for independent dental practices, starting in Phoenix, AZ (US English). Answers after hours and on overflow, books a hold on the practice's Google Calendar, texts the office, and captures new-patient leads. A second product replies to the practice's Google reviews. Monthly, cancel anytime: Receptionist $297, Review Replies $147, bundle $397. Voice vendor Retell AI offers a HIPAA BAA; the page makes no HIPAA certification claim. Not medical or legal advice.
