@@ -55,6 +55,7 @@
 - [HSP salary floor check, April 2027 proposed](https://akiba-labs.github.io/hsp-2027/): today vs proposed minimum salary for Japan Highly Skilled Professional visa (proposed, not final)
 - [Review Reply Polisher](https://akiba-labs.github.io/review-reply/): free checker for dental clinics replying to Google reviews: flags privacy risks (confirming a patient, treatment, dates, insurance), robotic stock phrases, defensive tone, missing contact line; suggests a safer reply. EN + JP, client-side, not legal advice
 - [AI Clinic Check](https://akiba-labs.github.io/ai-clinic-check/): free 15-point checklist for dental clinics on the public signals maps and AI assistants draw on (Google Business Profile, Google reviews, website NAP + Dentist schema, after-hours phone); 0-100 score, top 3 fixes, copyable summary. Client-side, nothing stored, not marketing or legal advice
+- [Savings in Japan by Prefecture](https://akiba-labs.github.io/savings-japan/): how long would your savings last in Japan? Monthly cost (living expenses + private rent) and years/months savings last in all 47 prefectures, sortable, "lasts forever" if income covers cost. Official data: 総務省 家計調査 2025 (prefectural capitals, 二人以上の世帯; single-person ratio from 単身世帯) and 住宅・土地統計調査 2023 (民営借家 rent). JPY or USD with your own FX rate. Client-side, not financial advice
 
 ## Services
 
