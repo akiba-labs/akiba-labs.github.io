@@ -726,7 +726,7 @@ section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
 
   function waitlistHref(email, planName) {
     var to = String(email == null ? "" : email).replace(/[\r\n]/g, "").trim();
-    if (!to) to = "CONTACT_EMAIL";
+    if (!/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(to)) return "";
     var subject = "First Ring waitlist - " + planName;
     var body = "Practice name:\nCity:\nPlan: " + planName + "\n";
     return "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
@@ -746,9 +746,18 @@ section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
         el.textContent = "Continue to checkout";
         el.setAttribute("aria-label", "Continue to checkout for " + plan + (price ? ", " + price : ""));
       } else {
-        el.href = waitlistHref(cfg.CONTACT_EMAIL, plan);
-        el.textContent = COMING_SOON;
-        el.setAttribute("aria-label", plan + (price ? ", " + price : "") + ": " + COMING_SOON);
+        var wl = waitlistHref(cfg.CONTACT_EMAIL, plan);
+        if (wl) {
+          el.href = wl;
+          el.textContent = COMING_SOON;
+          el.setAttribute("aria-label", plan + (price ? ", " + price : "") + ": " + COMING_SOON);
+        } else {
+          // No real address configured yet: never open a mailto to a placeholder.
+          el.removeAttribute("href");
+          el.setAttribute("aria-disabled", "true");
+          el.textContent = "Opening soon";
+          el.setAttribute("aria-label", plan + (price ? ", " + price : "") + ": opening soon");
+        }
       }
     }
   }
