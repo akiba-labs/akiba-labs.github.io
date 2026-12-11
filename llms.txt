@@ -44,6 +44,7 @@
 
 ## Founders, creators and marketers
 
+- [Agent Outbox Check](https://akiba-labs.github.io/agent-outbox-check/): free pre-send check for an email or message an AI agent drafted: recipients not in your intended list, Bcc, 6+ recipients and reply-all/group addresses; secrets (AWS/GitHub/OpenAI/Stripe/Slack/Google keys, private keys, JWT/Bearer tokens, passwords, token links, Luhn-checked card numbers, masked); money or legal promises (refund, waive, guarantee, I agree) esp. with amounts; attachments mentioned; placeholders like [Your Name]; "As an AI" wording. Verdict DO NOT SEND YET / CHECK BEFORE SENDING / NO RED FLAGS FOUND + copyable fix list. Client-side only, nothing stored. Pattern checks, not legal or security advice.
 - [Ads Risk Check](https://akiba-labs.github.io/ads-risk-check/): Paste a Google/Meta Ads notice → HIGH/MED/LOW educational risk card. Not legal advice.
 - [AI Bottleneck Map](https://akiba-labs.github.io/ai-bottleneck-map/): Free interactive map of AI infrastructure bottlenecks. Not investment advice.
 - [Appgate Pack](https://akiba-labs.github.io/appgate-pack/): Free App Store wrapper / Guideline 4.2–4.3 precheck for Capacitor & WebView apps. Not legal advice.
