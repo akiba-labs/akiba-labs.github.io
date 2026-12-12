@@ -38,6 +38,7 @@
 - [Japan Job Loss](https://akiba-labs.github.io/japan-job-loss/): Free checker for losing a job in Japan.
 - [HSP salary floor check, April 2027 proposed](https://akiba-labs.github.io/hsp-2027/): today vs proposed minimum salary for Japan Highly Skilled Professional visa (proposed, not final)
 - [Savings in Japan by Prefecture](https://akiba-labs.github.io/savings-japan/): how long would your savings last in Japan? Monthly cost (living expenses + private rent) and years/months savings last in all 47 prefectures, sortable, "lasts forever" if income covers cost. Official data: 総務省 家計調査 2025 (prefectural capitals, 二人以上の世帯; single-person ratio from 単身世帯) and 住宅・土地統計調査 2023 (民営借家 rent). JPY or USD with your own FX rate. Client-side, not financial advice
+- [What your yen buys now vs 2015](https://akiba-labs.github.io/yen-buying-power/): enter yen (default 10,000) and see, per everyday item, the 2015 vs 2025 annual CPI index (2020=100) and “your ¥X in 2015 buys what ¥Y buys now”, sorted by the biggest rise, plus nominal vs real wages. Official 総務省 消費者物価指数 (うるち米Ａ/Ｂ, 鶏卵, 食パン, 牛乳, キャベツ, 電気代, 都市ガス代, プロパンガス, 普通運賃（ＪＲ）, 一般路線バス代, 民営家賃, 総合, 生鮮食品を除く総合) and 厚生労働省 毎月勤労統計 2025年分確報. Client-side, not financial advice
 
 ## Hotels and short-term rentals
 

@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What your yen buys now vs 2015（円の購買力）</title>
+<meta name="description" content="Free calculator: enter yen (default ¥10,000) and see how much less it buys than in 2015 for rice, eggs, bread, milk, cabbage, electricity, gas, fares and rent. Official CPI 2020=100, plus real wages. Not financial advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/yen-buying-power/">
+<meta property="og:title" content="What your yen buys now vs 2015"><meta property="og:description" content="Official Japanese CPI, 2015 vs 2025: rice, eggs, bread, milk, power, gas, fares, rent, and real wages. Free, in your browser."><meta property="og:url" content="https://akiba-labs.github.io/yen-buying-power/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/yen-buying-power/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="What your yen buys now vs 2015: free tool"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/yen-buying-power/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does “your yen in 2015 buys what ¥Y buys now” mean?","acceptedAnswer":{"@type":"Answer","text":"You type an amount of yen, default 10,000. For each item, Y = amount × (2015 annual CPI index ÷ 2025 annual CPI index), on the 2020=100 base. That is the yen you would need in 2025 to buy the quantity that the amount bought in 2015. Example: non-glutinous rice B went from 85.1 to 206.9, so ¥10,000 in 2015 buys what ¥4,113 buys now."}},{"@type":"Question","name":"Where do the price and wage numbers come from?","acceptedAnswer":{"@type":"Answer","text":"Prices are item indexes from the Statistics Bureau of Japan, 2020-base Consumer Price Index, long time-series table 品目別価格指数（1970年～最新年）, national annual averages, e-Stat statInfId 000032103938, published 23 January 2026. The 2025 all-items index is 111.9 and the index excluding fresh food is 111.2, matching the 2025 annual release. Wages are from the Ministry of Health, Labour and Welfare Monthly Labour Survey, 年平均結果の推移, 2025 calendar-year final results published 25 February 2026: nominal total cash earnings 99.1 in 2015 and 111.7 in 2025, and the real wage index deflated by CPI excluding imputed rent 101.3 in 2015 and 98.0 in 2025. Establishments with 5 or more employees, all surveyed industries, all employment types. 2020 average = 100."}},{"@type":"Question","name":"Did wages keep up with prices from 2015 to 2025?","acceptedAnswer":{"@type":"Answer","text":"On these official annual averages, all-items CPI rose from 98.2 to 111.9, about 14.0%. Nominal wages rose from 99.1 to 111.7, about 12.7%. The survey's real wage index, which deflates pay by CPI excluding imputed rent (that CPI rose from 97.8 to 114.0), fell from 101.3 to 98.0, about 3.3%. CPI excluding fresh food rose from 98.5 to 111.2, about 12.9%."}},{"@type":"Question","name":"Does this page store the amount I type?","acceptedAnswer":{"@type":"Answer","text":"No. The ratio is calculated by a small script in your browser. Nothing is uploaded, logged or stored."}}]}</script>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}label{display:block;margin:.8rem 0 .2rem;font-weight:600}input{font-size:1rem;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer}#out{margin-top:1.2rem}#out:empty{display:none}.sum{padding:1rem;border-radius:8px;background:#f4f4f4}.up{color:#9b1c1c;font-weight:700}.down{color:#11702f;font-weight:700}small{color:#555}.item{padding:.75rem 0;border-bottom:1px solid #e4e4e4}.item p{margin:.2rem 0}.name{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;flex-wrap:wrap}ol.src li{margin:.35rem 0;font-size:.95rem}.err{color:#b00020;font-weight:600}.ja{display:block;color:#555;font-size:.85rem;font-weight:400}h1 .ja{font-size:1rem;font-weight:400;margin-top:.2rem}</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=yen-buying-power">Akiba Labs</a> / free tools</p>
+<h1>What your yen buys now vs 2015<span class="ja">2015年と今で、円は何を買えるか</span></h1>
+<p>Type an amount of yen. For each everyday item you see the official price index in <b>2015</b> and in <b>2025</b> (both annual averages, 2020&nbsp;=&nbsp;100), the percent change, and the line <b>your ¥X in 2015 buys what ¥Y buys now</b>. A wage line compares prices with nominal and real pay. Every index is copied from a government table cited below. No signup; the math runs in your browser and nothing is sent or stored.</p>
+<form id="f" onsubmit="return false">
+<label for="yen">Amount of yen / 金額（円）</label>
+<input id="yen" type="number" min="1" step="1" value="10000" inputmode="decimal">
+</form>
+<button id="go" type="button">Show buying power / 計算する</button><button id="reset" type="button">Reset / リセット</button>
+<div id="out" aria-live="polite"></div>
+<h2>How the line is calculated / 計算</h2>
+<ul>
+<li><b>Price change / 変化</b> = 2025 index ÷ 2015 index − 1. Sorted with the biggest rise first.</li>
+<li><b>Your ¥X in 2015 buys what ¥Y buys now</b> uses Y = X × (2015 index ÷ 2025 index). Y is rounded to the nearest yen. It is the index ratio applied to the amount you type, not a shop price.</li>
+<li><b>Prices up, wages up / 物価と賃金</b> uses the all-items CPI (総合) for prices and the nominal total-cash-earnings index for wages. Real wages are the Monthly Labour Survey's own index, which deflates pay by CPI excluding imputed rent (持家の帰属家賃を除く総合), not by 総合. Both real-wage columns from that table are shown.</li>
+<li>There is no CPI column named only うるち米. The basket publishes <b>うるち米Ａ</b> and <b>うるち米Ｂ</b> as separate items, so both are listed and they are not averaged together. 牛乳 is item code 1303. JR is the item 普通運賃（ＪＲ） under 鉄道運賃（ＪＲ）, not the group index.</li>
+</ul>
+<h2>Sources / 出典</h2>
+<ol class="src">
+<li id="s1">総務省統計局 消費者物価指数, 2020年基準 長期時系列データ, 品目別価格指数, 全国, 年平均, 表1「品目別価格指数（1970年～最新年）」. Survey year 2025, published 2026-01-23. Base: 2020 annual average = 100. Period used: <b>calendar-year annual average 2015</b> and <b>calendar-year annual average 2025</b> (latest full year in this file). <a href="https://www.e-stat.go.jp/stat-search/files?stat_infid=000032103938" rel="noopener">e-Stat file</a>, <a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032103938&amp;fileKind=1" rel="noopener">CSV</a>, <a href="https://www.stat.go.jp/data/cpi/sokuhou/nen/index-z.html" rel="noopener">2025 annual release</a> (総合 111.9, 生鮮食品を除く総合 111.2), <a href="https://www.stat.go.jp/data/cpi/" rel="noopener">CPI home</a>.</li>
+<li>Item codes from that file: うるち米Ａ 1001 (89.8 → 203.3), うるち米Ｂ 1002 (85.1 → 206.9), 鶏卵 1341 (99.4 → 139.7), 食パン 1021 (98.8 → 126.8), 牛乳 1303 (96.6 → 122.4), キャベツ 1401 (108.2 → 137.5), 電気代 3500 (101.4 → 118.1), 都市ガス代 3600 (111.2 → 119.6), プロパンガス 3612 (97.7 → 116.1), 普通運賃（ＪＲ） 7527 (97.7 → 102.3), 一般路線バス代 7050 (97.1 → 114.1), 民営家賃 3000 (100.9 → 100.7). Aggregates: 総合 0001 (98.2 → 111.9), 生鮮食品を除く総合 0161 (98.5 → 111.2), 持家の帰属家賃を除く総合 0163 (97.8 → 114.0).</li>
+<li id="s2">厚生労働省 毎月勤労統計調査「年平均結果の推移（2025（令和7）年分結果確報）」, published 2026-02-25. <a href="https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/dl/sankou25cr.pdf" rel="noopener">PDF</a>, <a href="https://www.mhlw.go.jp/toukei/itiran/roudou/monthly/r07/25cr/25cr.html" rel="noopener">確報 page</a>, <a href="https://www.mhlw.go.jp/toukei/list/30-1.html" rel="noopener">survey home</a>. Scope: 調査産業計, 事業所規模5人以上, 就業形態計, 現金給与総額. Index = simple average of January–December. 2020 average = 100. Nominal 現金給与総額指数 99.1 (2015) and 111.7 (2025). Real wage deflated by CPI 持家の帰属家賃を除く総合: 101.3 (2015) and 98.0 (2025). Real wage deflated by CPI 総合: 100.9 (2015) and 99.8 (2025).</li>
+</ol>
+<p><small><b>Educational only, not financial advice.</b> These are official averages; your own costs differ. Your rent, grocery shop, electricity contract and paycheck are not the national index. The yen figure is an index ratio, not a receipt. CPI rent is a quality-adjusted national private-rent index. Rice is two official items (A and B), not one blended price. Not affiliated with the Statistics Bureau of Japan or the Ministry of Health, Labour and Welfare. Updated 2026-12-12.</small></p>
+<p><small>公的統計の平均です。あなたの支出や給料とは違います。金融商品の助言ではありません。</small></p>
+<p><small>Related: <a href="https://akiba-labs.github.io/savings-japan/?utm_source=yen-buying-power">how long savings last in each prefecture</a> (official 家計調査 and rent survey). More free tools: <a href="https://akiba-labs.github.io/?utm_source=yen-buying-power">akiba-labs.github.io</a></small></p>
+<noscript><p>This page needs JavaScript to apply the index ratio to your amount. The source figures are listed above.</p></noscript>
+<script src="data.js"></script>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function run(){
+  const res=YBP.calc({amount:$('yen').value});
+  if(res.error){$('out').innerHTML='<p class="err">'+E(res.error)+'</p>';return}
+  const yen=YBP.fmtYen(res.amount);
+  const abs1=p=>Math.abs(YBP.round1(p)).toFixed(1)+'%';
+  const wageWord=YBP.round1(res.nominalPct)<0?'down':'up';
+  const W=YBP.DATA.wages;
+  let h='<div class="sum"><p><b>Prices up '+abs1(res.pricesPct)+', wages '+wageWord+' '+abs1(res.nominalPct)+'.</b><span class="ja">物価は'+abs1(res.pricesPct)+'上昇、名目賃金は'+abs1(res.nominalPct)+(wageWord==='up'?'上昇':'低下')+'。2015年年平均→2025年年平均。</span></p>';
+  h+='<p>総合 CPI '+Dline(res.allItems)+' ('+E(YBP.fmtPct(res.pricesPct))+'). 生鮮食品を除く総合 '+Dline(res.lessFresh)+' ('+E(YBP.fmtPct(res.corePct))+'). Nominal wages / 名目賃金 '+W.nominal.index2015.toFixed(1)+' → '+W.nominal.indexLatest.toFixed(1)+' ('+E(YBP.fmtPct(res.nominalPct))+').</p>';
+  h+='<p>Real wages / 実質賃金, deflated by 持家の帰属家賃を除く総合: '+W.real.index2015.toFixed(1)+' → '+W.real.indexLatest.toFixed(1)+' ('+E(YBP.fmtPct(res.realPct))+'). That price index: '+Dline(res.lessImputedRent)+' ('+E(YBP.fmtPct(res.exRentPct))+'). Deflating the same pay by 総合 instead: '+W.realAllItems.index2015.toFixed(1)+' → '+W.realAllItems.indexLatest.toFixed(1)+' ('+E(YBP.fmtPct(res.realAllItemsPct))+').</p></div>';
+  h+='<h2>By item / 品目別 <small>biggest rise first</small></h2>';
+  res.items.forEach(function(r){
+    const cls=r.pct<0?'down':'up';
+    const y=YBP.roundYen(r.buysNow).toLocaleString('en-US');
+    h+='<div class="item"><p class="name"><span><b>'+E(r.ja)+'</b> '+E(r.en)+'</span><span class="'+cls+'">'+E(YBP.fmtPct(r.pct))+'</span></p>';
+    h+='<p>2015 <b>'+r.index2015.toFixed(1)+'</b> → 2025 <b>'+r.indexLatest.toFixed(1)+'</b> <small>code '+E(r.code)+'</small></p>';
+    h+='<p>Your '+E(yen)+' in 2015 buys what <b>'+E(YBP.fmtYen(r.buysNow))+'</b> buys now.<span class="ja">2015年の'+E(YBP.roundYen(res.amount).toLocaleString('en-US'))+'円で買えた量は、今は'+E(y)+'円で買える量です（当時の'+E(YBP.round1(r.asMuchPct).toFixed(1))+'%）。</span></p></div>';
+  });
+  h+='<p><small>Annual averages, 2020 = 100. A minus means the index fell, so the same yen buys slightly more of that item. 年平均、2020年＝100。下落は、同じ金額で少し多く買えるという意味です。</small></p>';
+  $('out').innerHTML=h;
+}
+function Dline(r){return r.index2015.toFixed(1)+' → '+r.indexLatest.toFixed(1)}
+$('go').onclick=run;
+$('yen').addEventListener('input',run);
+$('reset').onclick=function(){$('f').reset();run()};
+run();
+</script></body></html>
