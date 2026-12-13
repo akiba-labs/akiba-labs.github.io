@@ -61,6 +61,7 @@
 
 - [Review Reply Polisher](https://akiba-labs.github.io/review-reply/): free checker for dental clinics replying to Google reviews: flags privacy risks (confirming a patient, treatment, dates, insurance), robotic stock phrases, defensive tone, missing contact line; suggests a safer reply. EN + JP, client-side, not legal advice
 - [AI Clinic Check](https://akiba-labs.github.io/ai-clinic-check/): free 15-point checklist for dental clinics on the public signals maps and AI assistants draw on (Google Business Profile, Google reviews, website NAP + Dentist schema, after-hours phone); 0-100 score, top 3 fixes, copyable summary. Client-side, nothing stored, not marketing or legal advice
+- [AI Receptionist Test-Call Scorecard](https://akiba-labs.github.io/ai-receptionist-scorecard/): free 12-call scorecard for dental clinics evaluating any vendor's AI phone receptionist (after-hours, night toothache/swelling, new-patient booking, insurance/price, cancel, spam, another language, angry caller, AI disclosure, privacy, human hand-off, callback received within 5 minutes). Pass / Partial / Fail, score 0-100, verdict READY / FIX BEFORE GOING LIVE / NOT SAFE FOR PATIENTS. A Fail on the emergency, AI-disclosure, or privacy call cannot be READY. Copyable summary and vendor questions (BAA, recordings, after-hours routing, how texts reach the office, cancellation). Client-side, localStorage optional, nothing sent, not legal, medical, or HIPAA advice
 
 ## Services
 
