@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Missed-Call Cost Calculator</title>
+<meta name="description" content="Free calculator: estimate missed new patients and lost revenue per month from unanswered dental calls. Your numbers, a low and high range. Runs in your browser, nothing stored. Estimates only, not financial advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-missed-call-cost/">
+<meta property="og:title" content="Dental Missed-Call Cost Calculator"><meta property="og:description" content="Estimate missed new patients and lost revenue per month from your own call numbers. Free, in your browser. Estimates only, not financial advice."><meta property="og:url" content="https://akiba-labs.github.io/dental-missed-call-cost/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-missed-call-cost/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dental Missed-Call Cost Calculator: missed new patients and lost revenue from your own numbers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-missed-call-cost/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the missed-call cost estimated?","acceptedAnswer":{"@type":"Answer","text":"You either start from calls per day times days per week times weeks per month times the percent unanswered, or you enter missed calls per month directly. Missed new patients per month equal missed calls times the percent of callers who are new patients times the booking rate. Lost revenue per month equals that count times the first-year value you enter. The low and high ends use a booking rate 25% lower and 25% higher than the rate you entered, and never below 0% or above 100%. After-hours is the share of missed calls you mark as after hours, with the same math. The numbers filled in at the start are example assumptions. Nothing on the page is a published average."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}</script>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}label{display:block;margin:.8rem 0 .2rem;font-weight:600}input{font-size:1rem;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer}fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}legend{font-weight:700;padding:0 .3rem}.mode label{font-weight:400;margin:.35rem 0}.mode input{width:auto;margin-right:.4rem}.ex{font-weight:400;color:#555;font-size:.85rem}.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}#out:empty{display:none}.big{font-size:1.2rem;margin:.35rem 0}.err{color:#b00020;font-weight:600}small{color:#555}h1{font-size:1.6rem;line-height:1.25}ul,ol{padding-left:1.2rem}li{margin:.35rem 0}</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-missed-call-cost">Akiba Labs</a> / free tools</p>
+<h1>Dental Missed-Call Cost Calculator</h1>
+<p><strong>Answer first:</strong> missed new patients per month ≈ missed calls × the share who are new patients × the booking rate. Lost revenue per month ≈ that count × the first-year value you enter. The low and high ends move only the booking rate, 25% down and 25% up. Numbers already filled in are example assumptions so the page is not blank. They are not industry data.</p>
+<fieldset class="mode"><legend>Which count do you have?</legend>
+<label><input type="radio" name="mode" value="daily" checked> Calls per day</label>
+<label><input type="radio" name="mode" value="missed"> Missed calls per month</label>
+</fieldset>
+<div id="dailyFields">
+<label for="callsPerDay">Calls per day <span class="ex">example assumption</span><span class="hint">A day you want to count. An example, so you can see the arithmetic.</span></label>
+<input id="callsPerDay" type="number" min="0" step="1" value="20" inputmode="decimal" autocomplete="off">
+<label for="daysPerWeek">Days per week those calls happen <span class="ex">example assumption</span><span class="hint">Use 5 if the daily number is one open day. Use 7 if it is already a calendar-day average.</span></label>
+<input id="daysPerWeek" type="number" min="0" step="1" value="5" inputmode="decimal" autocomplete="off">
+<label for="weeksPerMonth">Weeks counted in a month <span class="ex">example assumption</span><span class="hint">4.33 is a rounded 52 ÷ 12, so a week of calls can be turned into a month. It is not a call volume.</span></label>
+<input id="weeksPerMonth" type="number" min="0" step="0.01" value="4.33" inputmode="decimal" autocomplete="off">
+<label for="unansweredPct">% of calls unanswered <span class="ex">example assumption</span></label>
+<input id="unansweredPct" type="number" min="0" max="100" step="0.1" value="25" inputmode="decimal" autocomplete="off">
+</div>
+<div id="missedFields" hidden>
+<label for="missedCallsPerMonth">Missed calls per month <span class="ex">example assumption</span><span class="hint">Use this when you already counted missed calls. The unanswered percent is not applied again.</span></label>
+<input id="missedCallsPerMonth" type="number" min="0" step="1" value="100" inputmode="decimal" autocomplete="off">
+</div>
+<label for="afterHoursSharePct">After-hours share of missed calls (%) <span class="ex">example assumption</span><span class="hint">The part of those missed calls that came in after the office was closed. The total above still includes the rest.</span></label>
+<input id="afterHoursSharePct" type="number" min="0" max="100" step="0.1" value="50" inputmode="decimal" autocomplete="off">
+<label for="newPatientPct">% of callers who are new patients <span class="ex">example assumption</span></label>
+<input id="newPatientPct" type="number" min="0" max="100" step="0.1" value="30" inputmode="decimal" autocomplete="off">
+<label for="bookingRatePct">Booking rate of new-patient callers (%) <span class="ex">example assumption</span><span class="hint">The share you think would have booked if someone had answered. The low and high ends move this rate by 25% either way.</span></label>
+<input id="bookingRatePct" type="number" min="0" max="100" step="0.1" value="50" inputmode="decimal" autocomplete="off">
+<label for="patientValue">Average first-year value of a new patient <span class="ex">example assumption</span><span class="hint">Your own figure for what a new patient is worth in the first year. Not a fee schedule.</span></label>
+<input id="patientValue" type="number" min="0" step="1" value="500" inputmode="decimal" autocomplete="off">
+<label for="currency">Currency <span class="ex">default USD</span><span class="hint">Changing the code changes the symbol only. Amounts are not converted.</span></label>
+<input id="currency" type="text" value="USD" maxlength="12" autocomplete="off" spellcheck="false">
+<p><button id="reset" type="button">Reset to example assumptions</button></p>
+<div id="out" aria-live="polite"></div>
+<h2>How this estimate is built</h2>
+<ul>
+<li>If you start from calls per day, missed calls per month = calls per day × days per week × weeks per month × the share unanswered.</li>
+<li>If you already know missed calls per month, that count is used as-is. The unanswered share is not applied a second time.</li>
+<li>Missed new patients per month = missed calls × the share of callers who are new patients × the booking rate of those new-patient callers.</li>
+<li>Lost revenue per month = missed new patients × the first-year value you enter.</li>
+<li>Low and high change only the booking rate, to 25% below it and 25% above it. A rate of 50% becomes 37.5% and 62.5%. The rate used never goes under 0% or over 100%. This is a plain range, not a statistical confidence interval.</li>
+<li>After hours is the share of those missed calls you mark as after hours. The same math is shown for that share beside the total.</li>
+</ul>
+<h2>How to measure your real missed calls this week</h2>
+<ol>
+<li><b>Phone system call log, or your carrier's missed-call report.</b> For five open days, write down calls that came in and calls that were not answered.</li>
+<li><b>A voicemail count after hours.</b> On those same days, count messages left after the posted closing time.</li>
+<li><b>A tally sheet at the desk for 5 days.</b> Each call: answered or not, new patient or not, booked or not.</li>
+<li><b>Compare to booked new patients.</b> Set the tally next to the new patients who actually got on the book in the same five days. Replace the example numbers above with what you counted. A five-day missed-call count times the weeks-per-month figure (example 4.33) is one way to fill the month; or type the month's missed calls directly.</li>
+</ol>
+<p><small>This calculator is vendor-neutral. To test any AI phone receptionist with 12 scripted calls, use the free <a href="/ai-receptionist-scorecard/">AI Receptionist Test-Call Scorecard</a>. We also run <a href="/first-ring/">First Ring</a>, a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Estimates only, not financial advice.</b> The result is arithmetic on the numbers you type. It is not a forecast, not a valuation of a practice, and not a promise that answering more calls produces this revenue. A caller who is not answered may call back, call another practice, or not have booked. The booking rate is your assumption about that. Nothing is stored or sent. Updated 2026-12-15.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-missed-call-cost">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above.</p></noscript>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function syncMode(){
+  const missed=document.querySelector('input[name="mode"]:checked').value==='missed';
+  $('dailyFields').hidden=missed;
+  $('missedFields').hidden=!missed;
+}
+function readForm(){
+  const mode=document.querySelector('input[name="mode"]:checked').value;
+  return {
+    mode:mode,
+    callsPerDay:$('callsPerDay').value,
+    daysPerWeek:$('daysPerWeek').value,
+    weeksPerMonth:$('weeksPerMonth').value,
+    unansweredPct:$('unansweredPct').value,
+    missedCallsPerMonth:$('missedCallsPerMonth').value,
+    afterHoursSharePct:$('afterHoursSharePct').value,
+    newPatientPct:$('newPatientPct').value,
+    bookingRatePct:$('bookingRatePct').value,
+    patientValue:$('patientValue').value,
+    currency:$('currency').value
+  };
+}
+function render(){
+  syncMode();
+  const r=DMCC.calc(readForm());
+  if(r.error){$('out').innerHTML='<p class="err">'+E(r.error)+'</p>';return}
+  const mid=DMCC.fmtTrim(r.bookingRatePct);
+  let h='<p class="big">Missed new patients per month: <b>'+E(DMCC.fmt2(r.lowPatients))+' to '+E(DMCC.fmt2(r.highPatients))+'</b></p>';
+  h+='<p>'+E(DMCC.fmt2(r.missedNewPatients))+' if the booking rate stays at '+E(mid)+'%.</p>';
+  h+='<p class="big">Lost revenue per month: <b>'+E(DMCC.money(r.lowRevenue,r.currency))+' to '+E(DMCC.money(r.highRevenue,r.currency))+'</b></p>';
+  h+='<p>'+E(DMCC.money(r.lostRevenue,r.currency))+' if the booking rate stays at '+E(mid)+'%.</p>';
+  h+='<p>After hours ('+E(DMCC.fmtTrim(r.afterHoursSharePct))+'% of missed calls): <b>'+E(DMCC.fmt2(r.afterHoursLowPatients))+' to '+E(DMCC.fmt2(r.afterHoursHighPatients))+'</b> missed new patients, <b>'+E(DMCC.money(r.afterHoursLowRevenue,r.currency))+' to '+E(DMCC.money(r.afterHoursHighRevenue,r.currency))+'</b>. At the booking rate you entered: '+E(DMCC.fmt2(r.afterHoursPatients))+' and '+E(DMCC.money(r.afterHoursRevenue,r.currency))+'.</p>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){h+='<li>'+E(line)+'</li>'});
+  h+='</ul>';
+  $('out').innerHTML=h;
+}
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('reset').onclick=function(){
+  const d=DMCC.DEFAULTS;
+  $('callsPerDay').value=d.callsPerDay;
+  $('daysPerWeek').value=d.daysPerWeek;
+  $('weeksPerMonth').value=d.weeksPerMonth;
+  $('unansweredPct').value=d.unansweredPct;
+  $('missedCallsPerMonth').value=d.missedCallsPerMonth;
+  $('afterHoursSharePct').value=d.afterHoursSharePct;
+  $('newPatientPct').value=d.newPatientPct;
+  $('bookingRatePct').value=d.bookingRatePct;
+  $('patientValue').value=d.patientValue;
+  $('currency').value=d.currency;
+  document.querySelector('input[name="mode"][value="daily"]').checked=true;
+  render();
+};
+render();
+</script></body></html>
