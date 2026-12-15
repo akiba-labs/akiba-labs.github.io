@@ -1,0 +1,208 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Review-Request Kit</title>
+<meta name="description" content="Free kit for dental offices: the same Google review ask for every patient, as a short SMS, a longer SMS, an email, and a QR card. No rewards, no screening, no clinical details. Runs in your browser. Not legal, medical, or financial advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-review-request-kit/">
+<meta property="og:title" content="Dental Review-Request Kit"><meta property="og:description" content="The same Google review ask for every patient. Short SMS, longer SMS, email, and a QR card. Nothing stored. Not legal, medical, or financial advice."><meta property="og:url" content="https://akiba-labs.github.io/dental-review-request-kit/"><meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does every message ask in the same way?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each message includes the same Google review link and does not ask whether the visit went well before showing it. A separate line can tell the person to reply or call the office if something went wrong. That line comes after the link. It does not choose who receives the link."}},{"@type":"Question","name":"Can we offer anything for a review?","acceptedAnswer":{"@type":"Answer","text":"Not in these messages. Google's Maps policy prohibits offering payment, discounts, or free goods or services in exchange for a review. The FTC rule at 16 CFR 465.4 prohibits an incentive conditioned on a review expressing a particular sentiment. FTC staff say an incentive that is not conditioned on sentiment is not prohibited by that rule, but Google's rule is the one that applies to a Google review link, and these messages include no offer."}},{"@type":"Question","name":"How is the monthly review estimate calculated?","acceptedAnswer":{"@type":"Answer","text":"Expected new reviews per month equal appointments per week times the share of appointments you ask times the share of asks that become a review times the weeks you count in a month. Months to a target average equal the current review count times the gap between the target average and the current average, divided by new reviews per month times the gap between the assumed stars on new reviews and the target. The asking rate, response rate, weeks figure, and assumed stars start as example assumptions you can edit. They are not a published average. The result is arithmetic, not a forecast."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The messages and the estimate are built in your browser. Nothing is sent or saved."}}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input[type="text"],input[type="number"],input[type="url"]{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+button{font-size:1rem;padding:.5rem 1rem;margin:.4rem .5rem .4rem 0;cursor:pointer}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.mode label{font-weight:400;margin:.35rem 0}
+.mode input{width:auto;margin-right:.4rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+#linkWarn:empty{display:none}
+.warn{color:#9a5b00;font-weight:600}
+.err{color:#b00020;font-weight:600}
+.box{margin:.8rem 0;padding:.8rem;border:1px solid #ddd;border-radius:8px;background:#f4f4f4}
+.box.primary{border-color:#11702f}
+.box h3{margin:.2rem 0 .4rem}
+textarea{width:100%;box-sizing:border-box;min-height:7rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.rules{grid-template-columns:1fr}}
+.do,.dont{border:1px solid #ddd;border-radius:8px;padding:.7rem .8rem}
+.dont{background:#fff8f6}
+blockquote{margin:.4rem 0;padding-left:.6rem;border-left:3px solid #ccc;color:#333}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-review-request-kit">Akiba Labs</a> / free tools</p>
+<h1>Dental Review-Request Kit</h1>
+<p><strong>Answer first:</strong> ask every patient the same way. One link, in the message, with no reward and no question that sends only some people to Google. The messages below are ready to copy. A separate line for "something went wrong" can sit after the link. It does not choose who gets the link.</p>
+<label for="practiceName">Practice name <span class="ex">example</span></label>
+<input id="practiceName" type="text" value="Sunny Pine Dental" maxlength="80" autocomplete="organization" spellcheck="false">
+<label for="firstName">Doctor or office first name <span class="ex">optional</span></label>
+<input id="firstName" type="text" value="Maya" maxlength="80" autocomplete="given-name" spellcheck="false">
+<label for="reviewLink">Google review link <span class="ex">example shape, replace it</span><span class="hint">Paste the link from your Google Business Profile. Recognized shapes: https://g.page/..., https://maps.app.goo.gl/..., or https://search.google.com/local/writereview?placeid=... Any other https link is kept and flagged.</span></label>
+<input id="reviewLink" type="url" value="https://g.page/r/ExampleReviewLink" autocomplete="off" spellcheck="false">
+<p id="linkWarn" class="warn" role="status"></p>
+<fieldset class="mode"><legend>Channel to highlight</legend>
+<label><input type="radio" name="channel" value="sms" checked> SMS</label>
+<label><input type="radio" name="channel" value="email"> Email</label>
+<label><input type="radio" name="channel" value="card"> In-office card</label>
+</fieldset>
+<fieldset class="mode"><legend>Tone</legend>
+<label><input type="radio" name="tone" value="warm" checked> Warm</label>
+<label><input type="radio" name="tone" value="brief"> Brief</label>
+</fieldset>
+<fieldset class="mode"><legend>After the link</legend>
+<label><input id="includeRecovery" type="checkbox" checked> Add a separate line: if something went wrong, reply or call the office. The review link stays in the message either way.</label>
+</fieldset>
+<div id="messages"></div>
+<h2>Weekly cadence</h2>
+<p>Expected new reviews per month = appointments per week × the share you ask × the share of those asks that become a review × weeks in a month. Months to a target average use the current count and average, the target, and the stars you assume on new reviews. Every rate below starts as an <span class="ex">example assumption</span>. Change them. None of them is a published average.</p>
+<label for="appointmentsPerWeek">Appointments per week <span class="ex">example assumption</span></label>
+<input id="appointmentsPerWeek" type="number" min="0" step="1" value="40" inputmode="decimal" autocomplete="off">
+<label for="askingRatePct">Asking rate (%) <span class="ex">example assumption</span><span class="hint">The share of those appointments you ask, the same way, with the same link.</span></label>
+<input id="askingRatePct" type="number" min="0" max="100" step="0.1" value="100" inputmode="decimal" autocomplete="off">
+<label for="responseRatePct">Typical response rate (%) <span class="ex">example assumption</span><span class="hint">Of the people you ask, the share you assume will leave a review. This is your assumption, not a benchmark.</span></label>
+<input id="responseRatePct" type="number" min="0" max="100" step="0.1" value="10" inputmode="decimal" autocomplete="off">
+<label for="weeksPerMonth">Weeks counted in a month <span class="ex">example assumption</span><span class="hint">4.33 is a rounded 52 ÷ 12, so a week of asks can be turned into a month. It is not a review volume.</span></label>
+<input id="weeksPerMonth" type="number" min="0" step="0.01" value="4.33" inputmode="decimal" autocomplete="off">
+<label for="currentCount">Current review count</label>
+<input id="currentCount" type="number" min="0" step="1" value="20" inputmode="decimal" autocomplete="off">
+<label for="currentAverage">Current star average <span class="hint">1 to 5. Used only when the count above is at least 1.</span></label>
+<input id="currentAverage" type="number" min="1" max="5" step="0.1" value="4.2" inputmode="decimal" autocomplete="off">
+<label for="targetAverage">Target star average</label>
+<input id="targetAverage" type="number" min="1" max="5" step="0.1" value="4.6" inputmode="decimal" autocomplete="off">
+<label for="assumedNewStars">Assumed stars on each new review <span class="ex">example assumption</span><span class="hint">What you assume a new review is worth in the formula. Not a claim about what people will write.</span></label>
+<input id="assumedNewStars" type="number" min="1" max="5" step="0.1" value="5" inputmode="decimal" autocomplete="off">
+<p><button id="reset" type="button">Reset to example assumptions</button></p>
+<div id="cadence" class="box" aria-live="polite"></div>
+<h2>Do / Don't</h2>
+<p>The sentences in quotes are from the linked page. This kit drops any instruction those pages do not support. The messages follow the stricter Google rule, because the link is a Google review link: no offer, and the same link for every person.</p>
+<div class="rules">
+<div class="do"><h3>Do</h3>
+<ul>
+<li>Ask every patient with the same words and the same link. No question first.</li>
+<li>Put the link in the message so one tap opens it. On the card, print Google's QR beside the wording. This page does not draw a QR image.</li>
+<li>If you mention a problem, put that sentence after the link. It is a second way to reach the office.</li>
+</ul>
+<blockquote>We do allow merchants to: Solicit or encourage the posting of content that does represent a genuine experience, without offering incentives to do so or attempting to influence the rating or the contents of the review.</blockquote>
+<p><small><a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en">Google, Prohibited and restricted content (Maps User Generated Content Policy)</a></small></p>
+<blockquote>Include it on your receipts. Include it in thank you emails. Add it at the end of a chat interaction. Print and display the QR code in your store.</blockquote>
+<p><small><a href="https://support.google.com/business/answer/16816815?hl=en">Google Business Profile Help, Create a Google link or QR code to request reviews</a></small></p>
+</div>
+<div class="dont"><h3>Don't</h3>
+<ul>
+<li><b>Don't offer a payment, a discount, free goods or services, or any other reward for a review, for changing one, or for removing one.</b> Google: "Offer incentives – such as payment, discounts, free goods and/or services - in exchange for posting any review or revision or removal of a negative review." The review-link help page says offering incentives, "like free or discounted goods or services," in exchange for reviews "is considered fake engagement and is strictly prohibited. This includes posting reviews, changing reviews, or removing negative reviews."</li>
+<li><b>The FTC rule is narrower than Google's, and these messages follow Google.</b> 16 CFR 465.4: "It is an unfair or deceptive act or practice and a violation of this part for a business to provide compensation or other incentives in exchange for, or conditioned expressly or by implication on, the writing or creation of consumer reviews expressing a particular sentiment, whether positive or negative." FTC staff say the rule "does not prohibit giving incentives for reviews, as long as there isn't an express or implied requirement that the reviews have to express a particular sentiment," and that failing to disclose an incentive can still violate the FTC Act. Staff also say paying for reviews that have to be a particular star rating on a third-party site violates 465.4. These messages include no offer at all.</li>
+<li><b>Don't screen who gets the link, and don't ask only the people you think had a good visit.</b> Google does not allow merchants to "Discourage or prohibit negative reviews, or selectively solicit positive reviews from customers." FTC staff, answering "Can my business ask for reviews only from customers whom we think are happy with our services?": "The rule does not contain a specific prohibition against such conduct. But this practice could violate the FTC Act." They point to the Endorsement Guides, 16 CFR 255.2(d) and (e)(11). This kit does not do that.</li>
+<li><b>Don't threaten a reviewer, and don't hide reviews on a site you control because of the star rating while implying the reviews on display are most or all of them.</b> 16 CFR 465.7 makes that an unfair or deceptive act. Paragraph (a) covers an unfounded legal threat, a physical threat, intimidation, or a public false accusation used to prevent or remove a review. Paragraph (b) covers misrepresenting that displayed reviews "represent most or all the reviews submitted" when reviews are suppressed "based upon their ratings or their negative sentiment." That section is about reviews on a site or platform the business is displaying. It is not a sentence that, by itself, defines who may receive a Google link. The Google rule above is the one that covers the link.</li>
+<li><b>Don't name a treatment, a tooth, insurance, a date of care, or any other clinical detail</b> in the ask or in a public reply. HHS OCR's resolution with New Vision Dental, a dental practice, lists this covered conduct: "NVD impermissibly disclosed PHI" (45 CFR 164.502(a)) when responses to reviews included full names and "detailed information about patient visits and insurance." HHS marketing guidance (45 CFR 164.501, 164.508(a)(3)): "With limited exceptions, the Rule requires an individual's written authorization before a use or disclosure of his or her protected health information can be made for marketing." Marketing there means "a communication about a product or service that encourages recipients of the communication to purchase or use the product or service." HHS lists exceptions, including a communication about the covered entity's own health-related services. A review ask is not, by itself, that definition. These messages do not name care and do not add an offer. This is not a HIPAA determination for your practice.</li>
+<li><b>Don't text someone who has not agreed to receive texts from the office.</b> The SMS lines end with "Reply STOP to opt out." 47 CFR 64.1200(a)(1) and (a)(2) restrict some calls that use an automatic telephone dialing system or an artificial or prerecorded voice: a call to a wireless number generally needs prior express consent, and one that includes an advertisement or is telemarketing needs prior express written consent, unless an exception applies. In paragraph (a)(9), "call" includes a text message, including SMS. The healthcare-provider exception there is limited to listed purposes such as appointment reminders and lab results, must not include telemarketing, solicitation, or advertising, and a text under that exception must say the person can opt out by replying STOP. A review ask is not one of those listed purposes. Paragraph (a)(10) treats a reply of "stop," "quit," "end," "revoke," "opt out," "cancel," or "unsubscribe" as a standardized way to revoke consent when the sender uses reply texts. CTIA's Messaging Principles and Best Practices (May 2023) expect a non-consumer sender to obtain consent to receive messages, express written consent for marketing messages, and to "state in the message how and what words effect an opt-out," using standardized "STOP" wording. Which consent standard applies to your texts depends on how you send them. This page does not decide that.</li>
+</ul>
+<p>Check your state dental board advertising rules.</p>
+<p><small>Sources: <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en">Google Maps User Generated Content Policy</a>. <a href="https://support.google.com/business/answer/16816815?hl=en">Google review link and QR code</a>. <a href="https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465">16 CFR Part 465</a> (<a href="https://www.ecfr.gov/current/title-16/section-465.4">§ 465.4</a>, <a href="https://www.ecfr.gov/current/title-16/section-465.7">§ 465.7</a>). <a href="https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers">FTC staff questions and answers</a>. <a href="https://www.ecfr.gov/current/title-47/section-64.1200">47 CFR 64.1200</a>. <a href="https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf">CTIA Messaging Principles and Best Practices (May 2023)</a>. <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/marketing/index.html">HHS HIPAA marketing guidance</a>. <a href="https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/new-vision-ra-cap/index.html">HHS resolution, New Vision Dental</a>.</small></p>
+</div>
+</div>
+<h2>Reply timing</h2>
+<p>When a review comes in, reply in the practice's own voice. Do not name a treatment, and do not confirm that the person is a patient. Check the draft with the free <a href="../review-reply/">Review Reply Polisher</a> before you post it.</p>
+<p><a href="../first-ring/#reviews">First Ring's review replies</a> are the paid version of that second step, for dental practices in Phoenix. This page is the ask that comes before a review exists. <a href="../first-ring/">First Ring</a> also answers the phone after hours. This kit stays free. No signup.</p>
+<p class="next-step"><strong>Next step.</strong> <a href="../first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns this kind of check into a one-page report on your after-hours and lunch calls, in 3 business days.</p>
+<h2>Questions</h2>
+<h3>Does every message ask in the same way?</h3>
+<p>Yes. Each message includes the same Google review link and does not ask whether the visit went well before showing it. A separate line can tell the person to reply or call the office if something went wrong. That line comes after the link. It does not choose who receives the link.</p>
+<h3>Can we offer anything for a review?</h3>
+<p>Not in these messages. Google's Maps policy prohibits offering payment, discounts, or free goods or services in exchange for a review. The FTC rule at 16 CFR 465.4 prohibits an incentive conditioned on a review expressing a particular sentiment. FTC staff say an incentive that is not conditioned on sentiment is not prohibited by that rule, but Google's rule is the one that applies to a Google review link, and these messages include no offer.</p>
+<h3>How is the monthly review estimate calculated?</h3>
+<p>Expected new reviews per month equal appointments per week times the share of appointments you ask times the share of asks that become a review times the weeks you count in a month. Months to a target average equal the current review count times the gap between the target average and the current average, divided by new reviews per month times the gap between the assumed stars on new reviews and the target. The asking rate, response rate, weeks figure, and assumed stars start as example assumptions you can edit. They are not a published average. The result is arithmetic, not a forecast.</p>
+<h3>Is anything stored?</h3>
+<p>No. The messages and the estimate are built in your browser. Nothing is sent or saved.</p>
+<p><small><b>Educational only, not legal, medical, or financial advice.</b> The messages are a template. They are not a compliance review, not a promise about your Google profile, and not a prediction of how many reviews you will get. Patient privacy, texting consent, and dental advertising rules depend on your practice and your state. Check your state dental board advertising rules. Nothing is stored or sent. Updated 2026-12-15.</small></p>
+<p><small>Related: <a href="../review-reply/">Review Reply Polisher</a>, <a href="../dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>, <a href="../ai-clinic-check/">AI Clinic Check</a>, <a href="../ai-receptionist-scorecard/">AI Receptionist Test-Call Scorecard</a>.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-review-request-kit">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to build the messages. The wording rules and the formula are written out above. Nothing is sent or stored.</p></noscript>
+<script src="kit.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function readForm(){
+  return {
+    practiceName:$('practiceName').value,
+    firstName:$('firstName').value,
+    reviewLink:$('reviewLink').value,
+    channel:document.querySelector('input[name="channel"]:checked').value,
+    tone:document.querySelector('input[name="tone"]:checked').value,
+    includeRecovery:$('includeRecovery').checked,
+    appointmentsPerWeek:$('appointmentsPerWeek').value,
+    askingRatePct:$('askingRatePct').value,
+    responseRatePct:$('responseRatePct').value,
+    weeksPerMonth:$('weeksPerMonth').value,
+    currentCount:$('currentCount').value,
+    currentAverage:$('currentAverage').value,
+    targetAverage:$('targetAverage').value,
+    assumedNewStars:$('assumedNewStars').value
+  };
+}
+function render(){
+  const r=KIT.build(readForm());
+  $('linkWarn').textContent=r.link&&r.link.warning?r.link.warning:'';
+  let h='';
+  if(r.error){h='<p class="err">'+E(r.error)+'</p>'}
+  else if(!r.messages.length){h='<p class="warn">Paste an https link to generate the messages.</p>'}
+  else{
+    r.messages.forEach(function(m){
+      h+='<div class="box'+(m.primary?' primary':'')+'">';
+      h+='<h3>'+E(m.label)+(m.primary?' (this channel)':'')+'</h3>';
+      if(m.id==='sms-short'){
+        h+='<p>'+E(String(m.chars))+' characters'+(m.overLimit?'. This link is long, so the short SMS is over 160. Use a shorter g.page or maps.app.goo.gl link.':'. Limit 160.')+'</p>';
+        if(!m.overLimit && m.text.indexOf('If something went wrong')<0 && $('includeRecovery').checked){
+          h+='<p><small>The 160-character version leaves the problem line off when the names and the link do not fit. The longer SMS, the email, and the card keep that line after the link.</small></p>';
+        }
+      }
+      h+='<textarea id="t-'+m.id+'" readonly>'+E(m.text)+'</textarea>';
+      h+='<p><button type="button" data-copy="t-'+m.id+'">Copy</button></p></div>';
+    });
+  }
+  $('messages').innerHTML=h;
+  const c=r.cadence||{};
+  if(c.error){$('cadence').innerHTML='<p class="err">'+E(c.error)+'</p>';return}
+  let ch='<p><b>'+E(KIT.fmtTrim(c.reviewsPerMonth))+'</b> expected new reviews per month.</p>';
+  if(c.reason==='ok')ch+='<p><b>'+E(KIT.fmtTrim(c.months))+'</b> months to the target average, by the formula below.</p>';
+  else if(c.reason==='already')ch+='<p><b>0</b> months. The current average is already at the target.</p>';
+  else ch+='<p>No month count for the target. The reason is in the lines below.</p>';
+  ch+='<ul>';
+  c.plain.forEach(function(line){ch+='<li>'+E(line)+'</li>'});
+  ch+='</ul>';
+  $('cadence').innerHTML=ch;
+}
+$('messages').addEventListener('click',function(ev){
+  const btn=ev.target.closest('button[data-copy]');
+  if(!btn)return;
+  const el=$(btn.getAttribute('data-copy'));
+  if(!el)return;
+  const done=function(ok){btn.textContent=ok?'Copied':'Select the text and copy'};
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(el.value).then(function(){done(true)},function(){done(false)});
+  }else done(false);
+});
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('reset').onclick=function(){
+  const d=KIT.DEFAULTS;
+  $('practiceName').value=d.practiceName;
+  $('firstName').value=d.firstName;
+  $('reviewLink').value=d.reviewLink;
+  document.querySelector('input[name="channel"][value="sms"]').checked=true;
+  document.querySelector('input[name="tone"][value="warm"]').checked=true;
+  $('includeRecovery').checked=true;
+  $('appointmentsPerWeek').value=d.appointmentsPerWeek;
+  $('askingRatePct').value=d.askingRatePct;
+  $('responseRatePct').value=d.responseRatePct;
+  $('weeksPerMonth').value=d.weeksPerMonth;
+  $('currentCount').value=d.currentCount;
+  $('currentAverage').value=d.currentAverage;
+  $('targetAverage').value=d.targetAverage;
+  $('assumedNewStars').value=d.assumedNewStars;
+  render();
+};
+render();
+</script></body></html>
