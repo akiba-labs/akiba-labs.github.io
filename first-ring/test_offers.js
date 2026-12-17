@@ -112,7 +112,7 @@ assert.ok(html.indexOf("TODO Sean: refund wording.") !== -1);
 assert.ok(html.indexOf("id=\"audit\"") !== -1);
 
 var next = '<p class="next-step"><strong>Next step.</strong> <a href="../first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns this kind of check into a one-page report on your after-hours and lunch calls, in 3 business days.</p>';
-["dental-missed-call-cost", "ai-receptionist-scorecard", "ai-clinic-check", "review-reply"].forEach(function (dir) {
+["dental-missed-call-cost", "dental-front-desk-cost", "ai-receptionist-scorecard", "ai-clinic-check", "review-reply"].forEach(function (dir) {
   var page = fs.readFileSync(path.join(__dirname, "..", dir, "index.html"), "utf8");
   assert.ok(page.indexOf(next) !== -1, dir + " missing the Next step block");
   assert.strictEqual(page.split("../first-ring/#audit").length - 1, 1, dir + " audit link count");
