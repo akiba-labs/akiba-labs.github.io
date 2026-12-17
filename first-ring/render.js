@@ -37,11 +37,15 @@ function formatUsd(n) {
   return "$" + n.toFixed(2);
 }
 
+var DEFAULT_REFUND = "Refund terms are confirmed in writing before you pay.";
+
 function normalize(offers) {
   var src = offers || {};
   var audit = src.audit || {};
+  var refundText = clean(src.refundText);
   return {
     contactEmail: emailAddress(src.contactEmail),
+    refundText: refundText || DEFAULT_REFUND,
     audit: {
       name: clean(audit.name),
       priceUsd: priceAmount(audit.priceUsd),
@@ -84,6 +88,7 @@ function slot(kind, offers) {
     if (!o.contactEmail) return "Email opens soon";
     return '<a href="mailto:' + esc(o.contactEmail) + '">Email ' + esc(o.contactEmail) + "</a>";
   }
+  if (kind === "refund") return esc(o.refundText);
   return "";
 }
 
