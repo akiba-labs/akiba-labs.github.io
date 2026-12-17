@@ -439,13 +439,6 @@ section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
 }
 .audit-card ul, .scope { margin: 0 0 1rem; padding-left: 1.15rem; }
 .audit-card li { margin: .35rem 0; }
-.todo-marker {
-  background: #fff6e8;
-  border: 2px dashed #c4a574;
-  border-radius: 12px;
-  padding: .85rem 1rem;
-  font-weight: 700;
-}
 [data-offer="audit-price"]:empty { display: none; }
 .script {
   margin: 1.15rem 0 0;
@@ -525,7 +518,7 @@ section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
   html { scroll-behavior: auto; }
 }
 @media (forced-colors: active) {
-  .btn, .btn-secondary, .badge, .plan, .steps li, .script, .status, .outcomes li, .todo-marker { border: 1px solid ButtonText; }
+  .btn, .btn-secondary, .badge, .plan, .steps li, .script, .status, .outcomes li { border: 1px solid ButtonText; }
 }
 </style>
 </head>
@@ -627,7 +620,7 @@ section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
           <li>If it finds nothing worth fixing, the report says so.</li>
         </ul>
         <p>Estimates use numbers you provide and example assumptions. This is not a guarantee of revenue.</p>
-        <p class="todo-marker">TODO Sean: refund wording.</p>
+        <p data-offer="refund">Refund terms are confirmed in writing before you pay.</p>
       </div>
       <div class="cta-row">
         <p class="cta-slot" data-offer="audit">Audit opens soon</p>
