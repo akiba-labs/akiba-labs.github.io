@@ -1,0 +1,281 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Front-Desk Cost: Staff vs Staff + AI</title>
+<meta name="description" content="Free calculator: compare a dental front desk today with a second wage and weekly hours plus an AI tool. You type every number. Emergencies, upset patients, and money talks stay with a person. Runs in your browser. Not legal, medical, or financial advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-front-desk-cost/">
+<meta property="og:title" content="Dental Front-Desk Cost: Staff vs Staff + AI"><meta property="og:description" content="Compare today's front desk with another wage and schedule plus an AI tool. Your numbers only. Emergencies, upset patients, and money talks stay human. Not legal, medical, or financial advice."><meta property="og:url" content="https://akiba-labs.github.io/dental-front-desk-cost/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-front-desk-cost/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dental Front-Desk Cost: staff versus staff plus AI, from your own numbers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-front-desk-cost/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the monthly cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Monthly payroll equals the hourly wage times hours per week times 4.33 times (1 plus the overhead percent divided by 100). 4.33 is 52 divided by 12, rounded, so a week of pay can be written as a month. Staff plus AI uses the second wage and the second weekly hours with the same overhead, then adds the AI tool's monthly cost. That tool cost is not multiplied by overhead. The monthly difference is today's cost minus the staff-plus-AI cost. Numbers already filled in are example assumptions, not a wage survey."}},{"@type":"Question","name":"Which tasks stay with a person?","acceptedAnswer":{"@type":"Answer","text":"Emergencies and triage hand-off, angry or upset patients, and money or treatment-plan conversations are locked at 0%. This page will not assign any of that work to AI. Other tasks use the percent you type: 60% or more is Automate, from 20% to just under 60% is Assist, and under 20% is Keep human."}},{"@type":"Question","name":"If staff plus AI is lower, is that money saved?","acceptedAnswer":{"@type":"Answer","text":"No. A lower figure is arithmetic on the wages and hours you typed. Savings only exist if those hours are actually reduced or redeployed. If you keep paying the old schedule, the lower number is not your bill. Hours the task table marks for AI are not removed from payroll unless you change the paid hours."}},{"@type":"Question","name":"Does the AI have to say it is not a person?","acceptedAnswer":{"@type":"Answer","text":"Where a rule requires it, the AI must disclose that it is not a human. This page does not decide whether that applies to your office, your state, or your phone carrier. It is a reminder, not a legal opinion."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+input:disabled{background:#f3f3f3;color:#333}
+button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+.why{margin:.4rem 0 0;color:#333}
+.lock{font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}.pair .ex{display:block}
+@media(max-width:480px){.pair{grid-template-columns:1fr}body{margin:1rem auto}}
+#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+#out:empty{display:none}
+.big{font-size:1.2rem;margin:.35rem 0}
+.err{color:#b00020;font-weight:600}
+.v-automate{color:#11702f;font-weight:700}
+.v-assist{color:#9a5b00;font-weight:700}
+.v-keep{color:#222;font-weight:700}
+textarea{width:100%;box-sizing:border-box;min-height:12rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-front-desk-cost">Akiba Labs</a> / free tools</p>
+<h1>Dental Front-Desk Cost: Staff vs Staff + AI</h1>
+<p><strong>Answer first:</strong> monthly cost = hourly wage × hours per week × 4.33 × (1 + overhead). Staff + AI uses the second wage and the second weekly hours, then adds the AI tool's monthly cost. That tool cost is not multiplied by overhead. The difference is not a saving unless paid hours are actually reduced or redeployed. Numbers already filled in are example assumptions so the page is not blank. They are not a wage survey.</p>
+
+<fieldset>
+<legend>Today's front desk</legend>
+<label for="currentWage">Hourly wage (USD) <span class="ex">example assumption</span><span class="hint">What you pay the person per hour now. An example, so you can see the arithmetic. Not a wage survey.</span></label>
+<input id="currentWage" type="number" min="0" step="0.01" value="36" inputmode="decimal" autocomplete="off">
+<label for="currentHours">Hours per week <span class="ex">example assumption</span><span class="hint">Paid hours on the schedule you have now.</span></label>
+<input id="currentHours" type="number" min="0" step="0.1" value="40" inputmode="decimal" autocomplete="off">
+<label for="overheadPct">Payroll overhead % (taxes and benefits) <span class="ex">example assumption</span><span class="hint">Added on top of wages for both schedules. 25 means wages × 1.25. Your figure, not a published employer burden rate. The AI bill is not included here.</span></label>
+<input id="overheadPct" type="number" min="0" step="0.1" value="25" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Staff + AI</legend>
+<label for="optionWage">Option B hourly wage (USD) <span class="ex">example assumption</span><span class="hint">The wage you would actually pay on the changed schedule. An example, not a market rate.</span></label>
+<input id="optionWage" type="number" min="0" step="0.01" value="18" inputmode="decimal" autocomplete="off">
+<label for="optionHours">Option B hours per week <span class="ex">example assumption</span><span class="hint">Paid hours you would still have. If this stays equal to today's hours, the task table cannot create a payroll cut by itself.</span></label>
+<input id="optionHours" type="number" min="0" step="0.1" value="24" inputmode="decimal" autocomplete="off">
+<label for="aiMonthly">AI tool monthly cost (USD) <span class="ex">example assumption</span><span class="hint">The monthly price as billed. Added after payroll. Not multiplied by the overhead percent. An example, not a price list.</span></label>
+<input id="aiMonthly" type="number" min="0" step="0.01" value="300" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<h2>Tasks this week</h2>
+<p>For each task, enter hours this week and the share you believe AI could handle. The percents already filled in are an example split so you can see Automate, Assist, and Keep human. Change them. They are not a recommendation and not a time study. Task hours do not have to add up to paid hours. Cost uses paid hours. Hours freed uses the task table.</p>
+<p>Automate is 60% or more. Assist is 20% up to just under 60%. Keep human is under 20%. Three tasks are pinned Keep human, and their AI share stays at 0%.</p>
+
+<fieldset>
+<legend>Phones and booking</legend>
+<div class="pair">
+<div>
+<label for="hours-phones">Hours this week <span class="ex">example assumption</span></label>
+<input id="hours-phones" type="number" min="0" step="0.1" value="10" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="ai-phones">AI share (%) <span class="ex">example assumption</span></label>
+<input id="ai-phones" type="number" min="0" max="100" step="1" value="80" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Appointment confirmations and reminders</legend>
+<div class="pair">
+<div>
+<label for="hours-confirmations">Hours this week <span class="ex">example assumption</span></label>
+<input id="hours-confirmations" type="number" min="0" step="0.1" value="5" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="ai-confirmations">AI share (%) <span class="ex">example assumption</span></label>
+<input id="ai-confirmations" type="number" min="0" max="100" step="1" value="80" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Insurance verification</legend>
+<div class="pair">
+<div>
+<label for="hours-insurance">Hours this week <span class="ex">example assumption</span></label>
+<input id="hours-insurance" type="number" min="0" step="0.1" value="5" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="ai-insurance">AI share (%) <span class="ex">example assumption</span></label>
+<input id="ai-insurance" type="number" min="0" max="100" step="1" value="40" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Review requests</legend>
+<div class="pair">
+<div>
+<label for="hours-reviews">Hours this week <span class="ex">example assumption</span></label>
+<input id="hours-reviews" type="number" min="0" step="0.1" value="2" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="ai-reviews">AI share (%) <span class="ex">example assumption</span></label>
+<input id="ai-reviews" type="number" min="0" max="100" step="1" value="50" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>After-hours calls</legend>
+<div class="pair">
+<div>
+<label for="hours-afterHours">Hours this week <span class="ex">example assumption</span></label>
+<input id="hours-afterHours" type="number" min="0" step="0.1" value="5" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="ai-afterHours">AI share (%) <span class="ex">example assumption</span></label>
+<input id="ai-afterHours" type="number" min="0" max="100" step="1" value="20" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Emergencies and triage hand-off</legend>
+<p class="why"><span class="lock">Keep human.</span> A caller who might need urgent care gets a person, not an automated answer.</p>
+<div class="pair">
+<div>
+<label for="hours-emergencies">Hours this week <span class="ex">example assumption</span></label>
+<input id="hours-emergencies" type="number" min="0" step="0.1" value="4" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="ai-emergencies">AI share (%) <span class="ex">kept at 0%</span></label>
+<input id="ai-emergencies" type="number" min="0" max="0" step="1" value="0" disabled inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Angry or upset patients</legend>
+<p class="why"><span class="lock">Keep human.</span> An upset patient needs a person who can listen and decide.</p>
+<div class="pair">
+<div>
+<label for="hours-angry">Hours this week <span class="ex">example assumption</span></label>
+<input id="hours-angry" type="number" min="0" step="0.1" value="4" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="ai-angry">AI share (%) <span class="ex">kept at 0%</span></label>
+<input id="ai-angry" type="number" min="0" max="0" step="1" value="0" disabled inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Money and treatment-plan conversations</legend>
+<p class="why"><span class="lock">Keep human.</span> Fees and treatment-plan money stay with a person the patient can question.</p>
+<div class="pair">
+<div>
+<label for="hours-money">Hours this week <span class="ex">example assumption</span></label>
+<input id="hours-money" type="number" min="0" step="0.1" value="5" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="ai-money">AI share (%) <span class="ex">kept at 0%</span></label>
+<input id="ai-money" type="number" min="0" max="0" step="1" value="0" disabled inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<p><button id="reset" type="button">Reset to example assumptions</button></p>
+<div id="out" aria-live="polite"></div>
+
+<p class="next-step"><strong>Next step.</strong> <a href="../first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns this kind of check into a one-page report on your after-hours and lunch calls, in 3 business days.</p>
+
+<h2>How this comparison is built</h2>
+<ul>
+<li>Monthly payroll = hourly wage × hours per week × 4.33 × (1 + overhead ÷ 100). 4.33 is 52 ÷ 12, rounded, so a week of pay can be written as a month. It is not a measured workweek and not a wage figure.</li>
+<li>Today uses the current wage, current weekly hours, and the overhead percent.</li>
+<li>Staff + AI uses the option B wage and option B weekly hours with the same overhead, then adds the AI tool's monthly cost. The tool cost is not multiplied by overhead.</li>
+<li>Monthly difference = today's monthly cost − the staff + AI monthly cost. Positive means staff + AI is lower on the numbers you typed.</li>
+<li>Hours freed per week = each task's hours × the share you mark for AI. Emergencies and triage hand-off, angry or upset patients, and money or treatment-plan conversations are locked at 0%.</li>
+<li>Verdicts on the tasks you can edit: 60% or more is Automate, 20% up to just under 60% is Assist, under 20% is Keep human.</li>
+<li>Savings only exist if hours are actually reduced or redeployed. Paying the old schedule and adding a tool bill does not create the lower number in your bank account.</li>
+<li>Where it is required, the AI must disclose that it is not a human. This page does not decide whether that applies to your office.</li>
+</ul>
+
+<p><small>This calculator is vendor-neutral. To test any vendor before going live, use the free <a href="/ai-receptionist-scorecard/">AI Receptionist Test-Call Scorecard</a>. To estimate missed new patients from unanswered calls, use the free <a href="/dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>. To ask every patient for a Google review the same way, use the free <a href="/dental-review-request-kit/">Dental Review-Request Kit</a>. We also run <a href="/first-ring/">First Ring</a>, a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Educational only, not legal, medical, or financial advice.</b> The result is arithmetic on the numbers you type. It is not a wage survey, not a staffing recommendation, and not a promise that a tool will cover any task. A lower monthly figure is not money saved unless paid hours are actually reduced or redeployed. Nothing is stored or sent. Updated 2026-12-17.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-front-desk-cost">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above.</p></noscript>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function readForm(){
+  const tasks=DFDC.TASKS.map(t=>({
+    id:t.id,
+    hours:$('hours-'+t.id).value,
+    aiPct:t.locked?0:$('ai-'+t.id).value
+  }));
+  return {
+    currentWage:$('currentWage').value,
+    currentHours:$('currentHours').value,
+    overheadPct:$('overheadPct').value,
+    optionWage:$('optionWage').value,
+    optionHours:$('optionHours').value,
+    aiMonthly:$('aiMonthly').value,
+    tasks:tasks
+  };
+}
+function verdictClass(v){
+  if(v==='Automate')return 'v-automate';
+  if(v==='Assist')return 'v-assist';
+  return 'v-keep';
+}
+function render(){
+  DFDC.TASKS.forEach(t=>{ if(t.locked) $('ai-'+t.id).value='0'; });
+  const r=DFDC.calc(readForm());
+  if(r.error){
+    $('out').innerHTML='<p class="err">'+E(r.error)+'</p>';
+    return;
+  }
+  let h='<p class="big">'+E(r.sentence)+'</p>';
+  h+='<p>Today: <b>'+E(DFDC.money(r.todayMonthly))+'</b> a month. Staff + AI: <b>'+E(DFDC.money(r.optionMonthly))+'</b> a month.</p>';
+  h+='<p>Monthly difference (today minus staff + AI): <b>'+E(DFDC.money(r.difference))+'</b>.</p>';
+  h+='<p>Hours marked for AI: <b>'+E(DFDC.fmtTrim(r.hoursFreed))+'</b> per week. Paid hours: '+E(DFDC.fmtTrim(r.currentHours))+' today, '+E(DFDC.fmtTrim(r.optionHours))+' on staff + AI.</p>';
+  h+='<h3>Per task</h3><ul>';
+  r.tasks.forEach(function(t){
+    h+='<li><span class="'+verdictClass(t.verdict)+'">'+E(t.verdict)+'</span> — '+E(t.name)+' ('+E(DFDC.fmtTrim(t.aiPct))+'% of '+E(DFDC.fmtTrim(t.hours))+' h)';
+    if(t.locked) h+='. '+E(t.why);
+    h+='</li>';
+  });
+  h+='</ul>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){ h+='<li>'+E(line)+'</li>'; });
+  h+='</ul>';
+  h+='<label for="summary">Copyable summary</label>';
+  h+='<textarea id="summary" readonly></textarea>';
+  h+='<p><button id="copy" type="button">Copy summary</button></p>';
+  $('out').innerHTML=h;
+  $('summary').value=r.summary;
+  $('copy').onclick=function(){
+    const t=$('summary');
+    const btn=$('copy');
+    t.focus();
+    t.select();
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(t.value).then(function(){btn.textContent='Copied';}).catch(function(){document.execCommand('copy');btn.textContent='Copied';});
+        return;
+      }
+    }catch(e){}
+    try{document.execCommand('copy');}catch(e){}
+    btn.textContent='Copied';
+  };
+}
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('reset').onclick=function(){
+  const d=DFDC.DEFAULTS;
+  $('currentWage').value=d.currentWage;
+  $('currentHours').value=d.currentHours;
+  $('overheadPct').value=d.overheadPct;
+  $('optionWage').value=d.optionWage;
+  $('optionHours').value=d.optionHours;
+  $('aiMonthly').value=d.aiMonthly;
+  d.tasks.forEach(function(t){
+    $('hours-'+t.id).value=t.hours;
+    $('ai-'+t.id).value=DFDC.isLocked(t.id)?0:t.aiPct;
+  });
+  render();
+};
+render();
+</script></body></html>
