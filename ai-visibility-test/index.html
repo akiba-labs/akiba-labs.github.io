@@ -1,0 +1,320 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will AI recommend your clinic? Prompt test</title>
+<meta name="description" content="Free prompt test for dental clinics. Run 6 local prompts yourself in ChatGPT, Gemini, Perplexity, or Claude, paste the answers, and see mention rate, share of voice, and 3 fixes. Nothing is sent or stored. A sample, not a ranking. Not marketing advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/ai-visibility-test/">
+<meta property="og:title" content="Will AI recommend your clinic? Prompt test"><meta property="og:description" content="Paste what ChatGPT, Gemini, Perplexity, or Claude answered. Mention rate, share of voice, and 3 fixes. Free, in your browser. A sample, not a ranking."><meta property="og:url" content="https://akiba-labs.github.io/ai-visibility-test/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Akiba Labs free tools"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the AI visibility prompt test work?","acceptedAnswer":{"@type":"Answer","text":"You copy six prompts, run each one yourself while logged out in a fresh chat, and paste the answers. The page counts whether the clinic name, a name variant, or the website domain appears, how early that is among the competitors you named, whether the domain is cited, and whether hours or a phone number disagree with what you typed. It then picks 3 fixes from a fixed list."}},{"@type":"Question","name":"Does this page call ChatGPT, Gemini, Perplexity, or Claude?","acceptedAnswer":{"@type":"Answer","text":"No. You run the prompts and paste the text. The score is calculated in your browser. Nothing is sent."}},{"@type":"Question","name":"Is a mention rate a ranking?","acceptedAnswer":{"@type":"Answer","text":"No. Results vary by run, date, and location. This is a sample of the answers you pasted, not a ranking and not a guarantee."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. Nothing is sent or saved. There is no account."}}]}</script>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}label{display:block;margin:.8rem 0 .2rem;font-weight:600}input,textarea{font-size:1rem;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}textarea{min-height:5.5rem}button{font-size:1rem;padding:.5rem .9rem;margin:.6rem .5rem 0 0;cursor:pointer}fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}legend{font-weight:700;padding:0 .3rem}.checks label{display:inline-block;font-weight:400;margin:.35rem .9rem .35rem 0}input[type=checkbox]{width:auto;margin-right:.35rem}.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}#prompts{padding-left:0;margin:.4rem 0 0}.prompt{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-start;border:1px solid #ddd;border-radius:8px;padding:.6rem .75rem;margin:.5rem 0;list-style:none}.prompt .num{font-weight:700;min-width:1.2rem;padding-top:.2rem}.prompt p{flex:1 1 14rem;margin:.2rem 0}#out{margin-top:1.2rem}#out:empty{display:none}.note{background:#f4f4f4;border-radius:8px;padding:.8rem 1rem}.err{color:#b00020;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid #ddd;border-radius:8px;padding:.8rem;font-family:ui-monospace,monospace;font-size:.9rem}small{color:#555}h1{font-size:1.6rem;line-height:1.25}ul,ol{padding-left:1.2rem}li{margin:.35rem 0}</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=ai-visibility-test">Akiba Labs</a> / free tools</p>
+<h1>Will AI recommend your clinic? Prompt test</h1>
+<p><strong>Answer first:</strong> this page does not ask an assistant anything. You run 6 prompts yourself, paste the answers, and the page counts whether your clinic was named.</p>
+<p class="note">Results vary by run, date, and location. This is a sample of the answers you pasted, not a ranking and not a guarantee.</p>
+<h2>Step 1. Your clinic</h2>
+<label for="clinic">Clinic name</label>
+<input id="clinic" type="text" autocomplete="off" spellcheck="false">
+<label for="variants">Other names or abbreviations <span class="hint">Commas or new lines. Matched along with the clinic name, ignoring capitals.</span></label>
+<textarea id="variants" rows="2" autocomplete="off" spellcheck="false"></textarea>
+<label for="domain">Website domain <span class="hint">Example shape: yourclinic.com. A mention of this domain counts, and a citation is counted separately from the name.</span></label>
+<input id="domain" type="text" autocomplete="off" spellcheck="false" inputmode="url">
+<label for="city">City</label>
+<input id="city" type="text" autocomplete="off">
+<label for="neighborhood">Neighborhood</label>
+<input id="neighborhood" type="text" autocomplete="off">
+<label for="insurance">Insurance plan named in prompt 6 <span class="hint">Used only to fill that prompt. It is not a statement about coverage.</span></label>
+<input id="insurance" type="text" autocomplete="off">
+<label for="competitors">Local competitors, up to 3 <span class="hint">Optional. One per line or separated by commas. Only these names are compared for share of voice.</span></label>
+<textarea id="competitors" rows="3" autocomplete="off" spellcheck="false"></textarea>
+<label for="hours">Hours you want treated as correct <span class="hint">Optional. Example format, not a real schedule: Mon-Fri 8:00am-5:00pm, Saturday closed, Sunday closed. An answer that states something else for your clinic is flagged.</span></label>
+<input id="hours" type="text" autocomplete="off">
+<label for="phone">Phone number you want treated as correct <span class="hint">Optional. A different phone number in the same passage as the clinic is flagged. Absence of a phone is not.</span></label>
+<input id="phone" type="text" autocomplete="off" inputmode="tel">
+<h2>Step 2. Copy the 6 prompts</h2>
+<p id="promptNote">Run each prompt logged out, in a fresh chat, so an earlier question does not carry over. Use ChatGPT, Gemini, Perplexity, or Claude. The six prompts are: best dentist in {city}; emergency dentist open Saturday in {city}; dentist accepting new patients {city}; invisalign in {city}; {clinic} reviews; dentist near {neighborhood} that takes {insurance}. Braces mean that blank is still empty.</p>
+<ol id="prompts"></ol>
+<h2>Step 3. Paste the answers</h2>
+<p>Select each assistant you actually ran, up to all four. One box per prompt. Empty boxes are skipped.</p>
+<div class="checks" id="assistantChecks"></div>
+<div id="answerPanels"></div>
+<p>
+<button id="score" type="button">Score pasted answers</button>
+<button id="example" type="button">Load fictional example</button>
+<button id="reset" type="button">Reset</button>
+</p>
+<p class="hint">The fictional example is a made-up practice (a .example domain and a 555 phone). It is there so the score is visible. It is not a measured result.</p>
+<div id="out" aria-live="polite"></div>
+<h2>How a pasted answer is counted</h2>
+<ul>
+<li>The clinic is mentioned if the name, a variant, or the domain appears, ignoring capitals. A longer host that merely contains those letters does not count.</li>
+<li>Position is the number on the list when the answer numbers businesses. Otherwise it is the order of the first mention among the clinic and the competitors you typed.</li>
+<li>Each competitor counts once per answer. The clinic counts once per answer. Share of voice is clinic mentions divided by clinic mentions plus competitor mentions.</li>
+<li>A domain citation is separate: the website domain has to appear, not only the name.</li>
+<li>Hours and phone are flagged only when you typed a correct value and the passage about the clinic states something else. A competitor's hours or phone are not treated as yours.</li>
+<li>The 3 fixes are chosen from this fixed list, in this order when nothing more specific turned up: Google Business Profile complete, including hours; review count and recency; NAP consistency (name, address, phone); Dentist schema on the website; a page for each service people ask about; third-party listings.</li>
+</ul>
+<p>The 15-point checklist of those same public signals is the free <a href="../ai-clinic-check/">AI Clinic Check</a>. This page does not replace it. Neither one calls an assistant.</p>
+<p><small><b>Educational information only, not legal, medical, marketing, or financial advice.</b> Nobody outside those companies publishes the exact rules assistants use, and the rules change. A high mention rate in this sample is not a promise of future answers. Nothing is sent or stored. Updated 2026-12-17.</small></p>
+<p><small>This sample is free. For a paid one-page report on the phones and the reviews, see the <a href="../first-ring/#audit">Front-Desk Missed-Call Audit</a>. First Ring is a paid service for dental practices in Phoenix. This page does not sign you up. Related free checks: <a href="../ai-clinic-check/">AI Clinic Check</a>, <a href="../review-reply/">Review Reply Polisher</a>, <a href="../ai-receptionist-scorecard/">AI Receptionist Test-Call Scorecard</a>, <a href="../dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>, <a href="../dental-front-desk-cost/">Dental Front-Desk Cost</a>, and <a href="../dental-review-request-kit/">Dental Review-Request Kit</a>.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=ai-visibility-test">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to fill the prompts and score pasted answers. The check runs only in your browser. Nothing is sent or stored. The six prompts are listed above.</p></noscript>
+<script src="scorer.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+var scored=false;
+
+function el(tag, text){
+  var node=document.createElement(tag);
+  if(text!=null) node.textContent=text;
+  return node;
+}
+function clear(node){
+  while(node.firstChild) node.removeChild(node.firstChild);
+}
+function readProfile(){
+  return {
+    clinicName:$('clinic').value,
+    variants:$('variants').value,
+    domain:$('domain').value,
+    city:$('city').value,
+    neighborhood:$('neighborhood').value,
+    insurance:$('insurance').value,
+    competitors:$('competitors').value,
+    hours:$('hours').value,
+    phone:$('phone').value
+  };
+}
+function copyText(text, button){
+  var original=button.textContent;
+  function done(){
+    button.textContent='Copied';
+    setTimeout(function(){button.textContent=original}, 1500);
+  }
+  function fallback(){
+    var area=document.createElement('textarea');
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand('copy');
+    document.body.removeChild(area);
+    done();
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  }else fallback();
+}
+function renderPrompts(){
+  var list=$('prompts');
+  var built=AIV.prompts(readProfile());
+  clear(list);
+  built.forEach(function(item, index){
+    var li=el('li');
+    li.className='prompt';
+    var num=el('span', String(index+1));
+    num.className='num';
+    var p=el('p', item.text);
+    p.id='prompt-'+item.id;
+    var btn=el('button', 'Copy');
+    btn.type='button';
+    btn.setAttribute('aria-label', 'Copy prompt '+(index+1));
+    btn.addEventListener('click', function(){copyText(p.textContent, btn)});
+    li.appendChild(num);
+    li.appendChild(p);
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+  var labels=document.querySelectorAll('[data-prompt-label]');
+  for(var i=0;i<labels.length;i++){
+    var id=labels[i].getAttribute('data-prompt-label');
+    for(var j=0;j<built.length;j++){
+      if(built[j].id===id) labels[i].textContent=built[j].text;
+    }
+  }
+}
+function buildAssistants(){
+  AIV.ASSISTANTS.forEach(function(assistant){
+    var label=el('label');
+    var box=document.createElement('input');
+    box.type='checkbox';
+    box.id='use-'+assistant.id;
+    label.appendChild(box);
+    label.appendChild(document.createTextNode(' '+assistant.name));
+    $('assistantChecks').appendChild(label);
+    var field=el('fieldset');
+    field.id='panel-'+assistant.id;
+    field.hidden=true;
+    field.appendChild(el('legend', assistant.name));
+    AIV.prompts({}).forEach(function(item){
+      var areaId='ans-'+assistant.id+'-'+item.id;
+      var lab=el('label', item.text);
+      lab.setAttribute('data-prompt-label', item.id);
+      lab.htmlFor=areaId;
+      var area=document.createElement('textarea');
+      area.id=areaId;
+      area.rows=4;
+      area.spellcheck=false;
+      area.autocomplete='off';
+      area.addEventListener('input', function(){scored=true; renderResult()});
+      field.appendChild(lab);
+      field.appendChild(area);
+    });
+    $('answerPanels').appendChild(field);
+    box.addEventListener('change', function(){field.hidden=!box.checked});
+  });
+}
+function readAnswers(){
+  var grouped={};
+  AIV.ASSISTANTS.forEach(function(assistant){
+    if(!$('use-'+assistant.id).checked) return;
+    grouped[assistant.id]=AIV.prompts({}).map(function(item){
+      return $('ans-'+assistant.id+'-'+item.id).value;
+    });
+  });
+  return grouped;
+}
+function methodLabel(method){
+  if(method==='numbered-list') return 'numbered list';
+  if(method==='mention-order') return 'order of first mention';
+  return method;
+}
+function renderResult(){
+  var profile=readProfile();
+  profile.answersByAssistant=readAnswers();
+  var result=AIV.score(profile);
+  var out=$('out');
+  clear(out);
+  out.appendChild(el('p', result.disclaimer)).className='note';
+  if(result.error){
+    out.appendChild(el('p', result.error)).className='err';
+  }else if(!result.pasted){
+    out.appendChild(el('p', 'No answers pasted yet. Empty boxes are skipped. Share of voice was not calculated.'));
+  }else{
+    out.appendChild(el('p', 'Mention rate: '+result.mentioned+'/'+result.pasted+' ('+AIV.formatPct(result.mentionRate)+'). Counted once per pasted answer.'));
+    var rates=el('ul');
+    result.assistants.forEach(function(assistant){
+      var line=assistant.pasted
+        ? assistant.name+': '+assistant.mentioned+'/'+assistant.pasted+' ('+AIV.formatPct(assistant.mentionRate)+').'
+        : assistant.name+': no answers pasted.';
+      rates.appendChild(el('li', line));
+    });
+    out.appendChild(rates);
+    if(!result.competitors.length){
+      out.appendChild(el('p', 'Share of voice was not calculated because no competitor names were entered.'));
+    }else if(result.shareOfVoice==null){
+      out.appendChild(el('p', 'Share of voice was not calculated. None of the named businesses appeared in the pasted answers.'));
+    }else{
+      out.appendChild(el('p', 'Share of voice: '+result.clinicHits+' / ('+result.clinicHits+' + '+result.competitorHits+') = '+AIV.formatPct(result.shareOfVoice)+'. The clinic counts once per pasted answer. Each competitor counts once per answer.'));
+      var names=Object.keys(result.competitorCounts);
+      if(names.length){
+        var compList=el('ul');
+        names.forEach(function(name){
+          compList.appendChild(el('li', name+': '+result.competitorCounts[name]+(result.competitorCounts[name]===1?' answer':' answers')));
+        });
+        out.appendChild(compList);
+      }
+    }
+    if(result.domain) out.appendChild(el('p', 'Answers citing '+result.domain+': '+result.domainCitations+'/'+result.pasted+'.'));
+    if(result.hours) out.appendChild(el('p', 'Answers with hours that do not match what you entered: '+result.wrongHoursCount+'.'));
+    if(result.phoneReady) out.appendChild(el('p', 'Answers with a different phone number: '+result.wrongPhoneCount+'.'));
+    if(result.competitorsTruncated) out.appendChild(el('p', 'Only the first 3 competitor names are counted.'));
+    out.appendChild(el('h3', 'Per answer'));
+    var details=el('ul');
+    result.answers.forEach(function(answer){
+      if(answer.empty) return;
+      var parts=[answer.assistantName+' / '+(answer.prompt||answer.promptId)+': '];
+      if(!answer.mentioned) parts.push('clinic not mentioned');
+      else{
+        parts.push('mentioned ('+answer.matchedOn+(answer.matchedText?': '+answer.matchedText:'')+')');
+        if(answer.position!=null) parts.push(', position '+answer.position+' ('+methodLabel(answer.positionMethod)+')');
+      }
+      if(answer.competitors.length) parts.push('. Competitors: '+answer.competitors.join(', '));
+      parts.push('. Domain '+(answer.citesDomain?'cited':'not cited'));
+      if(answer.wrongHours) parts.push('. Hours do not match');
+      if(answer.wrongPhone) parts.push('. Phone does not match');
+      if(answer.hoursNotes.length) parts.push('. '+answer.hoursNotes.join(' '));
+      if(answer.phoneNotes.length) parts.push('. '+answer.phoneNotes.join(' '));
+      details.appendChild(el('li', parts.join('')));
+    });
+    out.appendChild(details);
+  }
+  out.appendChild(el('h3', '3 fixes'));
+  var fixes=el('ol');
+  result.fixes.forEach(function(fix){
+    var li=el('li');
+    var title=el('strong', fix.title);
+    li.appendChild(title);
+    li.appendChild(document.createTextNode('. '+fix.reason+' '+fix.detail));
+    fixes.appendChild(li);
+  });
+  out.appendChild(fixes);
+  out.appendChild(el('label', 'Plain-text summary')).htmlFor='summary';
+  var pre=el('pre', result.summary);
+  pre.id='summary';
+  pre.tabIndex=0;
+  out.appendChild(pre);
+  var copy=el('button', 'Copy summary');
+  copy.type='button';
+  copy.addEventListener('click', function(){copyText(pre.textContent, copy)});
+  out.appendChild(copy);
+  var cta=el('p');
+  cta.appendChild(document.createTextNode('This sample is free. For a paid one-page report on the phones and the reviews, see the '));
+  var audit=el('a', 'Front-Desk Missed-Call Audit');
+  audit.href='../first-ring/#audit';
+  cta.appendChild(audit);
+  cta.appendChild(document.createTextNode('. This page does not sign you up.'));
+  out.appendChild(cta);
+}
+function setValue(id, value){
+  $(id).value=value;
+}
+function loadExample(){
+  setValue('clinic', 'Sunrise Dental');
+  setValue('variants', 'Sunrise Dentistry, SR Dental');
+  setValue('domain', 'sunrisedental.example');
+  setValue('city', 'Phoenix');
+  setValue('neighborhood', 'Arcadia');
+  setValue('insurance', 'Delta Dental');
+  setValue('competitors', 'Oak Street Dental\nMesa Ridge Dental');
+  setValue('hours', 'Mon-Fri 8:00am-5:00pm, Saturday closed, Sunday closed');
+  setValue('phone', '(480) 555-0142');
+  AIV.ASSISTANTS.forEach(function(assistant){
+    var box=$('use-'+assistant.id);
+    var on=assistant.id==='chatgpt'||assistant.id==='gemini';
+    box.checked=on;
+    $('panel-'+assistant.id).hidden=!on;
+    AIV.prompts({}).forEach(function(item){
+      $('ans-'+assistant.id+'-'+item.id).value='';
+    });
+  });
+  $('ans-chatgpt-best').value='1. Oak Street Dental\n2. Sunrise Dental is open Saturday 9am-1pm.';
+  $('ans-chatgpt-emergency').value='Sunrise Dental can see a toothache. Call (480) 555-0199.';
+  $('ans-chatgpt-new-patients').value='Mesa Ridge Dental is accepting patients.';
+  $('ans-gemini-reviews').value='People mention SR Dental. https://sunrisedental.example is closed Saturday. Call (480) 555-0142.';
+  scored=true;
+  renderPrompts();
+  renderResult();
+  $('out').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function resetAll(){
+  ['clinic','variants','domain','city','neighborhood','insurance','competitors','hours','phone'].forEach(function(id){$(id).value=''});
+  AIV.ASSISTANTS.forEach(function(assistant){
+    $('use-'+assistant.id).checked=false;
+    $('panel-'+assistant.id).hidden=true;
+    AIV.prompts({}).forEach(function(item){
+      $('ans-'+assistant.id+'-'+item.id).value='';
+    });
+  });
+  scored=false;
+  clear($('out'));
+  renderPrompts();
+}
+['clinic','variants','domain','city','neighborhood','insurance','competitors','hours','phone'].forEach(function(id){
+  $(id).addEventListener('input', function(){
+    renderPrompts();
+    if(scored) renderResult();
+  });
+});
+$('score').addEventListener('click', function(){scored=true; renderResult()});
+$('example').addEventListener('click', loadExample);
+$('reset').addEventListener('click', resetAll);
+buildAssistants();
+renderPrompts();
+</script></body></html>
