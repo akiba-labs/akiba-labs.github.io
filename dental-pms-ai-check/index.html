@@ -1,0 +1,178 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental PMS AI-Integration Checker</title>
+<meta name="description" content="Will this AI receptionist work with your dental practice software, or only take a message? Open Dental, Dentrix, Dentrix Ascend, Eaglesoft, Curve Hero, and Denticon, from each vendor's own pages. In your browser. Nothing sent.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-pms-ai-check/">
+<meta property="og:title" content="Dental PMS AI-Integration Checker"><meta property="og:description" content="Will this AI tool work with your practice software? Official integration route, what it can read or write, and the questions to ask before you sign. Free, in your browser."><meta property="og:url" content="https://akiba-labs.github.io/dental-pms-ai-check/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-pms-ai-check/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dental PMS AI-Integration Checker: will this AI tool work with your practice software?"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-pms-ai-check/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will an AI receptionist book into my dental practice software?","acceptedAnswer":{"@type":"Answer","text":"Only if that vendor is on the integration route the PMS company publishes, and only for the reads and writes that route actually includes. Taking a message, sending your office a text, or keeping a calendar in the AI tool is not the same as writing the appointment into Dentrix, Dentrix Ascend, Eaglesoft, Open Dental, Curve Hero, or Denticon. This page repeats what each PMS vendor published on the linked pages. It does not connect to your software."}},{"@type":"Question","name":"What should I ask an AI receptionist vendor before I sign?","acceptedAnswer":{"@type":"Answer","text":"Pick your PMS on this page and use the questions for that integration model. Ask which official program they are in, which permissions or categories they have, whether they can book and cancel, and how your office turns them off. If they cannot point to the PMS vendor's own program, treat the tool as message-taking until they can. Then confirm the same answers with the PMS vendor."}},{"@type":"Question","name":"How current is this checker?","acceptedAnswer":{"@type":"Answer","text":"The facts were checked against each vendor's own website or developer docs on 2026-12-18. API and partner terms change. A price, a permission name, or an authorized-vendor row can move. Confirm the live status with your PMS vendor and with the AI vendor before you sign."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The page runs in your browser. The PMS you select is not sent or saved. Nothing is uploaded."}}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:800px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+h1{font-size:1.6rem;line-height:1.25}
+h2{font-size:1.2rem;margin:1.4rem 0 .4rem}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+button{font-size:1rem;padding:.5rem .9rem;margin:.4rem .4rem 0 0;cursor:pointer;font-family:inherit}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.6rem 0 1rem}
+.pick{margin:0;text-align:left;background:#fff;border:1px solid #ddd;border-radius:8px;padding:.55rem .7rem}
+.pick b{display:block}
+.pick span{display:block;font-weight:400;color:#555;font-size:.85rem}
+.pick.on{border-color:#222;background:#f4f4f4}
+#detail{margin-top:.4rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+.route{font-weight:700}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;padding:.05rem .4rem;border-radius:4px;margin-right:.35rem}
+.tag-documented{background:#e5f6ea;color:#11702f}
+.tag-partial{background:#fff4df;color:#9a5b00}
+.tag-verify{background:#eee;color:#222}
+.cap{margin:.7rem 0;padding-top:.2rem}
+.cap p{margin:.25rem 0}
+ol,ul{padding-left:1.2rem}
+li{margin:.35rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:640px}
+th,td{border-bottom:1px solid #ddd;text-align:left;vertical-align:top;padding:.4rem .45rem}
+th{font-size:.82rem}
+.scroll{overflow-x:auto;margin:.4rem 0 1rem}
+a{overflow-wrap:anywhere}
+small{color:#555}
+textarea{width:100%;box-sizing:border-box;min-height:12rem;font:inherit;font-size:16px;padding:.4rem}
+@media(max-width:560px){.picks{grid-template-columns:1fr}body{margin:1rem auto}}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-pms-ai-check">Akiba Labs</a> / free tools</p>
+<h1>Dental PMS AI-Integration Checker</h1>
+<p><strong>Will this AI tool work with my practice software?</strong> A dental AI receptionist either writes into the practice management software (PMS), or it only takes a message. This page shows the official integration route for six PMSs, what an AI receptionist can realistically read or write, and the questions to ask before you sign. Every fact is from that vendor's own site. Last checked: 2026-12-18.</p>
+<p>Pick the software your front desk uses. If the vendor cannot point to the program below, treat the tool as message-taking until they can.</p>
+
+<div class="picks" id="picks" role="group" aria-label="Practice management software"></div>
+<div id="detail" aria-live="polite"></div>
+
+<h2>Questions to ask before you sign</h2>
+<label for="qs">Checklist for the PMS you selected. Copy it into an email.</label>
+<textarea id="qs" readonly></textarea>
+<p><button id="copy" type="button">Copy checklist</button></p>
+
+<h2>Official sources</h2>
+<div id="sources"></div>
+
+<h2>Comparison</h2>
+<p>Short form of the same sources. Open a row's PMS above for the full wording and the links.</p>
+<div class="scroll">
+<table id="compare">
+<thead><tr><th>PMS</th><th>Official route</th><th>Schedule</th><th>Patient lookup</th><th>Insurance</th><th>Notes</th><th>Office can turn it off</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<h2>Common questions</h2>
+<h3>Will an AI receptionist book into my dental practice software?</h3>
+<p>Only if that vendor is on the integration route the PMS company publishes, and only for the reads and writes that route actually includes. Taking a message, texting the office, or keeping a separate calendar is a different product from writing the visit into the PMS. This page does not connect to your software.</p>
+<h3>What should I ask an AI receptionist vendor before I sign?</h3>
+<p>Use the checklist for your PMS. Ask which official program they are in, which permissions or categories they have, whether they can book and cancel, and how your office turns them off. Then ask your PMS vendor the same questions.</p>
+<h3>How current is this checker?</h3>
+<p>Last checked: 2026-12-18, against each vendor's own pages linked above. A permission, a fee, or an authorized-vendor row can change after that date.</p>
+<h3>Is anything stored?</h3>
+<p>No. The check runs in your browser. The PMS you select is not sent or saved.</p>
+
+<p class="next-step"><strong>Next step.</strong> <a href="/first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns a phone check into a one-page report on your after-hours and lunch calls, in 3 business days. It does not test a PMS integration.</p>
+
+<p><small><b>Educational disclaimer.</b> PMS API and partner terms change. This page repeats what each vendor had published on the linked pages on 2026-12-18. It is not a promise that an AI tool is connected, certified, or allowed to book. Confirm the live integration with your PMS vendor and with the AI vendor before you sign. A tool that takes a message is not a tool that writes the appointment into the PMS. Not legal, medical, HIPAA, or purchasing advice. Nothing is stored or sent.</small></p>
+<p><small>Related free tools: <a href="/ai-receptionist-scorecard/">AI Receptionist Test-Call Scorecard</a>, <a href="/dental-front-desk-cost/">Dental Front-Desk Cost</a>, <a href="/dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>. We also run <a href="/first-ring/">First Ring</a>, a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-pms-ai-check">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to switch PMS. The facts are in this page's script and run only in your browser. Nothing is sent or stored. Last checked: 2026-12-18.</p></noscript>
+<script src="pms.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DATA=PMSCHECK;
+let current=DATA.PMS[0].id;
+
+function statusTag(status){
+  const label=DATA.STATUS_LABEL[status]||status;
+  return '<span class="tag tag-'+status+'">'+E(label)+'</span>';
+}
+
+function renderPicks(){
+  let html='';
+  DATA.PMS.forEach(p=>{
+    const on=p.id===current;
+    html+='<button type="button" class="pick'+(on?' on':'')+'" data-id="'+E(p.id)+'" aria-pressed="'+(on?'true':'false')+'"><b>'+E(p.name)+'</b><span>'+E(p.vendor)+'</span></button>';
+  });
+  $('picks').innerHTML=html;
+}
+
+function renderDetail(){
+  const p=DATA.byId(current);
+  let html='<p class="route">'+E(p.routeLabel)+'</p>';
+  html+='<p>'+E(p.routeSummary)+'</p>';
+  html+='<h2>What an AI receptionist can read or write</h2>';
+  p.capabilities.forEach(c=>{
+    html+='<div class="cap"><p>'+statusTag(c.status)+'<b>'+E(c.area)+'</b></p><p>'+E(c.text)+'</p></div>';
+  });
+  html+='<p><small>Last checked: '+E(DATA.LAST_CHECKED)+'</small></p>';
+  $('detail').innerHTML=html;
+  let src='<ul>';
+  p.sources.forEach(s=>{
+    src+='<li><a href="'+E(s.url)+'">'+E(s.label)+'</a></li>';
+  });
+  src+='</ul>';
+  $('sources').innerHTML=src;
+  $('qs').value=DATA.checklistText(p);
+}
+
+function renderTable(){
+  const body=$('compare').querySelector('tbody');
+  let html='';
+  DATA.PMS.forEach(p=>{
+    html+='<tr><th scope="row"><button type="button" data-id="'+E(p.id)+'">'+E(p.name)+'</button></th>';
+    html+='<td>'+E(p.routeLabel)+'</td>';
+    html+='<td>'+E(p.compare.schedule)+'</td>';
+    html+='<td>'+E(p.compare.patient)+'</td>';
+    html+='<td>'+E(p.compare.insurance)+'</td>';
+    html+='<td>'+E(p.compare.notes)+'</td>';
+    html+='<td>'+E(p.compare.off)+'</td></tr>';
+  });
+  body.innerHTML=html;
+}
+
+function select(id){
+  if(!DATA.byId(id)) return;
+  current=id;
+  if(location.hash!=='#'+id) history.replaceState(null,'','#'+id);
+  renderPicks();
+  renderDetail();
+}
+
+function copyChecklist(){
+  const t=$('qs');
+  const btn=$('copy');
+  const done=()=>{btn.textContent='Copied'; setTimeout(()=>{btn.textContent='Copy checklist'}, 1500)};
+  t.focus();
+  t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{
+      try{document.execCommand('copy')}catch(e){}
+      done();
+    });
+    return;
+  }
+  try{document.execCommand('copy')}catch(e){}
+  done();
+}
+
+$('picks').addEventListener('click',e=>{
+  const b=e.target.closest && e.target.closest('button[data-id]');
+  if(!b) return;
+  select(b.getAttribute('data-id'));
+});
+$('compare').addEventListener('click',e=>{
+  const b=e.target.closest && e.target.closest('button[data-id]');
+  if(!b) return;
+  select(b.getAttribute('data-id'));
+  $('detail').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('copy').addEventListener('click',copyChecklist);
+window.addEventListener('hashchange',()=>{
+  const id=location.hash.replace(/^#/,'');
+  if(DATA.byId(id)) select(id);
+});
+
+renderTable();
+const start=location.hash.replace(/^#/,'');
+select(DATA.byId(start)?start:DATA.PMS[0].id);
+</script></body></html>
