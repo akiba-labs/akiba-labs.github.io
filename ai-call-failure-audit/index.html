@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Receptionist Call-Log Failure Audit</title>
+<meta name="description" content="Free audit for a dental clinic: enter a week or month of AI receptionist call logs and see the real task-completion rate, true cost per booked new patient including staff callback labor, the top failure mode, and a 5-point fix list. Your numbers only. Runs in your browser. Nothing stored. Not a vendor benchmark.">
+<link rel="canonical" href="https://akiba-labs.github.io/ai-call-failure-audit/">
+<meta property="og:title" content="AI Receptionist Call-Log Failure Audit"><meta property="og:description" content="Enter a week or month of AI receptionist call logs. Task-completion rate, true cost per booked new patient, top failure mode, and a 5-point fix list. Free, in your browser. Your numbers only."><meta property="og:url" content="https://akiba-labs.github.io/ai-call-failure-audit/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/ai-call-failure-audit/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI Receptionist Call-Log Failure Audit: task-completion rate and true cost per booked new patient from your call log"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/ai-call-failure-audit/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"AI Receptionist Call-Log Failure Audit","url":"https://akiba-labs.github.io/ai-call-failure-audit/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Runs locally in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side audit. A dental clinic enters a week or month of AI receptionist call-log counts and sees task-completion rate, staff callback labor, true cost per booked new patient, the top failure mode, and a 5-point fix list. Outputs use only the numbers entered and are not vendor benchmarks."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the task-completion rate calculated?","acceptedAnswer":{"@type":"Answer","text":"Completed bookings are new-patient bookings plus existing-patient bookings. Task-completion rate is completed bookings divided by total calls handled by the AI receptionist. The incomplete rate is 100% minus that rate. A week of counts is multiplied by 4.33 to write a month. 4.33 is 52 divided by 12, rounded. If total calls is 0, the rate is not a number."}},{"@type":"Question","name":"What is true cost per booked new patient?","acceptedAnswer":{"@type":"Answer","text":"Monthly staff callback hours equal unbooked messages, scaled to a month, times the callback minutes you enter, divided by 60. Labor cost is those hours times the front-desk hourly rate. True cost per booked new patient is the monthly AI fee plus that labor, divided by monthly booked new patients. The AI fee is already monthly, so it is not scaled again. If no new patients were booked, the cost is not a number."}},{"@type":"Question","name":"How is the top failure mode chosen?","acceptedAnswer":{"@type":"Answer","text":"The page compares four counts from the log: greeting hang-ups, mid-call silent drop-offs, callers who asked for a human with no live transfer, and unbooked messages that need a staff callback. The largest count is the top failure mode. A tie goes to the earlier point in the call. If every count is zero, there is no failure mode in those four buckets."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer;font-family:inherit}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.mode label{font-weight:400;margin:.35rem 0}
+.mode input{width:auto;margin-right:.4rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+#out:empty{display:none}
+.big{font-size:1.2rem;margin:.35rem 0}
+.note{background:#fff;border-radius:8px;padding:.6rem .8rem;margin:.6rem 0}
+textarea{width:100%;box-sizing:border-box;min-height:14rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:640px}
+th,td{border-bottom:1px solid #ddd;text-align:left;vertical-align:top;padding:.4rem .45rem}
+th{font-size:.82rem}
+.scroll{overflow-x:auto;margin:.4rem 0 1rem}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+h2{font-size:1.2rem;margin:1.4rem 0 .4rem}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+@media(max-width:560px){.pair{grid-template-columns:1fr}body{margin:1rem auto}}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=ai-call-failure-audit">Akiba Labs</a> / free tools</p>
+<h1>AI Receptionist Call-Log Failure Audit</h1>
+<p><strong>Answer first:</strong> task-completion rate = completed bookings ÷ total calls the AI handled. True cost per booked new patient = (monthly AI fee + monthly staff callback labor) ÷ monthly booked new patients. The numbers already filled in are a sample clinic log so the page is not blank. They are not a vendor benchmark and not a measured average.</p>
+<p><button id="sample" type="button">Load sample clinic log</button></p>
+
+<fieldset class="mode">
+<legend>Sample period</legend>
+<label><input type="radio" name="period" value="week" checked> Week (×4.33/mo)</label>
+<label><input type="radio" name="period" value="month"> Month (×1/mo)</label>
+<p class="hint">4.33 is a rounded 52 ÷ 12, so a week of calls can be turned into a month. It is not a call volume.</p>
+</fieldset>
+
+<fieldset>
+<legend>Calls in this sample</legend>
+<label for="totalCalls">Total calls handled by AI receptionist <span class="ex">sample clinic log</span><span class="hint">Calls the AI answered in the week or month you are counting. An example, so you can see the arithmetic.</span></label>
+<input id="totalCalls" type="number" min="0" step="1" value="80" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Failure counts from the same log</legend>
+<p class="hint">Count each bucket from the call log. The four counts do not have to add up to total calls. One call can sit in more than one bucket, and some calls finish for a reason you did not tally.</p>
+<label for="greetingHangups">Greeting hang-ups (caller hung up during intro) <span class="ex">sample clinic log</span></label>
+<input id="greetingHangups" type="number" min="0" step="1" value="12" inputmode="decimal" autocomplete="off">
+<label for="midCallDropoffs">Mid-call silent drop-offs / dead air <span class="ex">sample clinic log</span></label>
+<input id="midCallDropoffs" type="number" min="0" step="1" value="6" inputmode="decimal" autocomplete="off">
+<label for="askedForHuman">Caller asked for a human (no live transfer available) <span class="ex">sample clinic log</span></label>
+<input id="askedForHuman" type="number" min="0" step="1" value="10" inputmode="decimal" autocomplete="off">
+<label for="unbookedMessages">Unbooked messages taken (requiring staff callback) <span class="ex">sample clinic log</span></label>
+<input id="unbookedMessages" type="number" min="0" step="1" value="18" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Completed bookings</legend>
+<div class="pair">
+<div>
+<label for="newPatients">New patients <span class="ex">sample clinic log</span></label>
+<input id="newPatients" type="number" min="0" step="1" value="8" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="existingPatients">Existing patients <span class="ex">sample clinic log</span></label>
+<input id="existingPatients" type="number" min="0" step="1" value="22" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+<p class="hint">A completed booking is a visit written on the book. A message the desk still has to call back is not a completed booking.</p>
+</fieldset>
+
+<fieldset>
+<legend>Cost of the AI and the callbacks</legend>
+<label for="monthlyFee">Monthly AI receptionist / service fee ($) <span class="ex">sample clinic log</span><span class="hint">The monthly bill as billed. It is not multiplied by 4.33. An example, not a price list.</span></label>
+<input id="monthlyFee" type="number" min="0" step="0.01" value="300" inputmode="decimal" autocomplete="off">
+<div class="pair">
+<div>
+<label for="callbackMinutes">Average staff callback minutes per unbooked message <span class="ex">sample clinic log</span></label>
+<input id="callbackMinutes" type="number" min="0" step="0.1" value="8" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="hourlyRate">Front-desk hourly rate ($/hr) <span class="ex">sample clinic log</span></label>
+<input id="hourlyRate" type="number" min="0" step="0.01" value="22" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<div id="out" aria-live="polite"></div>
+
+<h2>How this audit is built</h2>
+<ul>
+<li>If the sample is a week, every call count is multiplied by 4.33 to write a month. If the sample is already a month, the multiplier is 1.</li>
+<li>Completed bookings = new-patient bookings + existing-patient bookings.</li>
+<li>Task-completion rate = completed bookings ÷ total calls. Incomplete rate = 100% − that rate. If total calls is 0, the rate is not shown as a number.</li>
+<li>Monthly staff callback hours = monthly unbooked messages × callback minutes ÷ 60. Labor cost = those hours × the hourly rate.</li>
+<li>True cost per booked new patient = (monthly AI fee + monthly callback labor) ÷ monthly booked new patients. If no new patients were booked, that cost is not a number.</li>
+<li>The top failure mode is the largest of the four failure counts. A tie goes to the earlier point in the call: greeting, then mid-call drop-off, then a request for a person, then an unbooked message.</li>
+<li>Negative or non-numeric entries are treated as 0, so a blank or a minus sign does not produce a broken result.</li>
+</ul>
+
+<h2>Voicemail vs human answering service vs AI + live transfer + PMS booking</h2>
+<p>This table is a category comparison, not a price list and not a vendor ranking. PMS means the practice management software the front desk already uses.</p>
+<div class="scroll">
+<table id="compare">
+<thead><tr><th>What the call needs</th><th>Voicemail</th><th>Human answering service</th><th>AI + live transfer + PMS booking</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<h2>Common questions</h2>
+<h3>How is the task-completion rate calculated?</h3>
+<p>Completed bookings are new-patient bookings plus existing-patient bookings. Task-completion rate is completed bookings divided by total calls handled by the AI receptionist. The incomplete rate is 100% minus that rate. A week of counts is multiplied by 4.33 to write a month. If total calls is 0, the rate is not a number.</p>
+<h3>What is true cost per booked new patient?</h3>
+<p>Monthly staff callback hours equal unbooked messages, scaled to a month, times the callback minutes you enter, divided by 60. Labor cost is those hours times the front-desk hourly rate. True cost per booked new patient is the monthly AI fee plus that labor, divided by monthly booked new patients. The AI fee is already monthly. If no new patients were booked, the cost is not a number.</p>
+<h3>How is the top failure mode chosen?</h3>
+<p>The page compares four counts from the log: greeting hang-ups, mid-call silent drop-offs, callers who asked for a human with no live transfer, and unbooked messages that need a staff callback. The largest count is the top failure mode. A tie goes to the earlier point in the call.</p>
+<h3>Is anything stored?</h3>
+<p>No. The calculation runs in your browser. Nothing is sent or saved.</p>
+
+<p class="next-step"><strong>Next step.</strong> <a href="../first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns a phone check into a one-page report on your after-hours and lunch calls, in 3 business days. It does not read your call log.</p>
+
+<p><small>Related free tools: <a href="../ai-receptionist-scorecard/">AI Receptionist Test-Call Scorecard</a>, <a href="../dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>, <a href="../dental-pms-ai-check/">Dental PMS AI-Integration Checker</a>, <a href="../dental-front-desk-cost/">Dental Front-Desk Cost</a>. We also run <a href="../first-ring/">First Ring</a>, a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Educational disclaimer.</b> Outputs are based solely on the numbers entered and are not vendor benchmarks. The result is arithmetic on your call log. It is not a ranking of AI receptionists, not a forecast, and not a promise that a change will book more patients. A caller who hung up may call back, call another practice, or not have booked. Nothing is stored or sent. Not legal, medical, or financial advice. Updated 2026-12-19.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=ai-call-failure-audit">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above.</p></noscript>
+<script src="audit.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function readForm(){
+  const period=document.querySelector('input[name="period"]:checked');
+  return {
+    period:period?period.value:'week',
+    totalCalls:$('totalCalls').value,
+    greetingHangups:$('greetingHangups').value,
+    midCallDropoffs:$('midCallDropoffs').value,
+    askedForHuman:$('askedForHuman').value,
+    unbookedMessages:$('unbookedMessages').value,
+    newPatients:$('newPatients').value,
+    existingPatients:$('existingPatients').value,
+    monthlyFee:$('monthlyFee').value,
+    callbackMinutes:$('callbackMinutes').value,
+    hourlyRate:$('hourlyRate').value
+  };
+}
+function fillSample(){
+  const d=ACFA.SAMPLE;
+  document.querySelector('input[name="period"][value="'+d.period+'"]').checked=true;
+  $('totalCalls').value=d.totalCalls;
+  $('greetingHangups').value=d.greetingHangups;
+  $('midCallDropoffs').value=d.midCallDropoffs;
+  $('askedForHuman').value=d.askedForHuman;
+  $('unbookedMessages').value=d.unbookedMessages;
+  $('newPatients').value=d.newPatients;
+  $('existingPatients').value=d.existingPatients;
+  $('monthlyFee').value=d.monthlyFee;
+  $('callbackMinutes').value=d.callbackMinutes;
+  $('hourlyRate').value=d.hourlyRate;
+}
+function renderCompare(){
+  const body=$('compare').querySelector('tbody');
+  let html='';
+  ACFA.COMPARE.forEach(function(row){
+    html+='<tr><th scope="row">'+E(row.topic)+'</th><td>'+E(row.voicemail)+'</td><td>'+E(row.human)+'</td><td>'+E(row.ai)+'</td></tr>';
+  });
+  body.innerHTML=html;
+}
+function copySummary(){
+  const t=$('summary');
+  const btn=$('copy');
+  const done=()=>{btn.textContent='Copied'; setTimeout(()=>{btn.textContent='Copy audit summary'}, 1500)};
+  t.focus();
+  t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{
+      try{document.execCommand('copy')}catch(e){}
+      done();
+    });
+    return;
+  }
+  try{document.execCommand('copy')}catch(e){}
+  done();
+}
+function render(){
+  const r=ACFA.calc(readForm());
+  let h='<p class="big">Task-completion rate: <b>'+E(ACFA.fmtPct(r.completionRate))+'</b></p>';
+  if(r.totalCalls===0){
+    h+='<p>Completed bookings: <b>'+E(ACFA.fmtTrim(r.completed))+'</b>. Total calls is 0, so the completion rate is not a number.</p>';
+  }else{
+    h+='<p>Incomplete rate: <b>'+E(ACFA.fmtPct(r.incompleteRate))+'</b>. Completed bookings: '+E(ACFA.fmtTrim(r.completed))+' of '+E(ACFA.fmtTrim(r.totalCalls))+' calls.</p>';
+  }
+  if(r.bookingsExceedCalls) h+='<p class="note">Bookings exceed the calls entered. Check the log before you use the rate.</p>';
+  h+='<p>Monthly staff callback hours: <b>'+E(ACFA.fmt2(r.callbackHours))+'</b>. Labor cost: <b>'+E(ACFA.money(r.laborCost))+'</b>.</p>';
+  if(r.costPerNewPatient==null){
+    h+='<p class="big">True cost per booked new patient: <b>not a number</b></p>';
+    h+='<p>No new patients were booked, so this cost is not divided by zero. Monthly AI fee plus callback labor is '+E(ACFA.money(r.monthlyCost))+'.</p>';
+  }else{
+    h+='<p class="big">True cost per booked new patient: <b>'+E(ACFA.money(r.costPerNewPatient))+'</b></p>';
+    h+='<p>'+E(ACFA.money(r.monthlyFee))+' AI fee + '+E(ACFA.money(r.laborCost))+' callback labor, divided by '+E(ACFA.fmt2(r.monthlyNewPatients))+' monthly booked new patients.</p>';
+  }
+  h+='<h3>Top failure mode: '+E(r.diagnosis.label)+'</h3>';
+  h+='<p>'+E(r.diagnosis.cause)+'</p>';
+  if(r.bucketsExceedCalls) h+='<p class="note">The four failure counts add up to more than total calls. They can overlap. The diagnosis uses the largest count as entered.</p>';
+  h+='<h3>5-point fix checklist</h3><ol>';
+  r.fixes.forEach(function(line){h+='<li>'+E(line)+'</li>'});
+  h+='</ol>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){h+='<li>'+E(line)+'</li>'});
+  h+='</ul>';
+  h+='<label for="summary">Copyable audit summary</label>';
+  h+='<textarea id="summary" readonly></textarea>';
+  h+='<p><button id="copy" type="button">Copy audit summary</button></p>';
+  $('out').innerHTML=h;
+  $('summary').value=r.summary;
+  $('copy').onclick=copySummary;
+}
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('sample').onclick=function(){fillSample(); render();};
+renderCompare();
+render();
+</script></body></html>
