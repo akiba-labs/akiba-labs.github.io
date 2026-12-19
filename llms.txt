@@ -1,6 +1,12 @@
 # Akiba Labs
 
-> Free, no-signup tools for visiting and living in Japan, plus small founder tools. Educational, not legal advice. Human pages are static (GitHub Pages); the keyless JSON APIs are temporarily offline.
+> Free, no-signup tools for visiting and living in Japan, plus small founder tools. Educational, not legal advice. Human pages are static (GitHub Pages); the keyless JSON APIs and remote MCP server are online.
+
+## For AI agents (MCP)
+
+- MCP endpoint (streamable HTTP, no auth, free, 43 tools): [https://free-agent-tools.vercel.app/mcp](https://free-agent-tools.vercel.app/mcp)
+- Setup & landing page: [https://free-agent-tools.vercel.app](https://free-agent-tools.vercel.app)
+- Full MCP tool catalog: [https://free-agent-tools.vercel.app/llms.txt](https://free-agent-tools.vercel.app/llms.txt)
 
 ## Visiting Japan
 
