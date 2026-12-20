@@ -343,11 +343,11 @@ test("page, hub, sitemap, and llms.txt", () => {
   const cards = index.split('class="card"').length - 1;
   const items = index.split('"@type":"ListItem"').length - 1;
   assert.equal(cards, items);
-  assert.equal(cards, 53);
+  assert.equal(cards, 54);
   assert.ok(index.indexOf("https://akiba-labs.github.io/ai-call-failure-audit/") !== -1);
   assert.ok(index.indexOf('"position":53') !== -1);
-  assert.ok(index.indexOf("Search 53 tools") !== -1);
-  assert.ok(index.indexOf("53 free, no-signup") !== -1);
+  assert.ok(index.indexOf("Search 54 tools") !== -1);
+  assert.ok(index.indexOf("54 free, no-signup") !== -1);
   const dentalSection = index.split("<h2>Dental clinics</h2>")[1].split("<footer>")[0];
   assert.ok(dentalSection.indexOf("https://akiba-labs.github.io/ai-call-failure-audit/") !== -1);
   assert.ok(dentalSection.indexOf("AI Receptionist Call-Log Failure Audit") !== -1);
