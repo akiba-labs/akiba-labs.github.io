@@ -1,0 +1,297 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Insurance Verification Time &amp; Denial-Cost Calculator</title>
+<meta name="description" content="Free calculator: estimate monthly front-desk hours and labor cost for dental insurance eligibility checks and denial rework. Your numbers, a low and high range, and a break-even for a candidate tool. Runs in your browser. Not billing, legal, or HIPAA advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-insurance-check-cost/">
+<meta property="og:title" content="Dental Insurance Verification Time &amp; Denial-Cost Calculator"><meta property="og:description" content="Estimate front-desk hours and labor cost for eligibility checks and denial rework from your own numbers. Low and high range, plus a tool break-even. Free, in your browser."><meta property="og:url" content="https://akiba-labs.github.io/dental-insurance-check-cost/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-insurance-check-cost/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dental Insurance Verification Time and Denial-Cost Calculator: hours, labor cost, and break-even from your own numbers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-insurance-check-cost/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dental Insurance Verification Time & Denial-Cost Calculator","url":"https://akiba-labs.github.io/dental-insurance-check-cost/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Runs locally in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side calculator. A dental clinic enters scheduled patients, the share needing eligibility checks, minutes per check, wage and payroll burden, monthly denials, and rework minutes. Outputs are monthly and annual hours and labor cost, a low and high range, and a break-even for a candidate automation cost. Outputs use only the numbers entered."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is monthly verification time calculated?","acceptedAnswer":{"@type":"Answer","text":"Monthly scheduled patients equal daily scheduled patients times clinic operating days per month. Monthly verifications equal that count times the percent of scheduled patients who need an eligibility or benefits check. Minutes per verification are either an average you enter, or a split: portal share times portal minutes plus the remaining share times payer phone-call minutes. Monthly verification hours equal monthly verifications times minutes per verification, divided by 60. If the percent needing a check is 0, verification hours are 0."}},{"@type":"Question","name":"How is denial-rework cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Monthly denial-rework hours equal monthly insurance-eligibility denials or billing rejections times staff rework minutes per denial, divided by 60. Loaded hourly cost equals the front-desk hourly wage times 1 plus the payroll burden percent divided by 100. Denial-rework cost equals rework hours times that loaded hourly cost. Verification labor uses the same hourly cost. If monthly denials are 0, rework hours and rework cost are 0."}},{"@type":"Question","name":"How is the automation break-even calculated?","acceptedAnswer":{"@type":"Answer","text":"Labor saved equals monthly labor cost times the time-saved percent you enter. Break-even monthly tool cost at that share equals labor saved. Break-even time-saved percent equals the candidate tool monthly cost divided by monthly labor cost, times 100. If labor cost is 0, the time-saved percent is not a number. If that percent is above 100, even saving all of this labor would not cover the tool cost. A lower hour count is not money saved unless those hours are actually reduced or redeployed."}},{"@type":"Question","name":"What do the three workflow tiers mean?","acceptedAnswer":{"@type":"Answer","text":"Portal batch check means staff open each payer portal for the next day's insured patients and write the result on the chart. PMS clearinghouse or EDI 270-271 auto-check means the practice software or clearinghouse sends a 270 eligibility request and stores the 271 response. AI or staff phone follow-up covers breakdowns the portal or the 271 did not answer, and payers that are not on EDI. The checklist is a workflow comparison, not a ranking and not a time study."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer;font-family:inherit}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.mode label{font-weight:400;margin:.35rem 0}
+.mode input{width:auto;margin-right:.4rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+#out:empty{display:none}
+.big{font-size:1.2rem;margin:.35rem 0}
+.err{color:#b00020;font-weight:600}
+.note{background:#fff;border-radius:8px;padding:.6rem .8rem;margin:.6rem 0}
+textarea{width:100%;box-sizing:border-box;min-height:14rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:640px}
+th,td{border-bottom:1px solid #ddd;text-align:left;vertical-align:top;padding:.4rem .45rem}
+th{font-size:.82rem}
+.scroll{overflow-x:auto;margin:.4rem 0 1rem}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+h2{font-size:1.2rem;margin:1.4rem 0 .4rem}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+@media(max-width:560px){.pair{grid-template-columns:1fr}body{margin:1rem auto}}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-insurance-check-cost">Akiba Labs</a> / free tools</p>
+<h1>Dental Insurance Verification Time &amp; Denial-Cost Calculator</h1>
+<p><strong>Answer first:</strong> monthly verification hours = scheduled patients × days open × the share who need a check × minutes per check ÷ 60. Denial-rework hours = monthly denials × rework minutes ÷ 60. Labor cost = those hours × wage × (1 + payroll burden). The low and high ends move only the minute figures, 25% down and 25% up. Numbers already filled in are editable example assumptions so the page is not blank. They are not a survey and not a payer statistic.</p>
+
+<fieldset>
+<legend>Schedule</legend>
+<div class="pair">
+<div>
+<label for="dailyPatients">Daily scheduled patients <span class="ex">editable estimate</span><span class="hint">Patients on the book for one operating day. An example, so you can see the arithmetic.</span></label>
+<input id="dailyPatients" type="number" min="0" step="1" value="20" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="daysPerMonth">Clinic operating days per month <span class="ex">editable estimate</span><span class="hint">Days the clinic is open in the month you want to count. An example, not a calendar rule.</span></label>
+<input id="daysPerMonth" type="number" min="0" step="1" value="20" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+<label for="needsCheckPct">% of scheduled patients needing eligibility / benefits verification <span class="ex">editable estimate</span><span class="hint">The share you actually check before the visit. Use 0 if this month needs no checks. An example, not a payer mix.</span></label>
+<input id="needsCheckPct" type="number" min="0" max="100" step="0.1" value="80" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset class="mode">
+<legend>Minutes per verification</legend>
+<label><input type="radio" name="minuteMode" value="split" checked> Split: portal lookup vs payer phone call</label>
+<label><input type="radio" name="minuteMode" value="average"> Average minutes per verification</label>
+<p class="hint">Use the split if some checks are a portal lookup and some are a phone call. Use the average if you already have one minutes-per-check figure.</p>
+</fieldset>
+
+<div id="splitFields">
+<fieldset>
+<legend>Portal vs phone split</legend>
+<label for="portalSharePct">% of verifications done by portal lookup <span class="ex">editable estimate</span><span class="hint">The rest are treated as payer phone calls. 70 means 70% portal and 30% phone.</span></label>
+<input id="portalSharePct" type="number" min="0" max="100" step="0.1" value="70" inputmode="decimal" autocomplete="off">
+<div class="pair">
+<div>
+<label for="portalMinutes">Minutes per portal lookup <span class="ex">editable estimate</span></label>
+<input id="portalMinutes" type="number" min="0" step="0.1" value="8" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="phoneMinutes">Minutes per payer phone call <span class="ex">editable estimate</span></label>
+<input id="phoneMinutes" type="number" min="0" step="0.1" value="20" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+</div>
+
+<div id="averageFields" hidden>
+<fieldset>
+<legend>Average minutes</legend>
+<label for="averageMinutes">Average manual minutes per verification <span class="ex">editable estimate</span><span class="hint">One figure for a typical check, if you are not splitting portal and phone. The split fields are not used in this mode.</span></label>
+<input id="averageMinutes" type="number" min="0" step="0.1" value="12" inputmode="decimal" autocomplete="off">
+</fieldset>
+</div>
+
+<fieldset>
+<legend>Front-desk labor cost</legend>
+<div class="pair">
+<div>
+<label for="hourlyWage">Front-desk hourly wage (USD) <span class="ex">editable estimate</span><span class="hint">What you pay the person per hour. An example, not a wage survey.</span></label>
+<input id="hourlyWage" type="number" min="0" step="0.01" value="22" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="burdenPct">Payroll burden % <span class="ex">editable estimate</span><span class="hint">Added on top of wages. 25 means wage × 1.25. Your figure, not a published employer burden rate.</span></label>
+<input id="burdenPct" type="number" min="0" step="0.1" value="25" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Denials and rework</legend>
+<label for="monthlyDenials">Monthly insurance-eligibility claim denials / billing rejections <span class="ex">editable estimate</span><span class="hint">Count the denials or rejections you tie to eligibility or benefits. Use 0 if this month has none. An example, not a denial rate.</span></label>
+<input id="monthlyDenials" type="number" min="0" step="1" value="8" inputmode="decimal" autocomplete="off">
+<label for="reworkMinutes">Average staff rework minutes per denial <span class="ex">editable estimate</span><span class="hint">Minutes to pull the chart, recheck eligibility, correct the claim, and resubmit or appeal. An example, not a time study.</span></label>
+<input id="reworkMinutes" type="number" min="0" step="0.1" value="25" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Optional: candidate automation, clearinghouse, or AI verification</legend>
+<p class="hint">Leave the tool cost at 0 if you only want the current hours and labor cost. The time-saved percent is your estimate of how much of this verification and rework time a tool would actually take off the desk.</p>
+<div class="pair">
+<div>
+<label for="toolMonthlyCost">Candidate tool monthly cost (USD) <span class="ex">editable estimate</span><span class="hint">The monthly price as billed. Added as a comparison. Not multiplied by payroll burden. An example, not a price list.</span></label>
+<input id="toolMonthlyCost" type="number" min="0" step="0.01" value="150" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="timeSavedPct">Time-saved % you want to test <span class="ex">editable estimate</span><span class="hint">Used only for break-even. 50 means half of the monthly labor cost. An example, not a vendor claim.</span></label>
+<input id="timeSavedPct" type="number" min="0" max="100" step="0.1" value="50" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<p><button id="reset" type="button">Reset to example assumptions</button></p>
+<div id="out" aria-live="polite"></div>
+
+<h2>How this estimate is built</h2>
+<ul>
+<li>Monthly scheduled patients = daily scheduled patients × clinic operating days per month.</li>
+<li>Monthly verifications = monthly scheduled patients × the percent who need an eligibility or benefits check.</li>
+<li>In split mode, minutes per verification = portal share × portal minutes + phone share × phone minutes. In average mode, minutes per verification is the average you enter.</li>
+<li>Monthly verification hours = monthly verifications × minutes per verification ÷ 60. If the percent needing a check is 0, these hours are 0.</li>
+<li>Monthly denial-rework hours = monthly denials × rework minutes ÷ 60. If monthly denials are 0, these hours are 0.</li>
+<li>Monthly front-desk hours = verification hours + denial-rework hours. Annual hours = monthly hours × 12.</li>
+<li>Loaded hourly cost = hourly wage × (1 + payroll burden ÷ 100). The tool monthly cost is not multiplied by the burden percent.</li>
+<li>Monthly labor cost = monthly front-desk hours × loaded hourly cost. That total is verification labor plus denial-rework cost. Annual cost = monthly cost × 12.</li>
+<li>Low and high change only the minute figures, to 25% below and 25% above. Patient counts, denial counts, wage, and burden stay as entered. This is a plain range, not a statistical confidence interval.</li>
+<li>Labor saved = monthly labor cost × the time-saved percent. Break-even monthly tool cost at that share = labor saved. Break-even time-saved % = tool monthly cost ÷ monthly labor cost × 100. If labor cost is 0, that percent is not a number.</li>
+<li>A lower hour count is not money saved unless those hours are actually reduced or redeployed.</li>
+</ul>
+
+<h2>3-tier verification workflow</h2>
+<p>This checklist compares three ways a dental front desk can check eligibility. It is a workflow comparison, not a ranking, not a price list, and not a time study. Copy the summary below after you calculate, or copy this checklist on its own.</p>
+<div class="scroll">
+<table id="tiers">
+<thead><tr><th>Tier</th><th>What the desk does</th><th>When it still needs a person</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Portal batch check</th><td>Staff open each payer portal for the next day's insured patients and write coverage, remaining benefits, frequency, waiting periods, and deductible on the chart.</td><td>A portal that is down, a plan that is not on that portal, or a result that does not match the chart still needs a follow-up.</td></tr>
+<tr><th scope="row">2. PMS clearinghouse / EDI 270-271 auto-check</th><td>The practice software or clearinghouse sends a 270 eligibility request and stores the 271 response for the batch.</td><td>Inactive, not-found, or incomplete 271 responses, and payers that do not return a usable 271, still need a portal or phone check. A 271 is not a guarantee of payment.</td></tr>
+<tr><th scope="row">3. AI / staff phone follow-up</th><td>A person, or a supervised follow-up, calls for breakdowns the portal or the 271 did not answer, and for non-EDI payers.</td><td>The result still has to be written back to the chart. A phone follow-up covers what EDI did not answer. It does not replace a 271 when the payer already supports EDI.</td></tr>
+</tbody>
+</table>
+</div>
+<ol>
+<li><b>Portal batch check.</b> Print tomorrow's schedule. Check each remaining patient on the payer portal. Flag incomplete results. Write the result on the chart. List payers the portal did not answer.</li>
+<li><b>PMS clearinghouse / EDI 270-271 auto-check.</b> Confirm the software can send a 270 and receive a 271. Batch the next day's insured patients. Review inactive or incomplete 271 responses. Keep a list of payers with no usable 271.</li>
+<li><b>AI / staff phone follow-up for breakdowns and non-EDI payers.</b> Call for every open breakdown. Use a phone check for non-EDI payers and coordination of benefits. Ask the same facts every time. Write the result back before the visit.</li>
+</ol>
+<label for="checklist">Copyable workflow checklist</label>
+<textarea id="checklist" readonly></textarea>
+<p><button id="copyChecklist" type="button">Copy workflow checklist</button></p>
+
+<h2>Common questions</h2>
+<h3>How is monthly verification time calculated?</h3>
+<p>Monthly scheduled patients equal daily scheduled patients times clinic operating days per month. Monthly verifications equal that count times the percent who need a check. Minutes per verification are either an average, or a portal/phone split. Monthly verification hours equal verifications times minutes per check, divided by 60. If the percent needing a check is 0, verification hours are 0.</p>
+<h3>How is denial-rework cost calculated?</h3>
+<p>Monthly denial-rework hours equal monthly denials times rework minutes, divided by 60. Loaded hourly cost equals wage times 1 plus the payroll burden percent divided by 100. Denial-rework cost equals those hours times the loaded hourly cost. If monthly denials are 0, rework cost is 0.</p>
+<h3>How is the automation break-even calculated?</h3>
+<p>Labor saved equals monthly labor cost times the time-saved percent. Break-even monthly tool cost equals labor saved. Break-even time-saved percent equals the tool monthly cost divided by monthly labor cost, times 100. If labor cost is 0, that percent is not a number. A lower hour count is not money saved unless those hours are actually reduced or redeployed.</p>
+<h3>What do the three workflow tiers mean?</h3>
+<p>Portal batch check is a person on each payer portal. EDI 270-271 is an eligibility request and response through the practice software or clearinghouse. Phone follow-up covers breakdowns and non-EDI payers. The checklist is a workflow comparison, not a ranking.</p>
+<h3>Is anything stored?</h3>
+<p>No. The calculation runs in your browser. Nothing is sent or saved.</p>
+
+<p class="next-step"><strong>Next step.</strong> <a href="../first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns a phone check into a one-page report on your after-hours and lunch calls, in 3 business days. It does not run an eligibility check.</p>
+
+<p><small>Related free tools: <a href="../dental-front-desk-cost/">Dental Front-Desk Cost</a>, <a href="../dental-pms-ai-check/">Dental PMS AI-Integration Checker</a>, <a href="../dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>, <a href="../ai-call-failure-audit/">AI Receptionist Call-Log Failure Audit</a>. We also run <a href="../first-ring/">First Ring</a>, a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Educational estimate only.</b> Not billing, legal, or HIPAA compliance advice. The result is arithmetic on the numbers you type. Those numbers are user-entered estimates. It is not a payer rule, not a denial forecast, and not a promise that a tool will cut this time. A 271 or a portal screen is not a guarantee of payment. Nothing is stored or sent. Updated 2026-12-20.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-insurance-check-cost">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above. The 3-tier workflow checklist is on this page without JavaScript.</p></noscript>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function currentMode(){
+  const picked=document.querySelector('input[name="minuteMode"]:checked');
+  return picked?picked.value:'split';
+}
+function syncMode(){
+  const average=currentMode()==='average';
+  $('splitFields').hidden=average;
+  $('averageFields').hidden=!average;
+}
+function readForm(){
+  return {
+    minuteMode:currentMode(),
+    dailyPatients:$('dailyPatients').value,
+    daysPerMonth:$('daysPerMonth').value,
+    needsCheckPct:$('needsCheckPct').value,
+    portalSharePct:$('portalSharePct').value,
+    portalMinutes:$('portalMinutes').value,
+    phoneMinutes:$('phoneMinutes').value,
+    averageMinutes:$('averageMinutes').value,
+    hourlyWage:$('hourlyWage').value,
+    burdenPct:$('burdenPct').value,
+    monthlyDenials:$('monthlyDenials').value,
+    reworkMinutes:$('reworkMinutes').value,
+    toolMonthlyCost:$('toolMonthlyCost').value,
+    timeSavedPct:$('timeSavedPct').value
+  };
+}
+function fillDefaults(){
+  const d=DICC.DEFAULTS;
+  document.querySelector('input[name="minuteMode"][value="'+d.minuteMode+'"]').checked=true;
+  $('dailyPatients').value=d.dailyPatients;
+  $('daysPerMonth').value=d.daysPerMonth;
+  $('needsCheckPct').value=d.needsCheckPct;
+  $('portalSharePct').value=d.portalSharePct;
+  $('portalMinutes').value=d.portalMinutes;
+  $('phoneMinutes').value=d.phoneMinutes;
+  $('averageMinutes').value=d.averageMinutes;
+  $('hourlyWage').value=d.hourlyWage;
+  $('burdenPct').value=d.burdenPct;
+  $('monthlyDenials').value=d.monthlyDenials;
+  $('reworkMinutes').value=d.reworkMinutes;
+  $('toolMonthlyCost').value=d.toolMonthlyCost;
+  $('timeSavedPct').value=d.timeSavedPct;
+}
+function checklistText(){
+  const lines=['Dental insurance verification workflow checklist',''];
+  DICC.WORKFLOW.forEach(function(tier,i){
+    lines.push((i+1)+'. '+tier.title+' — '+tier.summary);
+    tier.steps.forEach(function(step){ lines.push('   - '+step); });
+    lines.push('');
+  });
+  lines.push('Educational workflow comparison only. Not billing, legal, or HIPAA compliance advice.');
+  lines.push('https://akiba-labs.github.io/dental-insurance-check-cost/');
+  return lines.join('\n');
+}
+function copyFrom(id, btnId, idle){
+  const t=$(id);
+  const btn=$(btnId);
+  const done=()=>{btn.textContent='Copied'; setTimeout(()=>{btn.textContent=idle}, 1500)};
+  t.focus();
+  t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{
+      try{document.execCommand('copy')}catch(e){}
+      done();
+    });
+    return;
+  }
+  try{document.execCommand('copy')}catch(e){}
+  done();
+}
+function render(){
+  syncMode();
+  const r=DICC.calc(readForm());
+  if(r.error){
+    $('out').innerHTML='<p class="err">'+E(r.error)+'</p>';
+    return;
+  }
+  let h='<p class="big">'+E(r.sentence)+'</p>';
+  h+='<p>Monthly front-desk hours: <b>'+E(DICC.fmt2(r.totalHours))+'</b> ('+E(DICC.fmt2(r.lowHours))+' to '+E(DICC.fmt2(r.highHours))+'). Annual: <b>'+E(DICC.fmt2(r.annualHours))+'</b> ('+E(DICC.fmt2(r.lowAnnualHours))+' to '+E(DICC.fmt2(r.highAnnualHours))+').</p>';
+  h+='<p>Verification hours: '+E(DICC.fmt2(r.verificationHours))+'. Denial-rework hours: '+E(DICC.fmt2(r.reworkHours))+'.</p>';
+  h+='<p class="big">Monthly labor cost: <b>'+E(DICC.money(r.totalCost))+'</b> ('+E(DICC.money(r.lowCost))+' to '+E(DICC.money(r.highCost))+')</p>';
+  h+='<p>Verification labor: '+E(DICC.money(r.verificationCost))+'. Denial-rework cost: '+E(DICC.money(r.reworkCost))+'. Annual labor cost: <b>'+E(DICC.money(r.annualCost))+'</b> ('+E(DICC.money(r.lowAnnualCost))+' to '+E(DICC.money(r.highAnnualCost))+').</p>';
+  h+='<p>Loaded hourly cost: '+E(DICC.money(r.loadedHourly))+'. Monthly verifications: '+E(DICC.fmtTrim(r.monthlyVerifications))+'. Minutes per verification: '+E(DICC.fmtTrim(r.minutesPerCheck))+'.</p>';
+  h+='<h3>Automation break-even</h3>';
+  h+='<p>At '+E(DICC.fmtTrim(r.timeSavedPct))+'% time saved, labor saved is <b>'+E(DICC.money(r.laborSaved))+'</b> a month. That is the break-even monthly tool cost at this share.</p>';
+  if(r.breakEvenTimeSavedPct==null){
+    h+='<p>Break-even time-saved %: <b>not a number</b>. '+E(r.breakEvenNote)+'</p>';
+  }else{
+    h+='<p>Break-even time-saved % at the entered tool cost of '+E(DICC.money(r.toolMonthlyCost))+': <b>'+E(DICC.fmtTrim(r.breakEvenTimeSavedPct))+'%</b>.</p>';
+    h+='<p>'+E(r.breakEvenNote)+'</p>';
+  }
+  h+='<p>Net monthly at the entered tool cost: <b>'+E(DICC.money(r.netMonthly))+'</b>. Positive means the labor saved at the time-saved share is higher than the tool cost on these numbers.</p>';
+  if(!r.paysBack) h+='<p class="note">On these numbers the entered tool cost does not pay back at the time-saved share you typed.</p>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){ h+='<li>'+E(line)+'</li>'; });
+  h+='</ul>';
+  h+='<label for="summary">Copyable summary</label>';
+  h+='<textarea id="summary" readonly></textarea>';
+  h+='<p><button id="copy" type="button">Copy summary</button></p>';
+  $('out').innerHTML=h;
+  $('summary').value=r.summary;
+  $('copy').onclick=function(){ copyFrom('summary','copy','Copy summary'); };
+}
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('reset').onclick=function(){ fillDefaults(); render(); };
+$('checklist').value=checklistText();
+$('copyChecklist').onclick=function(){ copyFrom('checklist','copyChecklist','Copy workflow checklist'); };
+render();
+</script></body></html>
