@@ -1,0 +1,247 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Hygiene Recall &amp; Unfilled Chair-Time Revenue Calculator</title>
+<meta name="description" content="Free calculator: estimate unfilled hygiene chair-time revenue lost and recoverable recall revenue from overdue patients. Your numbers, a low and high range, and a 3-touch front-desk recall script pack. Runs in your browser. Not legal, financial, or HIPAA advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-recall-revenue-calc/">
+<meta property="og:title" content="Dental Hygiene Recall &amp; Unfilled Chair-Time Revenue Calculator"><meta property="og:description" content="Estimate unfilled hygiene chair-time revenue and recoverable recall revenue from your own numbers. Low and high range, plus a 3-touch recall script pack. Free, in your browser."><meta property="og:url" content="https://akiba-labs.github.io/dental-recall-revenue-calc/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-recall-revenue-calc/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dental Hygiene Recall and Unfilled Chair-Time Revenue Calculator: overdue recall and empty hygiene chairs from your own numbers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-recall-revenue-calc/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dental Hygiene Recall & Unfilled Chair-Time Revenue Calculator","url":"https://akiba-labs.github.io/dental-recall-revenue-calc/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Runs locally in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side calculator. A dental clinic enters active patients, the share overdue for 6-month hygiene recall, hygiene chairs, unfilled hygiene slots per week, hygiene visit value, restorative conversion and case value, and current versus target reactivation rates. Outputs are monthly and annual unfilled chair-time revenue lost, the overdue patient pool, and recoverable hygiene plus downstream restorative revenue, each with a low and high range. Outputs use only the numbers entered."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is unfilled hygiene chair-time revenue calculated?","acceptedAnswer":{"@type":"Answer","text":"Unfilled hygiene slots per month equal average unfilled hygiene slots per week times the weeks counted in a month. Monthly unfilled chair-time revenue lost equals those slots times the average hygiene visit value. Annual figures equal the monthly figures times 12. The low and high ends move only the unfilled slot count, 25% down and 25% up. Hygiene chairs are used only to show unfilled slots per chair. If chairs are 0, that per-chair figure is not a number. If unfilled slots are 0, chair-time revenue lost is 0."}},{"@type":"Question","name":"How is recoverable recall revenue calculated?","acceptedAnswer":{"@type":"Answer","text":"The overdue patient pool equals active patients times the percent overdue for 6-month hygiene recall. The incremental reactivation rate equals the target rate minus the current manual rate, and is not below 0. Incremental recovered patients equal the overdue pool times that incremental rate. Recoverable hygiene revenue equals recovered patients times the hygiene visit value. Recoverable downstream restorative revenue equals recovered patients times the conversion percent times the average restorative case value. Monthly recoverable is that hygiene plus restorative total if the pool is worked this month. Annual recoverable is the monthly figure times 12. The low and high ends move only the incremental reactivation rate, 25% down and 25% up, and never above 100%."}},{"@type":"Question","name":"What do the three recall touches do?","acceptedAnswer":{"@type":"Answer","text":"Touch 1 is a friendly 6-month recall due message, as SMS and as email. Touch 2 is a low-pressure 9-month overdue check-in with an easy reply. Touch 3 is a short last-minute SMS to fill an open hygiene chair. Each message uses placeholders and names no clinical detail. The pack is a copyable template, not a sending system."}},{"@type":"Question","name":"What can go in a recall text?","acceptedAnswer":{"@type":"Answer","text":"Send recall texts only to patients who opted in. Keep SMS to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer;font-family:inherit}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+#out:empty{display:none}
+.big{font-size:1.2rem;margin:.35rem 0}
+.err{color:#b00020;font-weight:600}
+.note{background:#fff;border-radius:8px;padding:.6rem .8rem;margin:.6rem 0}
+.box{margin:.8rem 0;padding:.8rem;border:1px solid #ddd;border-radius:8px;background:#f4f4f4}
+.box h3{margin:.2rem 0 .4rem}
+textarea{width:100%;box-sizing:border-box;min-height:7rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#summary{min-height:14rem}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+h2{font-size:1.2rem;margin:1.4rem 0 .4rem}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+@media(max-width:560px){.pair{grid-template-columns:1fr}body{margin:1rem auto}}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-recall-revenue-calc">Akiba Labs</a> / free tools</p>
+<h1>Dental Hygiene Recall &amp; Unfilled Chair-Time Revenue Calculator</h1>
+<p><strong>Answer first:</strong> monthly unfilled hygiene chair-time revenue lost = unfilled hygiene slots per week × weeks in a month × hygiene visit value. Overdue patient pool = active patients × the overdue percent. Recoverable hygiene + restorative = overdue pool × (target reactivation − current reactivation) × hygiene value, plus that recovered count × conversion percent × restorative case value. The low and high ends move the unfilled slot count, and separately the incremental reactivation rate, 25% down and 25% up. Numbers already filled in are editable example assumptions so the page is not blank. They are not a survey and not a recall statistic.</p>
+
+<fieldset>
+<legend>Active patients and overdue recall</legend>
+<label for="activePatients">Active patients in practice <span class="ex">editable estimate</span><span class="hint">Patients you count as active on the books. An example, so you can see the arithmetic.</span></label>
+<input id="activePatients" type="number" min="0" step="1" value="1500" inputmode="decimal" autocomplete="off">
+<label for="overduePct">% of active patients overdue for 6-month hygiene recall <span class="ex">editable estimate</span><span class="hint">The share you count as past due for a 6-month hygiene visit. Use 0 if none are overdue. An example, not a recall benchmark.</span></label>
+<input id="overduePct" type="number" min="0" max="100" step="0.1" value="25" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Hygiene chairs and unfilled slots</legend>
+<div class="pair">
+<div>
+<label for="hygieneChairs">Hygiene chairs <span class="ex">editable estimate</span><span class="hint">Used only to show unfilled slots per chair. Revenue uses the slot count, not chairs × a guessed capacity.</span></label>
+<input id="hygieneChairs" type="number" min="0" step="1" value="2" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="unfilledSlotsPerWeek">Average unfilled hygiene slots per week <span class="ex">editable estimate</span><span class="hint">Open hygiene slots that went unfilled in a typical week. An example, not a schedule study.</span></label>
+<input id="unfilledSlotsPerWeek" type="number" min="0" step="0.1" value="8" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+<label for="weeksPerMonth">Weeks counted in a month <span class="ex">editable estimate</span><span class="hint">4.33 is a rounded 52 ÷ 12, so a week of unfilled slots can be turned into a month. It is not a recall volume.</span></label>
+<input id="weeksPerMonth" type="number" min="0" step="0.01" value="4.33" inputmode="decimal" autocomplete="off">
+<label for="hygieneValue">Average hygiene visit value (USD) <span class="ex">editable estimate</span><span class="hint">Your figure for one hygiene visit. An example, not a fee schedule.</span></label>
+<input id="hygieneValue" type="number" min="0" step="0.01" value="150" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Downstream restorative</legend>
+<label for="convertPct">% of hygiene visits that convert to diagnosed restorative treatment <span class="ex">editable estimate</span><span class="hint">The share of those hygiene visits you assume lead to diagnosed restorative treatment. An example, not a diagnosis rate.</span></label>
+<input id="convertPct" type="number" min="0" max="100" step="0.1" value="30" inputmode="decimal" autocomplete="off">
+<label for="restorativeValue">Average restorative case value (USD) <span class="ex">editable estimate</span><span class="hint">Your figure for one diagnosed restorative case. An example, not a fee schedule.</span></label>
+<input id="restorativeValue" type="number" min="0" step="0.01" value="400" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Reactivation rates</legend>
+<div class="pair">
+<div>
+<label for="currentRatePct">Current manual reactivation rate (%) <span class="ex">editable estimate</span><span class="hint">The share of the overdue pool you currently get back with the desk process you have now.</span></label>
+<input id="currentRatePct" type="number" min="0" max="100" step="0.1" value="20" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="targetRatePct">Target automated / consistent recall reactivation rate (%) <span class="ex">editable estimate</span><span class="hint">The share you want to test if recall outreach is consistent. An example, not a vendor claim.</span></label>
+<input id="targetRatePct" type="number" min="0" max="100" step="0.1" value="50" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<p><button id="reset" type="button">Reset to example assumptions</button></p>
+<div id="out" aria-live="polite"></div>
+
+<h2>How this estimate is built</h2>
+<ul>
+<li>Overdue patient pool = active patients × the percent overdue for 6-month hygiene recall. That pool is a count of patients currently overdue, not a monthly flow.</li>
+<li>Unfilled hygiene slots per month = average unfilled hygiene slots per week × weeks counted in a month.</li>
+<li>Unfilled slots per chair per week = unfilled slots per week ÷ hygiene chairs. If chairs are 0, that figure is not a number. Revenue uses the slot count, not chairs.</li>
+<li>Monthly unfilled hygiene chair-time revenue lost = unfilled slots per month × average hygiene visit value. Annual = monthly × 12.</li>
+<li>Low and high for chair-time move only the unfilled slot count, to 25% below and 25% above. This is a plain range, not a statistical confidence interval.</li>
+<li>Incremental reactivation rate = target rate − current manual rate, and not below 0. If the target is not above the current rate, incremental recovered patients are 0.</li>
+<li>Incremental recovered patients = overdue pool × incremental reactivation rate.</li>
+<li>Recoverable hygiene revenue = recovered patients × hygiene visit value. Recoverable downstream restorative revenue = recovered patients × conversion percent × restorative case value.</li>
+<li>Monthly recoverable hygiene + restorative = those two amounts added, if the overdue pool is worked this month. Annual = monthly × 12. That assumes a similar overdue pool each month. It is this month times 12, not a forecast.</li>
+<li>Low and high for recoverable revenue move only the incremental reactivation rate, 25% down and 25% up, and never above 100%.</li>
+<li>If recovered patients exceed this month's unfilled slots, the page notes that not every recovered visit can be seated this month. The recoverable figures are not silently reduced.</li>
+<li>Recoverable revenue is not cash until the patient books, keeps the hygiene visit, and any diagnosed restorative treatment is accepted.</li>
+</ul>
+
+<h2>3-Touch Front-Desk Recall Script Pack</h2>
+<p>Copy one message at a time. Replace the placeholders. Do not add a treatment, a tooth, a diagnosis, insurance, or any other clinical detail. These templates are not sent from this page.</p>
+
+<div class="box">
+<h3>Touch 1: 6-month recall due (SMS)</h3>
+<p class="hint">Friendly reminder that a 6-month hygiene visit is due.</p>
+<label for="touch1sms">SMS</label>
+<textarea id="touch1sms" readonly>Hi [First name], this is [Practice name]. You are due for a 6-month hygiene visit. Reply YES or call [phone] to pick a time. Reply STOP to opt out.</textarea>
+<p><button id="copyTouch1sms" type="button">Copy Touch 1 SMS</button></p>
+</div>
+
+<div class="box">
+<h3>Touch 1: 6-month recall due (email)</h3>
+<label for="touch1email">Email</label>
+<textarea id="touch1email" readonly>Subject: Time to book your 6-month hygiene visit
+
+Hi [First name],
+
+This is [Practice name]. Our records show you are due for a 6-month hygiene visit. Reply to this email or call [phone] and we will find a time that works.
+
+If you already booked, you can ignore this note.
+
+[Practice name]
+[phone]</textarea>
+<p><button id="copyTouch1email" type="button">Copy Touch 1 email</button></p>
+</div>
+
+<div class="box">
+<h3>Touch 2: 9-month overdue check-in (SMS)</h3>
+<p class="hint">Low-pressure check-in with an easy reply.</p>
+<label for="touch2sms">SMS</label>
+<textarea id="touch2sms" readonly>Hi [First name], checking in from [Practice name]. If you still want a hygiene visit, reply with a day that works or call [phone]. No pressure. Reply STOP to opt out.</textarea>
+<p><button id="copyTouch2sms" type="button">Copy Touch 2 SMS</button></p>
+</div>
+
+<div class="box">
+<h3>Touch 3: last-minute hygiene chair-fill (SMS)</h3>
+<p class="hint">Short-notice opening. Keep it short.</p>
+<label for="touch3sms">SMS</label>
+<textarea id="touch3sms" readonly>[Practice name]: a hygiene opening just came up [day/time]. Reply YES if you want it, or call [phone]. Reply STOP to opt out.</textarea>
+<p><button id="copyTouch3sms" type="button">Copy Touch 3 SMS</button></p>
+</div>
+
+<div class="note">
+<p><b>HIPAA / TCPA privacy note.</b> Send recall texts only to patients who opted in to messages from the practice. Keep SMS to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. A first name and a general hygiene-visit reminder are enough. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination for your office.</p>
+</div>
+
+<h2>Common questions</h2>
+<h3>How is unfilled hygiene chair-time revenue calculated?</h3>
+<p>Unfilled hygiene slots per month equal average unfilled hygiene slots per week times the weeks counted in a month. Monthly unfilled chair-time revenue lost equals those slots times the average hygiene visit value. Annual figures equal the monthly figures times 12. The low and high ends move only the unfilled slot count, 25% down and 25% up. Hygiene chairs are used only to show unfilled slots per chair. If chairs are 0, that per-chair figure is not a number. If unfilled slots are 0, chair-time revenue lost is 0.</p>
+<h3>How is recoverable recall revenue calculated?</h3>
+<p>The overdue patient pool equals active patients times the percent overdue for 6-month hygiene recall. The incremental reactivation rate equals the target rate minus the current manual rate, and is not below 0. Incremental recovered patients equal the overdue pool times that incremental rate. Recoverable hygiene revenue equals recovered patients times the hygiene visit value. Recoverable downstream restorative revenue equals recovered patients times the conversion percent times the average restorative case value. Monthly recoverable is that hygiene plus restorative total if the pool is worked this month. Annual recoverable is the monthly figure times 12. The low and high ends move only the incremental reactivation rate, 25% down and 25% up, and never above 100%.</p>
+<h3>What do the three recall touches do?</h3>
+<p>Touch 1 is a friendly 6-month recall due message, as SMS and as email. Touch 2 is a low-pressure 9-month overdue check-in with an easy reply. Touch 3 is a short last-minute SMS to fill an open hygiene chair. Each message uses placeholders and names no clinical detail. The pack is a copyable template, not a sending system.</p>
+<h3>What can go in a recall text?</h3>
+<p>Send recall texts only to patients who opted in. Keep SMS to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination.</p>
+<h3>Is anything stored?</h3>
+<p>No. The calculation runs in your browser. Nothing is sent or saved.</p>
+
+<p class="next-step"><strong>Next step.</strong> <a href="../first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns a phone check into a one-page report on your after-hours and lunch calls, in 3 business days. It does not run a recall campaign.</p>
+
+<p><small>Related free tools: <a href="../dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>, <a href="../dental-front-desk-cost/">Dental Front-Desk Cost</a>, <a href="../dental-insurance-check-cost/">Dental Insurance Verification Time &amp; Denial-Cost Calculator</a>, <a href="../ai-call-failure-audit/">AI Receptionist Call-Log Failure Audit</a>. We also run <a href="../first-ring/">First Ring</a>, a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Educational estimate only.</b> Not legal, financial, or HIPAA advice. The result is arithmetic on the numbers you type. Those numbers are user-entered estimates. It is not a recall benchmark, not a production forecast, and not a promise that a higher reactivation rate produces this revenue. Nothing is stored or sent. Updated 2026-12-21.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-recall-revenue-calc">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above. The 3-touch recall scripts are on this page without JavaScript.</p></noscript>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function readForm(){
+  return {
+    activePatients:$('activePatients').value,
+    overduePct:$('overduePct').value,
+    hygieneChairs:$('hygieneChairs').value,
+    unfilledSlotsPerWeek:$('unfilledSlotsPerWeek').value,
+    weeksPerMonth:$('weeksPerMonth').value,
+    hygieneValue:$('hygieneValue').value,
+    convertPct:$('convertPct').value,
+    restorativeValue:$('restorativeValue').value,
+    currentRatePct:$('currentRatePct').value,
+    targetRatePct:$('targetRatePct').value
+  };
+}
+function fillDefaults(){
+  const d=DRRC.DEFAULTS;
+  $('activePatients').value=d.activePatients;
+  $('overduePct').value=d.overduePct;
+  $('hygieneChairs').value=d.hygieneChairs;
+  $('unfilledSlotsPerWeek').value=d.unfilledSlotsPerWeek;
+  $('weeksPerMonth').value=d.weeksPerMonth;
+  $('hygieneValue').value=d.hygieneValue;
+  $('convertPct').value=d.convertPct;
+  $('restorativeValue').value=d.restorativeValue;
+  $('currentRatePct').value=d.currentRatePct;
+  $('targetRatePct').value=d.targetRatePct;
+}
+function copyFrom(id, btnId, idle){
+  const t=$(id);
+  const btn=$(btnId);
+  const done=()=>{btn.textContent='Copied'; setTimeout(()=>{btn.textContent=idle}, 1500)};
+  t.focus();
+  t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{
+      try{document.execCommand('copy')}catch(e){}
+      done();
+    });
+    return;
+  }
+  try{document.execCommand('copy')}catch(e){}
+  done();
+}
+function render(){
+  const r=DRRC.calc(readForm());
+  if(r.error){
+    $('out').innerHTML='<p class="err">'+E(r.error)+'</p>';
+    return;
+  }
+  let h='<p class="big">'+E(r.sentence)+'</p>';
+  h+='<p class="big">Monthly unfilled hygiene chair-time revenue lost: <b>'+E(DRRC.money(r.monthlyChairLost))+'</b> ('+E(DRRC.money(r.lowMonthlyChairLost))+' to '+E(DRRC.money(r.highMonthlyChairLost))+')</p>';
+  h+='<p>Annual unfilled chair-time revenue lost: <b>'+E(DRRC.money(r.annualChairLost))+'</b> ('+E(DRRC.money(r.lowAnnualChairLost))+' to '+E(DRRC.money(r.highAnnualChairLost))+'). Unfilled slots per month: '+E(DRRC.fmt2(r.slotsPerMonth))+'.</p>';
+  h+='<p>Overdue patient pool: <b>'+E(DRRC.fmt2(r.overduePool))+'</b>. Incremental recovered patients: <b>'+E(DRRC.fmt2(r.recoveredPatients))+'</b> ('+E(DRRC.fmt2(r.lowRecoveredPatients))+' to '+E(DRRC.fmt2(r.highRecoveredPatients))+').</p>';
+  h+='<p class="big">Monthly recoverable hygiene + restorative: <b>'+E(DRRC.money(r.monthlyRecoverable))+'</b> ('+E(DRRC.money(r.lowMonthlyRecoverable))+' to '+E(DRRC.money(r.highMonthlyRecoverable))+')</p>';
+  h+='<p>Hygiene: '+E(DRRC.money(r.recoverableHygiene))+'. Downstream restorative: '+E(DRRC.money(r.recoverableRestorative))+'. Annual recoverable: <b>'+E(DRRC.money(r.annualRecoverable))+'</b> ('+E(DRRC.money(r.lowAnnualRecoverable))+' to '+E(DRRC.money(r.highAnnualRecoverable))+').</p>';
+  h+='<p class="note">'+E(r.capacityNote)+'</p>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){ h+='<li>'+E(line)+'</li>'; });
+  h+='</ul>';
+  h+='<label for="summary">Copyable summary</label>';
+  h+='<textarea id="summary" readonly></textarea>';
+  h+='<p><button id="copy" type="button">Copy summary</button></p>';
+  $('out').innerHTML=h;
+  $('summary').value=r.summary;
+  $('copy').onclick=function(){ copyFrom('summary','copy','Copy summary'); };
+}
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('reset').onclick=function(){ fillDefaults(); render(); };
+$('copyTouch1sms').onclick=function(){ copyFrom('touch1sms','copyTouch1sms','Copy Touch 1 SMS'); };
+$('copyTouch1email').onclick=function(){ copyFrom('touch1email','copyTouch1email','Copy Touch 1 email'); };
+$('copyTouch2sms').onclick=function(){ copyFrom('touch2sms','copyTouch2sms','Copy Touch 2 SMS'); };
+$('copyTouch3sms').onclick=function(){ copyFrom('touch3sms','copyTouch3sms','Copy Touch 3 SMS'); };
+render();
+</script></body></html>
