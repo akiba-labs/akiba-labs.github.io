@@ -246,12 +246,12 @@ assert.strictEqual(valueOf("currency"), DMCC.DEFAULTS.currency);
 
 var root = path.join(__dirname, "..");
 var index = fs.readFileSync(path.join(root, "index.html"), "utf8");
-assert.strictEqual(index.split('class="card"').length - 1, 54);
-assert.strictEqual(index.split('"@type":"ListItem"').length - 1, 54);
+assert.strictEqual(index.split('class="card"').length - 1, 55);
+assert.strictEqual(index.split('"@type":"ListItem"').length - 1, 55);
 assert.ok(index.indexOf("https://akiba-labs.github.io/dental-missed-call-cost/") !== -1);
 assert.ok(index.indexOf('"position":48') !== -1);
-assert.ok(index.indexOf("Search 54 tools") !== -1);
-assert.ok(index.indexOf("54 free, no-signup") !== -1);
+assert.ok(index.indexOf("Search 55 tools") !== -1);
+assert.ok(index.indexOf("55 free, no-signup") !== -1);
 assert.ok(index.indexOf("all 47 prefectures") !== -1);
 var sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 assert.ok(sitemap.indexOf("https://akiba-labs.github.io/dental-missed-call-cost/") !== -1);
