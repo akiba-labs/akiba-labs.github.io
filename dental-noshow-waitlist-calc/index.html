@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental No-Show &amp; Cancellation Waitlist Calculator + PTO Coverage Runbook</title>
+<meta name="description" content="Free calculator: estimate lost chair revenue from no-shows and short-notice cancellations, manual waitlist hours, and recoverable revenue if the waitlist fill rate rises. Your numbers, a low and high range, a PTO phone runbook, and 3 chair-fill SMS templates. Runs in your browser. Not legal, financial, or HIPAA advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-noshow-waitlist-calc/">
+<meta property="og:title" content="Dental No-Show &amp; Cancellation Waitlist Calculator + PTO Coverage Runbook"><meta property="og:description" content="Estimate lost chair revenue from no-shows and short-notice cancellations, plus recoverable waitlist revenue, from your own numbers. Low and high range, a PTO runbook, and 3 SMS templates. Free, in your browser."><meta property="og:url" content="https://akiba-labs.github.io/dental-noshow-waitlist-calc/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-noshow-waitlist-calc/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dental No-Show and Cancellation Waitlist Calculator: empty chairs, waitlist hours, and recoverable fill from your own numbers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-noshow-waitlist-calc/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dental No-Show & Cancellation Waitlist Calculator + PTO Coverage Runbook","url":"https://akiba-labs.github.io/dental-noshow-waitlist-calc/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Runs locally in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side calculator. A dental clinic enters weekly appointments, no-show percent, short-notice cancellation percent, appointment value, manual waitlist minutes and fill rate, front-desk wage, and automated SMS waitlist fill rate. Outputs are monthly and annual lost chair revenue, staff callback hours on the manual waitlist, and recoverable revenue if the fill rate rises, each with a low and high range. Outputs use only the numbers entered."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is lost chair revenue from no-shows and cancellations calculated?","acceptedAnswer":{"@type":"Answer","text":"Combined empty-chair rate equals the no-show percent plus the short-notice cancellation percent, and is not above 100%. Empty chair openings per week equal weekly appointments times that combined rate. Openings per month equal openings per week times the weeks counted in a month. Monthly lost chair revenue equals those openings times the appointment value. Annual figures equal the monthly figures times 12. The low and high ends move only the combined empty-chair rate, 25% down and 25% up, and never above 100% or below 0. If weekly appointments are 0, lost chair revenue is 0."}},{"@type":"Question","name":"How are waitlist hours and recoverable revenue calculated?","acceptedAnswer":{"@type":"Answer","text":"Monthly staff callback hours equal openings per month times manual waitlist call minutes per opening, divided by 60. The low and high ends move only the minutes per opening, 25% down and 25% up. Incremental fill rate equals the automated SMS waitlist fill rate minus the manual waitlist fill rate, and is not below 0. Incremental filled openings equal openings per month times that incremental rate. Monthly recoverable revenue equals those openings times the appointment value. Annual recoverable is the monthly figure times 12. The low and high ends move only the incremental fill rate, 25% down and 25% up, and never above 100% or below 0."}},{"@type":"Question","name":"What does the PTO runbook cover?","acceptedAnswer":{"@type":"Answer","text":"The runbook is a copyable template for when one front-desk person is out. It names who covers phones, who runs confirmations, who takes cancellations, and who works the waitlist. It uses placeholders. It is not a staffing schedule and it is not sent from this page."}},{"@type":"Question","name":"What can go in a waitlist text?","acceptedAnswer":{"@type":"Answer","text":"Send waitlist texts only to patients who opted in. Keep SMS to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input,select{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+input[type=checkbox]{width:auto;margin-right:.4rem}
+button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer;font-family:inherit}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+#out:empty{display:none}
+.big{font-size:1.2rem;margin:.35rem 0}
+.err{color:#b00020;font-weight:600}
+.note{background:#fff;border-radius:8px;padding:.6rem .8rem;margin:.6rem 0}
+.box{margin:.8rem 0;padding:.8rem;border:1px solid #ddd;border-radius:8px;background:#f4f4f4}
+.box h3{margin:.2rem 0 .4rem}
+textarea{width:100%;box-sizing:border-box;min-height:7rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#summary{min-height:14rem}
+#runbook{min-height:18rem}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+h2{font-size:1.2rem;margin:1.4rem 0 .4rem}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+.mixoff .mixfields{display:none}
+@media(max-width:560px){.pair{grid-template-columns:1fr}body{margin:1rem auto}}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-noshow-waitlist-calc">Akiba Labs</a> / free tools</p>
+<h1>Dental No-Show &amp; Cancellation Waitlist Calculator + PTO Coverage Runbook</h1>
+<p><strong>Answer first:</strong> monthly lost chair revenue = weekly appointments × (no-show percent + short-notice cancellation percent) × weeks in a month × appointment value. Combined empty-chair rate is not above 100%. Staff callback hours = monthly openings × manual waitlist minutes per opening ÷ 60. Recoverable revenue = monthly openings × (automated fill rate − manual fill rate, not below 0) × appointment value. The low and high ends move one assumption 25% down and 25% up, and never push a rate above 100% or below 0. Numbers already filled in are editable example assumptions so the page is not blank. They are not a survey and not an industry no-show rate.</p>
+
+<fieldset>
+<legend>Weekly appointments and empty chairs</legend>
+<label for="weeklyAppointments">Weekly appointments <span class="ex">editable estimate</span><span class="hint">Appointments on the books in a typical week. An example, so you can see the arithmetic.</span></label>
+<input id="weeklyAppointments" type="number" min="0" step="1" value="80" inputmode="decimal" autocomplete="off">
+<div class="pair">
+<div>
+<label for="noShowPct">No-show percent <span class="ex">editable estimate</span><span class="hint">The share of those weekly appointments that do not arrive. Use 0 if none. An example, not a no-show benchmark.</span></label>
+<input id="noShowPct" type="number" min="0" max="100" step="0.1" value="8" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="shortNoticePct">Short-notice cancellation percent (under 24h) <span class="ex">editable estimate</span><span class="hint">The share cancelled with under 24 hours' notice. Use 0 if none. An example, not a cancellation study.</span></label>
+<input id="shortNoticePct" type="number" min="0" max="100" step="0.1" value="5" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+<label for="weeksPerMonth">Weeks counted in a month <span class="ex">editable estimate</span><span class="hint">4.33 is a rounded 52 ÷ 12, so a week of openings can be turned into a month. It is not an appointment volume.</span></label>
+<input id="weeksPerMonth" type="number" min="0" step="0.01" value="4.33" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset id="valueFields" class="mixoff">
+<legend>Appointment value</legend>
+<label for="avgValue">Average appointment value (USD) <span class="ex">editable estimate</span><span class="hint">Your figure for one appointment. An example, not a fee schedule. Used when the mix below is off.</span></label>
+<input id="avgValue" type="number" min="0" step="0.01" value="200" inputmode="decimal" autocomplete="off">
+<label for="useMix"><input id="useMix" type="checkbox"> Use a hygiene / restorative mix instead of one average value</label>
+<div class="mixfields">
+<label for="hygieneSharePct">Hygiene share of appointments (%) <span class="ex">editable estimate</span><span class="hint">The rest of the mix is treated as restorative. An example, not a production mix.</span></label>
+<input id="hygieneSharePct" type="number" min="0" max="100" step="0.1" value="60" inputmode="decimal" autocomplete="off">
+<div class="pair">
+<div>
+<label for="hygieneValue">Hygiene appointment value (USD) <span class="ex">editable estimate</span></label>
+<input id="hygieneValue" type="number" min="0" step="0.01" value="150" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="restorativeValue">Restorative appointment value (USD) <span class="ex">editable estimate</span></label>
+<input id="restorativeValue" type="number" min="0" step="0.01" value="275" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Manual waitlist</legend>
+<label for="waitlistMinutes">Manual waitlist call minutes per opening <span class="ex">editable estimate</span><span class="hint">Minutes the desk spends calling the waitlist for one opening. An example, not a timed study.</span></label>
+<input id="waitlistMinutes" type="number" min="0" step="0.1" value="8" inputmode="decimal" autocomplete="off">
+<div class="pair">
+<div>
+<label for="manualFillPct">Manual waitlist fill rate (%) <span class="ex">editable estimate</span><span class="hint">The share of openings the current desk process fills from the waitlist.</span></label>
+<input id="manualFillPct" type="number" min="0" max="100" step="0.1" value="30" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="hourlyWage">Front-desk hourly wage (USD) <span class="ex">editable estimate</span><span class="hint">Used only to show labor cost of the callback hours. Wage only, no payroll burden.</span></label>
+<input id="hourlyWage" type="number" min="0" step="0.01" value="22" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Automated SMS waitlist</legend>
+<label for="autoFillPct">Automated SMS waitlist fill rate (%) <span class="ex">editable estimate</span><span class="hint">The share you want to test if openings go out by SMS to opted-in waitlist patients. An example, not a vendor claim.</span></label>
+<input id="autoFillPct" type="number" min="0" max="100" step="0.1" value="55" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<p><button id="reset" type="button">Reset to example assumptions</button></p>
+<div id="out" aria-live="polite"></div>
+
+<h2>How this estimate is built</h2>
+<ul>
+<li>No-show appointments per week = weekly appointments × no-show percent. Short-notice cancellations per week = weekly appointments × short-notice cancellation percent. Short-notice means under 24 hours.</li>
+<li>Combined empty-chair rate = no-show percent + short-notice cancellation percent. If that sum is above 100%, the combined rate is stopped at 100%, so openings cannot exceed weekly appointments.</li>
+<li>Empty chair openings per week = weekly appointments × combined empty-chair rate. Openings per month = openings per week × weeks counted in a month.</li>
+<li>Appointment value is the average you enter, unless the hygiene / restorative mix is on. Mix value = hygiene share × hygiene value + restorative share × restorative value.</li>
+<li>Monthly lost chair revenue = openings per month × appointment value. Annual = monthly × 12.</li>
+<li>Low and high for lost chair revenue move only the combined empty-chair rate, to 25% below and 25% above, and never above 100% or below 0. This is a plain range, not a statistical confidence interval.</li>
+<li>Monthly staff callback hours = openings per month × manual waitlist call minutes per opening ÷ 60. Low and high move only the minutes per opening, 25% down and 25% up.</li>
+<li>Monthly manual waitlist labor cost = those hours × front-desk hourly wage. Wage only. Payroll burden is not added.</li>
+<li>Incremental fill rate = automated SMS fill rate − manual fill rate, and not below 0. If the automated rate is not above the manual rate, incremental filled openings are 0.</li>
+<li>Monthly recoverable revenue = openings per month × incremental fill rate × appointment value. Annual = monthly × 12.</li>
+<li>Low and high for recoverable revenue move only the incremental fill rate, 25% down and 25% up, and never above 100% or below 0.</li>
+<li>Lost chair revenue is the value of empty openings before any waitlist fill. Recoverable revenue is only the extra fill from raising the rate. A filled opening is not cash until the replacement patient books and keeps the visit.</li>
+</ul>
+
+<h2>Front-Desk PTO / Out-of-Office Phone &amp; Cancellation Runbook</h2>
+<p>Copy the runbook and replace the placeholders. It covers who covers phones, confirmations, cancellations, and the waitlist when one front-desk person is out. This template is not sent from this page.</p>
+<div class="box">
+<label for="runbook">Runbook</label>
+<textarea id="runbook" readonly>Front-Desk PTO / Out-of-Office Phone &amp; Cancellation Runbook
+Practice: [Practice name]
+Person out: [Name], [dates]
+Covering person: [Name]
+Backup: [Name]
+
+Phones
+- [Covering person] answers the main line during open hours.
+- If the covering person is already on a call, [Backup] picks up, or the call follows [voicemail / answering path].
+- Check voicemail at [times]. Return calls the same day.
+- After hours: [after-hours path]. Emergencies go to [on-call number]. For a medical emergency, call 911.
+
+Confirmations
+- [Covering person] runs tomorrow's confirmation list by [time].
+- Unconfirmed visits stay on the schedule until the patient cancels or the office policy says otherwise.
+- Log every confirmation result in [PMS / list].
+
+Cancellations
+- Whoever takes a cancellation writes the day, time, chair, and whether it is under 24 hours.
+- Tell the patient the opening will be offered to the waitlist. Do not promise a named replacement patient.
+
+Waitlist
+- [Covering person] works the waitlist for each opening the same day.
+- Call or text only patients who opted in. Keep the message to the minimum necessary: first name, practice name, day and time, and how to reply. No treatment, tooth, diagnosis, or insurance detail.
+- Stop when the chair is filled or the waitlist for that slot is exhausted.
+- If the covering person cannot work the waitlist, [Backup] does it before close.
+
+End of day
+- [Covering person] notes unfilled chairs, messages left, and anything the returning person must finish.</textarea>
+<p><button id="copyRunbook" type="button">Copy PTO runbook</button></p>
+</div>
+
+<h2>3 short-notice chair-fill SMS templates</h2>
+<p>Copy one message at a time. Replace the placeholders. Do not add a treatment, a tooth, a diagnosis, insurance, or any other clinical detail. These templates are not sent from this page.</p>
+
+<div class="box">
+<h3>Same-day chair opening (SMS)</h3>
+<p class="hint">An opening that came up today.</p>
+<label for="smsSameDay">SMS</label>
+<textarea id="smsSameDay" readonly>[Practice name]: a chair opening just came up today at [time]. Reply YES if you want it, or call [phone]. Reply STOP to opt out.</textarea>
+<p><button id="copySmsSameDay" type="button">Copy same-day SMS</button></p>
+</div>
+
+<div class="box">
+<h3>Next-day chair opening (SMS)</h3>
+<p class="hint">An opening for tomorrow.</p>
+<label for="smsNextDay">SMS</label>
+<textarea id="smsNextDay" readonly>Hi [First name], this is [Practice name]. An opening came up tomorrow at [time]. Reply YES if you want it, or call [phone]. Reply STOP to opt out.</textarea>
+<p><button id="copySmsNextDay" type="button">Copy next-day SMS</button></p>
+</div>
+
+<div class="box">
+<h3>Short-notice opening with a reply window (SMS)</h3>
+<p class="hint">A short window to claim the chair.</p>
+<label for="smsShortWindow">SMS</label>
+<textarea id="smsShortWindow" readonly>[Practice name]: we have a short-notice opening [day] at [time]. Reply YES in the next [minutes] if you want it, or call [phone]. Reply STOP to opt out.</textarea>
+<p><button id="copySmsShortWindow" type="button">Copy short-window SMS</button></p>
+</div>
+
+<div class="note">
+<p><b>HIPAA / TCPA privacy note.</b> Send waitlist texts only to patients who opted in to messages from the practice. Keep SMS to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. A first name, the practice name, and a day and time are enough. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination for your office.</p>
+</div>
+
+<h2>Common questions</h2>
+<h3>How is lost chair revenue from no-shows and cancellations calculated?</h3>
+<p>Combined empty-chair rate equals the no-show percent plus the short-notice cancellation percent, and is not above 100%. Empty chair openings per week equal weekly appointments times that combined rate. Openings per month equal openings per week times the weeks counted in a month. Monthly lost chair revenue equals those openings times the appointment value. Annual figures equal the monthly figures times 12. The low and high ends move only the combined empty-chair rate, 25% down and 25% up, and never above 100% or below 0. If weekly appointments are 0, lost chair revenue is 0.</p>
+<h3>How are waitlist hours and recoverable revenue calculated?</h3>
+<p>Monthly staff callback hours equal openings per month times manual waitlist call minutes per opening, divided by 60. The low and high ends move only the minutes per opening, 25% down and 25% up. Incremental fill rate equals the automated SMS waitlist fill rate minus the manual waitlist fill rate, and is not below 0. Incremental filled openings equal openings per month times that incremental rate. Monthly recoverable revenue equals those openings times the appointment value. Annual recoverable is the monthly figure times 12. The low and high ends move only the incremental fill rate, 25% down and 25% up, and never above 100% or below 0.</p>
+<h3>What does the PTO runbook cover?</h3>
+<p>The runbook is a copyable template for when one front-desk person is out. It names who covers phones, who runs confirmations, who takes cancellations, and who works the waitlist. It uses placeholders. It is not a staffing schedule and it is not sent from this page.</p>
+<h3>What can go in a waitlist text?</h3>
+<p>Send waitlist texts only to patients who opted in. Keep SMS to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination.</p>
+<h3>Is anything stored?</h3>
+<p>No. The calculation runs in your browser. Nothing is sent or saved.</p>
+
+<p class="next-step"><strong>Next step.</strong> <a href="../first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns a phone check into a one-page report on your after-hours and lunch calls, in 3 business days. It does not run a waitlist campaign.</p>
+
+<p><small>Related free tools: <a href="../dental-recall-revenue-calc/">Dental Hygiene Recall &amp; Unfilled Chair-Time Revenue Calculator</a>, <a href="../dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>, <a href="../dental-front-desk-cost/">Dental Front-Desk Cost</a>, <a href="../first-ring/">First Ring</a>. We also run First Ring as a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Educational estimate only.</b> Not legal, financial, or HIPAA advice. The result is arithmetic on the numbers you type. Those numbers are user-entered estimates. It is not a no-show benchmark, not a production forecast, and not a promise that a higher waitlist fill rate produces this revenue. Nothing is stored or sent. Updated 2026-12-24.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-noshow-waitlist-calc">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above. The PTO runbook and the 3 SMS templates are on this page without JavaScript.</p></noscript>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function readForm(){
+  return {
+    weeklyAppointments:$('weeklyAppointments').value,
+    noShowPct:$('noShowPct').value,
+    shortNoticePct:$('shortNoticePct').value,
+    avgValue:$('avgValue').value,
+    useMix:$('useMix').checked,
+    hygieneSharePct:$('hygieneSharePct').value,
+    hygieneValue:$('hygieneValue').value,
+    restorativeValue:$('restorativeValue').value,
+    waitlistMinutes:$('waitlistMinutes').value,
+    manualFillPct:$('manualFillPct').value,
+    hourlyWage:$('hourlyWage').value,
+    autoFillPct:$('autoFillPct').value,
+    weeksPerMonth:$('weeksPerMonth').value
+  };
+}
+function fillDefaults(){
+  const d=DNWC.DEFAULTS;
+  $('weeklyAppointments').value=d.weeklyAppointments;
+  $('noShowPct').value=d.noShowPct;
+  $('shortNoticePct').value=d.shortNoticePct;
+  $('avgValue').value=d.avgValue;
+  $('useMix').checked=!!d.useMix;
+  $('hygieneSharePct').value=d.hygieneSharePct;
+  $('hygieneValue').value=d.hygieneValue;
+  $('restorativeValue').value=d.restorativeValue;
+  $('waitlistMinutes').value=d.waitlistMinutes;
+  $('manualFillPct').value=d.manualFillPct;
+  $('hourlyWage').value=d.hourlyWage;
+  $('autoFillPct').value=d.autoFillPct;
+  $('weeksPerMonth').value=d.weeksPerMonth;
+  syncMix();
+}
+function syncMix(){
+  $('valueFields').className=$('useMix').checked?'':'mixoff';
+}
+function copyFrom(id, btnId, idle){
+  const t=$(id);
+  const btn=$(btnId);
+  const done=()=>{btn.textContent='Copied'; setTimeout(()=>{btn.textContent=idle}, 1500)};
+  t.focus();
+  t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{
+      try{document.execCommand('copy')}catch(e){}
+      done();
+    });
+    return;
+  }
+  try{document.execCommand('copy')}catch(e){}
+  done();
+}
+function render(){
+  syncMix();
+  const r=DNWC.calc(readForm());
+  if(r.error){
+    $('out').innerHTML='<p class="err">'+E(r.error)+'</p>';
+    return;
+  }
+  let h='<p class="big">'+E(r.sentence)+'</p>';
+  h+='<p class="big">Monthly lost chair revenue: <b>'+E(DNWC.money(r.monthlyLost))+'</b> ('+E(DNWC.money(r.lowMonthlyLost))+' to '+E(DNWC.money(r.highMonthlyLost))+')</p>';
+  h+='<p>Annual lost chair revenue: <b>'+E(DNWC.money(r.annualLost))+'</b> ('+E(DNWC.money(r.lowAnnualLost))+' to '+E(DNWC.money(r.highAnnualLost))+'). Empty openings per month: '+E(DNWC.fmt2(r.monthlyOpenings))+'.</p>';
+  h+='<p>Monthly staff callback hours on the manual waitlist: <b>'+E(DNWC.fmt2(r.monthlyHours))+'</b> ('+E(DNWC.fmt2(r.lowMonthlyHours))+' to '+E(DNWC.fmt2(r.highMonthlyHours))+'). Annual hours: '+E(DNWC.fmt2(r.annualHours))+'. Monthly labor cost at the wage entered: '+E(DNWC.money(r.monthlyLabor))+'.</p>';
+  h+='<p class="big">Monthly recoverable revenue if fill rises from '+E(DNWC.fmtTrim(r.manualFillPct))+'% to '+E(DNWC.fmtTrim(r.autoFillPct))+'%: <b>'+E(DNWC.money(r.monthlyRecoverable))+'</b> ('+E(DNWC.money(r.lowMonthlyRecoverable))+' to '+E(DNWC.money(r.highMonthlyRecoverable))+')</p>';
+  h+='<p>Incremental fill rate: '+E(DNWC.fmtTrim(r.incrementalFillPct))+'%. Incremental filled openings per month: '+E(DNWC.fmt2(r.incrementalFilled))+'. Annual recoverable: <b>'+E(DNWC.money(r.annualRecoverable))+'</b> ('+E(DNWC.money(r.lowAnnualRecoverable))+' to '+E(DNWC.money(r.highAnnualRecoverable))+').</p>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){ h+='<li>'+E(line)+'</li>'; });
+  h+='</ul>';
+  h+='<label for="summary">Copyable summary</label>';
+  h+='<textarea id="summary" readonly></textarea>';
+  h+='<p><button id="copy" type="button">Copy summary</button></p>';
+  $('out').innerHTML=h;
+  $('summary').value=r.summary;
+}
+$('out').addEventListener('click',function(e){
+  if(e.target && e.target.id==='copy') copyFrom('summary','copy','Copy summary');
+});
+document.body.addEventListener('input',render);
+$('reset').onclick=function(){ fillDefaults(); render(); };
+$('copyRunbook').onclick=function(){ copyFrom('runbook','copyRunbook','Copy PTO runbook'); };
+$('copySmsSameDay').onclick=function(){ copyFrom('smsSameDay','copySmsSameDay','Copy same-day SMS'); };
+$('copySmsNextDay').onclick=function(){ copyFrom('smsNextDay','copySmsNextDay','Copy next-day SMS'); };
+$('copySmsShortWindow').onclick=function(){ copyFrom('smsShortWindow','copySmsShortWindow','Copy short-window SMS'); };
+render();
+</script></body></html>
