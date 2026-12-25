@@ -119,6 +119,10 @@ assert.ok(html.indexOf("no patient details") !== -1);
 assert.ok(html.indexOf("not a guarantee of revenue") !== -1);
 assert.strictEqual(html.indexOf("TODO"), -1);
 assert.ok(html.indexOf("id=\"audit\"") !== -1);
+assert.ok(html.indexOf('href="../dental-holiday-call-planner/"') !== -1);
+assert.ok(html.indexOf('href="../dental-noshow-waitlist-calc/"') !== -1);
+assert.ok(html.indexOf('href="../dental-missed-call-cost/"') !== -1);
+assert.ok(html.indexOf("opens soon") !== -1);
 
 var next = '<p class="next-step"><strong>Next step.</strong> <a href="../first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns this kind of check into a one-page report on your after-hours and lunch calls, in 3 business days.</p>';
 ["dental-missed-call-cost", "dental-front-desk-cost", "ai-receptionist-scorecard", "ai-clinic-check", "review-reply"].forEach(function (dir) {

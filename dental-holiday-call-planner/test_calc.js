@@ -188,6 +188,12 @@ test("page, hub, sitemap, and llms.txt", () => {
   assert.ok(html.indexOf('href="https://akiba-labs.github.io/dental-missed-call-cost/"') !== -1);
   assert.ok(html.indexOf('href="https://akiba-labs.github.io/dental-noshow-waitlist-calc/"') !== -1);
   assert.ok(html.indexOf('href="https://akiba-labs.github.io/first-ring/"') !== -1);
+  const firstRing = fs.readFileSync(path.join(__dirname, "..", "first-ring", "index.html"), "utf8");
+  assert.ok(firstRing.indexOf('href="../dental-holiday-call-planner/"') !== -1);
+  const noshow = fs.readFileSync(path.join(__dirname, "..", "dental-noshow-waitlist-calc", "index.html"), "utf8");
+  assert.ok(noshow.indexOf('href="../dental-holiday-call-planner/"') !== -1);
+  const missed = fs.readFileSync(path.join(__dirname, "..", "dental-missed-call-cost", "index.html"), "utf8");
+  assert.ok(missed.indexOf('href="/dental-holiday-call-planner/"') !== -1);
   assert.ok(html.indexOf("https://akiba-labs.github.io/dental-holiday-call-planner/og.png") !== -1);
   assert.ok(html.indexOf('name="twitter:card"') !== -1);
   assert.ok(html.indexOf('property="og:image"') !== -1);
@@ -255,4 +261,12 @@ test("page, hub, sitemap, and llms.txt", () => {
   const dentalLlms = llms.split("## Dental clinics")[1].split("## Services")[0];
   assert.ok(dentalLlms.indexOf("https://akiba-labs.github.io/dental-holiday-call-planner/") !== -1);
   assert.ok(dentalLlms.indexOf("Missed calls across the closure") !== -1);
+  const euParcelLine = llms.split("\n").find(function (line) {
+    return line.indexOf("https://akiba-labs.github.io/japan-eu-parcel/") !== -1;
+  });
+  assert.ok(euParcelLine);
+  assert.equal(euParcelLine.indexOf("Keyless JSON API + MCP"), -1);
+  assert.ok(euParcelLine.indexOf("browser checker is live on GitHub Pages") !== -1);
+  assert.ok(euParcelLine.indexOf("JSON API and MCP tool are not available") !== -1);
+  assert.ok(euParcelLine.indexOf("Vercel host is down") !== -1);
 });

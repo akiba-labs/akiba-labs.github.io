@@ -200,6 +200,7 @@ assert.ok(html.indexOf("voicemail") !== -1);
 assert.ok(html.indexOf("tally sheet") !== -1);
 assert.ok(html.indexOf("booked new patients") !== -1);
 assert.ok(html.indexOf('href="/ai-receptionist-scorecard/"') !== -1);
+assert.ok(html.indexOf('href="/dental-holiday-call-planner/"') !== -1);
 assert.ok(html.indexOf('href="/first-ring/"') !== -1);
 assert.ok(html.indexOf("example assumption") !== -1);
 assert.ok(html.indexOf("nothing is stored") !== -1 || html.indexOf("Nothing is stored") !== -1);
