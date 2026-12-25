@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Holiday Closure &amp; Year-End Benefits Call Planner</title>
+<meta name="description" content="Free planner: estimate missed calls and missed new-patient value across planned holiday closures, from your own numbers. Coverage checklist for 26 Dec, 28-30 Dec, and the first Monday back. Runs in your browser. Not legal, financial, or HIPAA advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-holiday-call-planner/">
+<meta property="og:title" content="Dental Holiday Closure &amp; Year-End Benefits Call Planner"><meta property="og:description" content="Estimate missed calls and missed new-patient value across planned holiday closures, from your own numbers. Coverage checklist included. Free, in your browser."><meta property="og:url" content="https://akiba-labs.github.io/dental-holiday-call-planner/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-holiday-call-planner/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dental Holiday Closure and Year-End Benefits Call Planner: missed calls and missed new-patient value from your own numbers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-holiday-call-planner/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dental Holiday Closure & Year-End Benefits Call Planner","url":"https://akiba-labs.github.io/dental-holiday-call-planner/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Runs locally in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side planner. A dental clinic enters planned closed weekdays in the holiday window, typical daily calls, after-hours share, new-patient share, booking rate, first-year new-patient value, and whether phones are covered on closed days. Outputs are estimated missed calls across the closure and estimated missed new-patient value, with a low and high range, plus a coverage checklist. Outputs use only the numbers entered."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are missed calls across the closure estimated?","acceptedAnswer":{"@type":"Answer","text":"Closed-day calls equal planned closed weekdays times typical daily calls. After-hours calls on those closed weekdays equal closed-day calls times the after-hours share. If phones are not covered on closed days, missed calls equal closed-day calls. If phones are covered, missed calls equal the after-hours calls on those closed weekdays. If closed weekdays or typical daily calls are 0, missed calls are 0."}},{"@type":"Question","name":"How is missed new-patient value estimated?","acceptedAnswer":{"@type":"Answer","text":"Missed new-patient calls equal missed calls times the new-patient share. Missed new patients equal those calls times the booking rate. Missed new-patient value equals missed new patients times the first-year new-patient value. The low and high ends move only the booking rate, 25% down and 25% up, and never above 100% or below 0."}},{"@type":"Question","name":"What does the coverage checklist include?","acceptedAnswer":{"@type":"Answer","text":"The checklist covers 26 Dec, 28-30 Dec, and the first Monday back. It names who answers phones, who covers lunch, how voicemail is worked, and where emergencies go. It uses placeholders. It is not a staffing schedule and it is not sent from this page."}},{"@type":"Question","name":"Are the Annie figures used as defaults?","acceptedAnswer":{"@type":"Answer","text":"No. Dentistry Today, 8 Dec 2026, reported Annie's Annual Dental Holiday Report. Those published figures are quoted as context, with the source link. They are not defaults for this practice. Every input starts empty. Placeholders are examples of the kind of number to type."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input,select{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+input[type=radio]{width:auto;margin-right:.4rem}
+button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer;font-family:inherit}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+.mode label{font-weight:400;margin:.35rem 0}
+#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+#out:empty{display:none}
+.big{font-size:1.2rem;margin:.35rem 0}
+.err{color:#b00020;font-weight:600}
+.note{background:#fff;border-radius:8px;padding:.6rem .8rem;margin:.6rem 0}
+.box{margin:.8rem 0;padding:.8rem;border:1px solid #ddd;border-radius:8px;background:#f4f4f4}
+.box h3{margin:.2rem 0 .4rem}
+textarea{width:100%;box-sizing:border-box;min-height:7rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#summary{min-height:14rem}
+#checklist{min-height:18rem}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+h2{font-size:1.2rem;margin:1.4rem 0 .4rem}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+@media(max-width:560px){.pair{grid-template-columns:1fr}body{margin:1rem auto}}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-holiday-call-planner">Akiba Labs</a> / free tools</p>
+<h1>Dental Holiday Closure &amp; Year-End Benefits Call Planner</h1>
+<p><strong>Answer first:</strong> closed-day calls = planned closed weekdays × typical daily calls. If phones are not covered on closed days, missed calls across the closure = closed-day calls. If phones are covered, missed calls = closed-day calls × after-hours share. Missed new-patient value = missed calls × new-patient share × booking rate × first-year new-patient value. The low and high ends move only the booking rate, 25% down and 25% up, and never push that rate above 100% or below 0. Fields start empty. Placeholders are examples of the kind of number to type. They are not the Annie figures, and they are not defaults for this practice.</p>
+
+<div class="note">
+<p><b>Published context, not your numbers.</b> Dentistry Today, 8 Dec 2026, reported Annie's Annual Dental Holiday Report. Christmas-week calls were down 27% but concentrated. Friday 26 Dec 2025 volume was 5% above a normal Friday, and 85% of practices still got calls. The week between Christmas and New Year averaged 7 missed calls a day, including 3 from new patients. After-hours share was 22.9% from Thanksgiving week through New Year's week, peaking at 25% in Christmas week. January calls were 18% above normal while schedules were the emptiest. Those figures are published context. They are not defaults for this practice. Source: <a href="https://www.dentistrytoday.com/dental-holiday-report-reveals-when-practices-miss-calls/">Dental Holiday Report Reveals When Practices Miss Calls</a>.</p>
+</div>
+
+<fieldset>
+<legend>Holiday window and typical calls</legend>
+<label for="closedWeekdays">Planned closed weekdays in the holiday window <span class="ex">your number</span><span class="hint">Weekdays you plan to close around Christmas and New Year. Placeholder example: 4. Not a survey figure.</span></label>
+<input id="closedWeekdays" type="number" min="0" step="1" placeholder="e.g. 4" inputmode="decimal" autocomplete="off">
+<label for="typicalDailyCalls">Typical daily calls <span class="ex">your number</span><span class="hint">Calls on a typical weekday when the office is open. Placeholder example: 20. Not a published average.</span></label>
+<input id="typicalDailyCalls" type="number" min="0" step="1" placeholder="e.g. 20" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Call mix and new-patient value</legend>
+<div class="pair">
+<div>
+<label for="afterHoursSharePct">After-hours share (%) <span class="ex">your number</span><span class="hint">The share of a typical day's calls that arrive after hours. Placeholder example: 20. Used when phones are covered on closed days, and shown beside the total either way.</span></label>
+<input id="afterHoursSharePct" type="number" min="0" max="100" step="0.1" placeholder="e.g. 20" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="newPatientSharePct">New-patient share (%) <span class="ex">your number</span><span class="hint">The share of callers who are new patients. Placeholder example: 30.</span></label>
+<input id="newPatientSharePct" type="number" min="0" max="100" step="0.1" placeholder="e.g. 30" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+<div class="pair">
+<div>
+<label for="bookingRatePct">Booking rate (%) <span class="ex">your number</span><span class="hint">The share of new-patient callers you think would book if someone answered. Placeholder example: 50. The low and high ends move this rate by 25% either way.</span></label>
+<input id="bookingRatePct" type="number" min="0" max="100" step="0.1" placeholder="e.g. 50" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="patientValue">First-year new-patient value (USD) <span class="ex">your number</span><span class="hint">Your figure for what a new patient is worth in the first year. Placeholder example: 500. Not a fee schedule.</span></label>
+<input id="patientValue" type="number" min="0" step="0.01" placeholder="e.g. 500" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<fieldset class="mode">
+<legend>Phones on closed days</legend>
+<label><input type="radio" name="phonesCovered" value="yes"> Phones are covered on closed days</label>
+<label><input type="radio" name="phonesCovered" value="no"> Phones are not covered on closed days</label>
+<span class="hint">Covered means someone or a service answers closed-day calls. If covered, this planner still counts the after-hours share as missed. If not covered, every closed-day call is counted as missed.</span>
+</fieldset>
+
+<p><button id="reset" type="button">Clear the form</button></p>
+<div id="out" aria-live="polite"></div>
+
+<h2>How this estimate is built</h2>
+<ul>
+<li>Closed-day calls = planned closed weekdays × typical daily calls.</li>
+<li>After-hours calls on those closed weekdays = closed-day calls × after-hours share.</li>
+<li>If phones are not covered on closed days, missed calls across the closure = closed-day calls. The after-hours share is still shown beside that total.</li>
+<li>If phones are covered on closed days, missed calls across the closure = after-hours calls on those closed weekdays. Coverage is treated as answering the rest.</li>
+<li>Missed new-patient calls = missed calls × new-patient share. Missed new patients = those calls × booking rate.</li>
+<li>Missed new-patient value = missed new patients × first-year new-patient value.</li>
+<li>Low and high move only the booking rate, to 25% below and 25% above, and never above 100% or below 0. This is a plain range, not a statistical confidence interval.</li>
+<li>A missed call is not lost revenue until a new patient would have booked. The booking rate is your assumption about that.</li>
+</ul>
+
+<h2>Coverage checklist: 26 Dec, 28-30 Dec, and the first Monday back</h2>
+<p>Copy the checklist and replace the placeholders. It covers who answers phones on 26 Dec, on 28-30 Dec, and on the first Monday back. This template is not sent from this page.</p>
+<div class="box">
+<label for="checklist">Checklist</label>
+<textarea id="checklist" readonly>Holiday call-coverage checklist
+Practice: [Practice name]
+Holiday window: [dates]
+Who covers phones: [Name]
+Backup: [Name]
+After-hours path: [voicemail / answering path]
+On-call number: [on-call number]
+
+26 Dec
+- Name who answers the main line on 26 Dec, even if the office is closed that day.
+- If nobody is in the office, confirm the closed-day answering path before 26 Dec.
+- Check voicemail at [times] on 26 Dec and return new-patient calls the same day.
+- After hours on 26 Dec: [after-hours path]. Emergencies go to [on-call number]. For a medical emergency, call 911.
+
+28-30 Dec
+- Staff 28, 29, and 30 Dec with a named person on phones during open hours.
+- If the desk is already on a call, [Backup] picks up, or the call follows [voicemail / answering path].
+- Cover the lunch hour on 28-30 Dec. Write who answers while the desk is at lunch.
+- Return missed calls and new-patient messages before close on each of those days.
+- Log every booking, hold, and callback in [PMS / list].
+
+First Monday back
+- Staff the first Monday back with a named person on phones from open to close.
+- Work the voicemail and missed-call list from the closed days first thing that morning.
+- Return new-patient calls before the afternoon schedule fills.
+- Confirm who covers lunch and who covers after hours on that Monday.
+
+End of the holiday window
+- [Covering person] notes unanswered calls, messages left, and anything still to return.</textarea>
+<p><button id="copyChecklist" type="button">Copy coverage checklist</button></p>
+</div>
+
+<div class="note">
+<p><b>HIPAA / TCPA privacy note.</b> Return calls and texts only as your office already does for patients who can be contacted. Keep any message to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination for your office.</p>
+</div>
+
+<h2>Common questions</h2>
+<h3>How are missed calls across the closure estimated?</h3>
+<p>Closed-day calls equal planned closed weekdays times typical daily calls. After-hours calls on those closed weekdays equal closed-day calls times the after-hours share. If phones are not covered on closed days, missed calls equal closed-day calls. If phones are covered, missed calls equal the after-hours calls on those closed weekdays. If closed weekdays or typical daily calls are 0, missed calls are 0.</p>
+<h3>How is missed new-patient value estimated?</h3>
+<p>Missed new-patient calls equal missed calls times the new-patient share. Missed new patients equal those calls times the booking rate. Missed new-patient value equals missed new patients times the first-year new-patient value. The low and high ends move only the booking rate, 25% down and 25% up, and never above 100% or below 0.</p>
+<h3>What does the coverage checklist include?</h3>
+<p>The checklist covers 26 Dec, 28-30 Dec, and the first Monday back. It names who answers phones, who covers lunch, how voicemail is worked, and where emergencies go. It uses placeholders. It is not a staffing schedule and it is not sent from this page.</p>
+<h3>Are the Annie figures used as defaults?</h3>
+<p>No. Dentistry Today, 8 Dec 2026, reported Annie's Annual Dental Holiday Report. Those published figures are quoted as context, with the source link. They are not defaults for this practice. Every input starts empty. Placeholders are examples of the kind of number to type.</p>
+<h3>Is anything stored?</h3>
+<p>No. The calculation runs in your browser. Nothing is sent or saved.</p>
+
+<p class="next-step"><strong>Next step.</strong> <a href="https://akiba-labs.github.io/first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns a phone check into a one-page report on your after-hours and lunch calls, in 3 business days. It does not staff a holiday closure.</p>
+
+<p><small>Related free tools: <a href="https://akiba-labs.github.io/dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>, <a href="https://akiba-labs.github.io/dental-noshow-waitlist-calc/">Dental No-Show &amp; Cancellation Waitlist Calculator</a>, <a href="https://akiba-labs.github.io/first-ring/">First Ring</a>. We also run First Ring as a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Educational estimate only.</b> Not legal, financial, or HIPAA advice. The result is arithmetic on the numbers you type. Those numbers are user-entered estimates. The Annie / Dentistry Today figures on this page are published context, not defaults for this practice. It is not a call-volume forecast and not a promise that covering phones produces this revenue. Nothing is stored or sent. Updated 2026-12-25.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-holiday-call-planner">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above. The coverage checklist is on this page without JavaScript.</p></noscript>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function readForm(){
+  const picked=document.querySelector('input[name="phonesCovered"]:checked');
+  return {
+    closedWeekdays:$('closedWeekdays').value,
+    typicalDailyCalls:$('typicalDailyCalls').value,
+    afterHoursSharePct:$('afterHoursSharePct').value,
+    newPatientSharePct:$('newPatientSharePct').value,
+    bookingRatePct:$('bookingRatePct').value,
+    patientValue:$('patientValue').value,
+    phonesCovered:picked?picked.value:''
+  };
+}
+function copyFrom(id, btnId, idle){
+  const t=$(id);
+  const btn=$(btnId);
+  const done=()=>{btn.textContent='Copied'; setTimeout(()=>{btn.textContent=idle}, 1500)};
+  t.focus();
+  t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{
+      try{document.execCommand('copy')}catch(e){}
+      done();
+    });
+    return;
+  }
+  try{document.execCommand('copy')}catch(e){}
+  done();
+}
+function render(){
+  const r=DHCP.calc(readForm());
+  if(r.error){
+    $('out').innerHTML='<p class="err">'+E(r.error)+'</p>';
+    return;
+  }
+  if(r.incomplete){
+    $('out').innerHTML='<p>Enter your own numbers, and say whether phones are covered on closed days, to see missed calls and missed new-patient value. The Annie figures above are published context, not defaults for this practice.</p>';
+    return;
+  }
+  let h='<p class="big">'+E(r.sentence)+'</p>';
+  h+='<p class="big">Missed calls across the closure: <b>'+E(DHCP.fmt2(r.missedCalls))+'</b></p>';
+  h+='<p>Closed-day calls: '+E(DHCP.fmt2(r.closedDayCalls))+'. After-hours calls on those closed weekdays: '+E(DHCP.fmt2(r.afterHoursCalls))+' ('+E(DHCP.fmtTrim(r.afterHoursSharePct))+'% of closed-day calls).</p>';
+  h+='<p class="big">Missed new-patient value: <b>'+E(DHCP.money(r.missedValue))+'</b> ('+E(DHCP.money(r.lowMissedValue))+' to '+E(DHCP.money(r.highMissedValue))+')</p>';
+  h+='<p>Missed new patients: '+E(DHCP.fmt2(r.missedNewPatients))+' ('+E(DHCP.fmt2(r.lowMissedNewPatients))+' to '+E(DHCP.fmt2(r.highMissedNewPatients))+'). Phones covered on closed days: '+(r.phonesCovered?'yes':'no')+'.</p>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){ h+='<li>'+E(line)+'</li>'; });
+  h+='</ul>';
+  h+='<label for="summary">Copyable summary</label>';
+  h+='<textarea id="summary" readonly></textarea>';
+  h+='<p><button id="copy" type="button">Copy summary</button></p>';
+  $('out').innerHTML=h;
+  $('summary').value=r.summary;
+}
+$('out').addEventListener('click',function(e){
+  if(e.target && e.target.id==='copy') copyFrom('summary','copy','Copy summary');
+});
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('reset').onclick=function(){
+  $('closedWeekdays').value='';
+  $('typicalDailyCalls').value='';
+  $('afterHoursSharePct').value='';
+  $('newPatientSharePct').value='';
+  $('bookingRatePct').value='';
+  $('patientValue').value='';
+  document.querySelectorAll('input[name="phonesCovered"]').forEach(function(el){ el.checked=false; });
+  render();
+};
+$('copyChecklist').onclick=function(){ copyFrom('checklist','copyChecklist','Copy coverage checklist'); };
+render();
+</script></body></html>
