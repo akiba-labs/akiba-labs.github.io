@@ -374,6 +374,7 @@ test("page, hub, sitemap, and llms.txt", () => {
   assert.ok(html.indexOf("not a survey") !== -1);
   assert.ok(html.indexOf('href="../dental-recall-revenue-calc/"') !== -1);
   assert.ok(html.indexOf('href="../dental-missed-call-cost/"') !== -1);
+  assert.ok(html.indexOf('href="../dental-holiday-call-planner/"') !== -1);
   assert.ok(html.indexOf('href="../dental-front-desk-cost/"') !== -1);
   assert.ok(html.indexOf('href="../first-ring/"') !== -1);
   assert.ok(html.indexOf("../first-ring/#audit") !== -1);
@@ -462,6 +463,7 @@ test("page, hub, sitemap, and llms.txt", () => {
   const firstRing = fs.readFileSync(path.join(root, "first-ring", "index.html"), "utf8");
   assert.ok(firstRing.indexOf('href="../dental-noshow-waitlist-calc/"') !== -1);
   assert.ok(firstRing.indexOf('href="../dental-recall-revenue-calc/"') !== -1);
+  assert.ok(firstRing.indexOf('href="../dental-holiday-call-planner/"') !== -1);
   const recall = fs.readFileSync(path.join(root, "dental-recall-revenue-calc", "index.html"), "utf8");
   assert.ok(recall.indexOf('href="../dental-noshow-waitlist-calc/"') !== -1);
 });
