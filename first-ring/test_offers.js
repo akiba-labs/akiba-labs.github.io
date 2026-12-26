@@ -120,6 +120,7 @@ assert.ok(html.indexOf("not a guarantee of revenue") !== -1);
 assert.strictEqual(html.indexOf("TODO"), -1);
 assert.ok(html.indexOf("id=\"audit\"") !== -1);
 assert.ok(html.indexOf('href="../dental-holiday-call-planner/"') !== -1);
+assert.ok(html.indexOf('href="../dental-web-lead-response/"') !== -1);
 assert.ok(html.indexOf('href="../dental-noshow-waitlist-calc/"') !== -1);
 assert.ok(html.indexOf('href="../dental-missed-call-cost/"') !== -1);
 assert.ok(html.indexOf("opens soon") !== -1);
