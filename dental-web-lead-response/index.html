@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overnight Web-Form Lead Response Calculator</title>
+<meta name="description" content="Free calculator: estimate lost new patients and lost first-year value when after-hours dental web-form leads wait until morning for a callback. Your numbers, a low and high range, and a next-morning callback checklist. Runs in your browser. Not legal, financial, or HIPAA advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-web-lead-response/">
+<meta property="og:title" content="Overnight Web-Form Lead Response Calculator"><meta property="og:description" content="Estimate lost new patients and lost first-year value from overnight web-form delay, from your own numbers. Next-morning callback checklist included. Free, in your browser."><meta property="og:url" content="https://akiba-labs.github.io/dental-web-lead-response/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-web-lead-response/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Overnight Web-Form Lead Response Calculator: lost new patients and first-year value from overnight form delay, from your own numbers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-web-lead-response/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Overnight Web-Form Lead Response Calculator","url":"https://akiba-labs.github.io/dental-web-lead-response/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Runs locally in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side calculator. A dental clinic enters after-hours web-form submissions per week, hours until the front desk calls back, the share of those leads that book elsewhere before the callback, the booking rate if the form is answered the same evening, and first-year new-patient value. Outputs are estimated lost new patients per week, per month, and per year from overnight form delay, and estimated lost first-year value, with a low and high range, plus a next-morning callback checklist. Outputs use only the numbers entered. This page is about website contact forms, not unanswered phone calls and not no-show waitlists."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are lost new patients from overnight form delay estimated?","acceptedAnswer":{"@type":"Answer","text":"If hours until the front desk calls back is 0, lost new patients per week are 0. Otherwise lost new patients per week equal after-hours web-form submissions per week times the share that book elsewhere before the callback times the booking rate if the form is answered the same evening. Lost new patients per month equal that weekly count times 4.33. Lost new patients per year equal the monthly count times 12. 4.33 is 52 divided by 12, rounded."}},{"@type":"Question","name":"How is lost first-year value estimated?","acceptedAnswer":{"@type":"Answer","text":"Lost first-year value for a period equals lost new patients for that period times the first-year new-patient value. The low and high ends move only the same-evening booking rate, 25% down and 25% up, and never above 100% or below 0. Hours until callback describe the wait. They are not multiplied a second time."}},{"@type":"Question","name":"How is this different from the missed-call and no-show calculators?","acceptedAnswer":{"@type":"Answer","text":"This page counts after-hours website contact-form leads that wait until morning for a callback. The missed-call calculator counts unanswered phone calls. The no-show waitlist calculator counts empty chairs from no-shows and short-notice cancellations."}},{"@type":"Question","name":"What does the next-morning callback checklist include?","acceptedAnswer":{"@type":"Answer","text":"The checklist names who opens overnight web forms first thing, who calls new-patient leads back, what a short message may include, and where results are logged. It uses placeholders. It is not a staffing schedule and it is not sent from this page."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input,select{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer;font-family:inherit}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+#out:empty{display:none}
+.big{font-size:1.2rem;margin:.35rem 0}
+.err{color:#b00020;font-weight:600}
+.note{background:#fff;border-radius:8px;padding:.6rem .8rem;margin:.6rem 0}
+.box{margin:.8rem 0;padding:.8rem;border:1px solid #ddd;border-radius:8px;background:#f4f4f4}
+.box h3{margin:.2rem 0 .4rem}
+textarea{width:100%;box-sizing:border-box;min-height:7rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#summary{min-height:14rem}
+#checklist{min-height:18rem}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+h2{font-size:1.2rem;margin:1.4rem 0 .4rem}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+@media(max-width:560px){.pair{grid-template-columns:1fr}body{margin:1rem auto}}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-web-lead-response">Akiba Labs</a> / free tools</p>
+<h1>Overnight Web-Form Lead Response Calculator</h1>
+<p><strong>Answer first:</strong> if hours until the front desk calls back is 0, lost new patients per week = 0. Otherwise lost new patients per week = after-hours web-form submissions per week × share that book elsewhere before the callback × booking rate if the form is answered the same evening. Lost new patients per month = that weekly count × 4.33. Lost new patients per year = the monthly count × 12. Lost first-year value = lost new patients × first-year new-patient value. The low and high ends move only the same-evening booking rate, 25% down and 25% up, and never push that rate above 100% or below 0. Fields start empty. Placeholders are examples of the kind of number to type. They are not defaults for this practice. This page is about website contact forms. It is not the phone missed-call calculator and not the no-show waitlist calculator.</p>
+
+<fieldset>
+<legend>Overnight web-form volume and callback wait</legend>
+<label for="submissionsPerWeek">After-hours web-form submissions per week <span class="ex">your number</span><span class="hint">New-patient contact forms that arrive after the office is closed. Placeholder example: 8. Not a survey figure.</span></label>
+<input id="submissionsPerWeek" type="number" min="0" step="1" placeholder="e.g. 8" inputmode="decimal" autocomplete="off">
+<label for="hoursUntilCallback">Hours until the front desk calls back <span class="ex">your number</span><span class="hint">How long those overnight forms typically wait before someone from the desk calls. Placeholder example: 14. If this is 0, lost new patients from delay are 0.</span></label>
+<input id="hoursUntilCallback" type="number" min="0" step="0.1" placeholder="e.g. 14" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Booking assumptions and new-patient value</legend>
+<div class="pair">
+<div>
+<label for="bookElsewherePct">Share that book elsewhere before the callback (%) <span class="ex">your number</span><span class="hint">The share of those overnight form leads you think book another practice before the morning callback. Placeholder example: 40.</span></label>
+<input id="bookElsewherePct" type="number" min="0" max="100" step="0.1" placeholder="e.g. 40" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="bookingRatePct">Booking rate if answered the same evening (%) <span class="ex">your number</span><span class="hint">The share of those form leads you think would book if someone answered the same evening. Placeholder example: 50. The low and high ends move this rate by 25% either way.</span></label>
+<input id="bookingRatePct" type="number" min="0" max="100" step="0.1" placeholder="e.g. 50" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+<label for="patientValue">First-year new-patient value (USD) <span class="ex">your number</span><span class="hint">Your figure for what a new patient is worth in the first year. Placeholder example: 500. Not a fee schedule.</span></label>
+<input id="patientValue" type="number" min="0" step="0.01" placeholder="e.g. 500" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<p><button id="reset" type="button">Clear the form</button></p>
+<div id="out" aria-live="polite"></div>
+
+<h2>How this estimate is built</h2>
+<ul>
+<li>If hours until the front desk calls back is 0, lost new patients per week = 0. There is no overnight delay.</li>
+<li>Otherwise lost new patients per week = after-hours web-form submissions per week × share that book elsewhere before the callback × booking rate if the form is answered the same evening.</li>
+<li>Lost new patients per month = lost new patients per week × 4.33. 4.33 is 52 ÷ 12, rounded. It is not a measured form volume.</li>
+<li>Lost new patients per year = lost new patients per month × 12.</li>
+<li>Lost first-year value for a week, month, or year = lost new patients for that period × first-year new-patient value.</li>
+<li>Hours until callback describe the wait those percentages are about. The share that book elsewhere is the number you entered for that wait. Hours are not multiplied a second time.</li>
+<li>Low and high move only the same-evening booking rate, to 25% below and 25% above, and never above 100% or below 0. This is a plain range, not a statistical confidence interval.</li>
+<li>A lead who books elsewhere is a lost new patient only at the same-evening booking rate you entered. That rate is your assumption about who would have booked if the form had been answered that evening.</li>
+</ul>
+
+<h2>Next-morning callback checklist</h2>
+<p>Copy the checklist and replace the placeholders. It covers who opens overnight web forms first thing, who calls new-patient leads back, and where results are logged. This template is not sent from this page.</p>
+<div class="box">
+<label for="checklist">Checklist</label>
+<textarea id="checklist" readonly>Next-morning web-form callback checklist
+Practice: [Practice name]
+Who works overnight forms: [Name]
+Backup: [Name]
+Form inbox / notification path: [website inbox / email / PMS]
+Callback number: [phone]
+
+Open the list
+- First thing after open, open overnight web-form submissions before the morning schedule fills.
+- Work them in the order they arrived. Write the time each form came in.
+- Separate new-patient forms from existing-patient questions.
+
+Call back
+- Call each overnight new-patient form. If nobody answers, leave a short message: first name, practice name, and the callback number. No treatment, tooth, diagnosis, insurance, or other clinical detail.
+- Offer a same-day or next available new-patient time if the person still wants to book.
+- If the person already booked elsewhere, mark that and stop. Do not keep calling.
+- If the person asks not to be contacted, honor that and stop.
+
+Log and close
+- Log every booking, hold, no-answer, and already-booked-elsewhere result in [PMS / list].
+- Hand unfinished callbacks to [Backup] before lunch if [Name] cannot finish them.
+- Emergencies go to [on-call number]. For a medical emergency, call 911.
+
+End of the morning list
+- [Covering person] notes forms still waiting, messages left, and anything still to return.</textarea>
+<p><button id="copyChecklist" type="button">Copy callback checklist</button></p>
+</div>
+
+<div class="note">
+<p><b>HIPAA / TCPA privacy note.</b> Call or text overnight web-form leads only as your office already does for people who asked to be contacted. Keep any message to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination for your office.</p>
+</div>
+
+<h2>Common questions</h2>
+<h3>How are lost new patients from overnight form delay estimated?</h3>
+<p>If hours until the front desk calls back is 0, lost new patients per week are 0. Otherwise lost new patients per week equal after-hours web-form submissions per week times the share that book elsewhere before the callback times the booking rate if the form is answered the same evening. Lost new patients per month equal that weekly count times 4.33. Lost new patients per year equal the monthly count times 12. 4.33 is 52 divided by 12, rounded.</p>
+<h3>How is lost first-year value estimated?</h3>
+<p>Lost first-year value for a period equals lost new patients for that period times the first-year new-patient value. The low and high ends move only the same-evening booking rate, 25% down and 25% up, and never above 100% or below 0. Hours until callback describe the wait. They are not multiplied a second time.</p>
+<h3>How is this different from the missed-call and no-show calculators?</h3>
+<p>This page counts after-hours website contact-form leads that wait until morning for a callback. The <a href="https://akiba-labs.github.io/dental-missed-call-cost/">missed-call calculator</a> counts unanswered phone calls. The <a href="https://akiba-labs.github.io/dental-noshow-waitlist-calc/">no-show waitlist calculator</a> counts empty chairs from no-shows and short-notice cancellations.</p>
+<h3>What does the next-morning callback checklist include?</h3>
+<p>The checklist names who opens overnight web forms first thing, who calls new-patient leads back, what a short message may include, and where results are logged. It uses placeholders. It is not a staffing schedule and it is not sent from this page.</p>
+<h3>Is anything stored?</h3>
+<p>No. The calculation runs in your browser. Nothing is sent or saved.</p>
+
+<p class="next-step"><strong>Next step.</strong> <a href="https://akiba-labs.github.io/first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns a phone check into a one-page report on your after-hours and lunch calls, in 3 business days. It does not work a website form inbox.</p>
+
+<p><small>Related free tools: <a href="https://akiba-labs.github.io/dental-missed-call-cost/">Dental Missed-Call Cost Calculator</a>, <a href="https://akiba-labs.github.io/first-ring/">First Ring</a>. We also run First Ring as a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Educational estimate only.</b> Not legal, financial, or HIPAA advice. The result is arithmetic on the numbers you type. Those numbers are user-entered estimates. It is not a form-volume forecast and not a promise that answering forms the same evening produces this revenue. Nothing is stored or sent. Updated 2026-12-26.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-web-lead-response">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above. The callback checklist is on this page without JavaScript.</p></noscript>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function readForm(){
+  return {
+    submissionsPerWeek:$('submissionsPerWeek').value,
+    hoursUntilCallback:$('hoursUntilCallback').value,
+    bookElsewherePct:$('bookElsewherePct').value,
+    bookingRatePct:$('bookingRatePct').value,
+    patientValue:$('patientValue').value
+  };
+}
+function copyFrom(id, btnId, idle){
+  const t=$(id);
+  const btn=$(btnId);
+  const done=()=>{btn.textContent='Copied'; setTimeout(()=>{btn.textContent=idle}, 1500)};
+  t.focus();
+  t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{
+      try{document.execCommand('copy')}catch(e){}
+      done();
+    });
+    return;
+  }
+  try{document.execCommand('copy')}catch(e){}
+  done();
+}
+function render(){
+  const r=DWLR.calc(readForm());
+  if(r.error){
+    $('out').innerHTML='<p class="err">'+E(r.error)+'</p>';
+    return;
+  }
+  if(r.incomplete){
+    $('out').innerHTML='<p>Enter your own numbers to see lost new patients and lost first-year value from overnight form delay. Placeholders are examples of the kind of number to type. They are not defaults for this practice.</p>';
+    return;
+  }
+  let h='<p class="big">'+E(r.sentence)+'</p>';
+  h+='<p class="big">Lost new patients per week: <b>'+E(DWLR.fmt2(r.lostWeek))+'</b> ('+E(DWLR.fmt2(r.lowLostWeek))+' to '+E(DWLR.fmt2(r.highLostWeek))+')</p>';
+  h+='<p>Lost new patients per month: <b>'+E(DWLR.fmt2(r.lostMonth))+'</b> ('+E(DWLR.fmt2(r.lowLostMonth))+' to '+E(DWLR.fmt2(r.highLostMonth))+'). Per year: <b>'+E(DWLR.fmt2(r.lostYear))+'</b> ('+E(DWLR.fmt2(r.lowLostYear))+' to '+E(DWLR.fmt2(r.highLostYear))+').</p>';
+  h+='<p class="big">Lost first-year value per month: <b>'+E(DWLR.money(r.valueMonth))+'</b> ('+E(DWLR.money(r.lowValueMonth))+' to '+E(DWLR.money(r.highValueMonth))+')</p>';
+  h+='<p>Lost first-year value per week: '+E(DWLR.money(r.valueWeek))+' ('+E(DWLR.money(r.lowValueWeek))+' to '+E(DWLR.money(r.highValueWeek))+'). Per year: '+E(DWLR.money(r.valueYear))+' ('+E(DWLR.money(r.lowValueYear))+' to '+E(DWLR.money(r.highValueYear))+').</p>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){ h+='<li>'+E(line)+'</li>'; });
+  h+='</ul>';
+  h+='<label for="summary">Copyable summary</label>';
+  h+='<textarea id="summary" readonly></textarea>';
+  h+='<p><button id="copy" type="button">Copy summary</button></p>';
+  $('out').innerHTML=h;
+  $('summary').value=r.summary;
+}
+$('out').addEventListener('click',function(e){
+  if(e.target && e.target.id==='copy') copyFrom('summary','copy','Copy summary');
+});
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('reset').onclick=function(){
+  $('submissionsPerWeek').value='';
+  $('hoursUntilCallback').value='';
+  $('bookElsewherePct').value='';
+  $('bookingRatePct').value='';
+  $('patientValue').value='';
+  render();
+};
+$('copyChecklist').onclick=function(){ copyFrom('checklist','copyChecklist','Copy callback checklist'); };
+render();
+</script></body></html>

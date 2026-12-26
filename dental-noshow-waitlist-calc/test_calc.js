@@ -442,11 +442,11 @@ test("page, hub, sitemap, and llms.txt", () => {
   const cards = index.split('class="card"').length - 1;
   const items = index.split('"@type":"ListItem"').length - 1;
   assert.equal(cards, items);
-  assert.equal(cards, 57);
+  assert.equal(cards, 58);
   assert.ok(index.indexOf("https://akiba-labs.github.io/dental-noshow-waitlist-calc/") !== -1);
   assert.ok(index.indexOf('"position":56') !== -1);
-  assert.ok(index.indexOf("Search 57 tools") !== -1);
-  assert.ok(index.indexOf("57 free, no-signup") !== -1);
+  assert.ok(index.indexOf("Search 58 tools") !== -1);
+  assert.ok(index.indexOf("58 free, no-signup") !== -1);
   const dentalSection = index.split("<h2>Dental clinics</h2>")[1].split("<footer>")[0];
   assert.ok(dentalSection.indexOf("https://akiba-labs.github.io/dental-noshow-waitlist-calc/") !== -1);
   assert.ok(dentalSection.indexOf("Dental No-Show") !== -1);
