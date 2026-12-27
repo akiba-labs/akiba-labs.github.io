@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Unscheduled Treatment Follow-Up Calculator</title>
+<meta name="description" content="Free calculator: estimate unscheduled production and recoverable value before year-end from accepted treatment that was never scheduled. Your numbers and a first-day-back callback checklist. Runs in your browser. Not legal, financial, or HIPAA advice.">
+<link rel="canonical" href="https://akiba-labs.github.io/dental-unscheduled-treatment/">
+<meta property="og:title" content="Dental Unscheduled Treatment Follow-Up Calculator"><meta property="og:description" content="Estimate unscheduled production and recoverable value before year-end from accepted treatment that was never scheduled, from your own numbers. First-day-back callback checklist included. Free, in your browser."><meta property="og:url" content="https://akiba-labs.github.io/dental-unscheduled-treatment/"><meta property="og:type" content="website"><meta property="og:image" content="https://akiba-labs.github.io/dental-unscheduled-treatment/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Dental Unscheduled Treatment Follow-Up Calculator: unscheduled production and recoverable year-end value from your own numbers"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://akiba-labs.github.io/dental-unscheduled-treatment/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Dental Unscheduled Treatment Follow-Up Calculator","url":"https://akiba-labs.github.io/dental-unscheduled-treatment/","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript. Runs locally in the browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free client-side calculator. A dental clinic enters the count of accepted-but-unscheduled treatment plans, the share of those whose benefits expire 31 Dec, the average accepted-treatment value, the current follow-up contact rate, and the share that book after a follow-up. Outputs are estimated unscheduled production and estimated recoverable value before year-end, plus a first-day-back callback checklist. Outputs use only the numbers entered. This page is about accepted treatment that was never scheduled. It is not the hygiene recall calculator and not the holiday closure call planner."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is unscheduled production estimated?","acceptedAnswer":{"@type":"Answer","text":"Estimated unscheduled production equals the count of accepted-but-unscheduled treatment plans times the average accepted-treatment value. If either number is 0, unscheduled production is 0."}},{"@type":"Question","name":"How is recoverable value before year-end estimated?","acceptedAnswer":{"@type":"Answer","text":"Plans whose benefits expire 31 Dec equal accepted-but-unscheduled treatment plans times the share whose benefits expire 31 Dec. Plans not yet contacted equal those year-end plans times 100 percent minus the current follow-up contact rate. Expected bookings equal plans not yet contacted times the share that book after a follow-up. Estimated recoverable value before year-end equals those expected bookings times the average accepted-treatment value. If the expire share, the remaining uncontacted share, the booking share, or the average value is 0, recoverable value is 0."}},{"@type":"Question","name":"How is this different from the recall calculator and the holiday call planner?","acceptedAnswer":{"@type":"Answer","text":"This page counts accepted treatment plans that were never scheduled, especially when remaining insurance benefits expire 31 Dec. The recall calculator counts overdue hygiene. The holiday call planner counts missed calls while the office is closed."}},{"@type":"Question","name":"What does the first-day-back callback checklist include?","acceptedAnswer":{"@type":"Answer","text":"The checklist names who pulls accepted-but-unscheduled treatment plans on the first day back, who calls the year-end list, what a short message may include, and where results are logged. It uses placeholders. It is not a staffing schedule and it is not sent from this page."}},{"@type":"Question","name":"Is anything stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs in your browser. Nothing is sent or saved."}}]}]}</script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.5;color:#222}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input,select{font-size:16px;padding:.4rem;width:100%;box-sizing:border-box;font-family:inherit}
+button{font-size:1rem;padding:.5rem 1rem;margin:.8rem .5rem 0 0;cursor:pointer;font-family:inherit}
+fieldset{border:1px solid #ddd;border-radius:8px;margin:1rem 0;padding:.4rem .8rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.ex{font-weight:400;color:#555;font-size:.85rem}
+.hint{display:block;font-weight:400;color:#555;font-size:.85rem;margin:.15rem 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}
+#out{margin-top:1.2rem;padding:1rem;border-radius:8px;background:#f4f4f4}
+#out:empty{display:none}
+.big{font-size:1.2rem;margin:.35rem 0}
+.err{color:#b00020;font-weight:600}
+.note{background:#fff;border-radius:8px;padding:.6rem .8rem;margin:.6rem 0}
+.box{margin:.8rem 0;padding:.8rem;border:1px solid #ddd;border-radius:8px;background:#f4f4f4}
+.box h3{margin:.2rem 0 .4rem}
+textarea{width:100%;box-sizing:border-box;min-height:7rem;font:inherit;font-size:16px;padding:.4rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#summary{min-height:14rem}
+#checklist{min-height:18rem}
+small{color:#555}
+h1{font-size:1.6rem;line-height:1.25}
+h2{font-size:1.2rem;margin:1.4rem 0 .4rem}
+ul,ol{padding-left:1.2rem}
+li{margin:.35rem 0}
+a{overflow-wrap:anywhere}
+@media(max-width:560px){.pair{grid-template-columns:1fr}body{margin:1rem auto}}
+</style></head><body>
+<p><a href="https://akiba-labs.github.io/?utm_source=dental-unscheduled-treatment">Akiba Labs</a> / free tools</p>
+<h1>Dental Unscheduled Treatment Follow-Up Calculator</h1>
+<p><strong>Answer first:</strong> estimated unscheduled production = accepted-but-unscheduled treatment plans × average accepted-treatment value. Plans whose benefits expire 31 Dec = those plans × the expire share. Plans not yet contacted = year-end plans × (100% − current follow-up contact rate). Expected bookings = plans not yet contacted × share that book after a follow-up. Estimated recoverable value before year-end = expected bookings × average accepted-treatment value. Fields start empty. Placeholders are examples of the kind of number to type. They are not defaults for this practice. This page is about accepted treatment that was never scheduled. It is not the hygiene recall calculator and not the holiday closure call planner.</p>
+
+<fieldset>
+<legend>Accepted treatment that is not yet scheduled</legend>
+<label for="unscheduledPlans">Accepted-but-unscheduled treatment plans <span class="ex">your number</span><span class="hint">Plans the patient accepted that still have no appointment. Placeholder example: 20. Not a survey figure.</span></label>
+<input id="unscheduledPlans" type="number" min="0" step="1" placeholder="e.g. 20" inputmode="decimal" autocomplete="off">
+<label for="expirePct">Share of those whose benefits expire 31 Dec (%) <span class="ex">your number</span><span class="hint">The share of those unscheduled plans you count as having remaining insurance benefits that expire on 31 Dec. Placeholder example: 60.</span></label>
+<input id="expirePct" type="number" min="0" max="100" step="0.1" placeholder="e.g. 60" inputmode="decimal" autocomplete="off">
+<label for="treatmentValue">Average accepted-treatment value (USD) <span class="ex">your number</span><span class="hint">Your figure for the average value of one accepted treatment plan. Placeholder example: 1200. Not a fee schedule.</span></label>
+<input id="treatmentValue" type="number" min="0" step="0.01" placeholder="e.g. 1200" inputmode="decimal" autocomplete="off">
+</fieldset>
+
+<fieldset>
+<legend>Follow-up contact and booking</legend>
+<div class="pair">
+<div>
+<label for="contactRatePct">Current follow-up contact rate (%) <span class="ex">your number</span><span class="hint">The share of the year-end list you already contact. Placeholder example: 40. Recoverable value uses the remaining uncontacted share.</span></label>
+<input id="contactRatePct" type="number" min="0" max="100" step="0.1" placeholder="e.g. 40" inputmode="decimal" autocomplete="off">
+</div>
+<div>
+<label for="bookAfterFollowUpPct">Share that book after a follow-up (%) <span class="ex">your number</span><span class="hint">The share of followed-up plans you think schedule after a callback. Placeholder example: 30.</span></label>
+<input id="bookAfterFollowUpPct" type="number" min="0" max="100" step="0.1" placeholder="e.g. 30" inputmode="decimal" autocomplete="off">
+</div>
+</div>
+</fieldset>
+
+<p><button id="reset" type="button">Clear the form</button></p>
+<div id="out" aria-live="polite"></div>
+
+<h2>How this estimate is built</h2>
+<ul>
+<li>Estimated unscheduled production = accepted-but-unscheduled treatment plans × average accepted-treatment value.</li>
+<li>Plans whose benefits expire 31 Dec = accepted-but-unscheduled treatment plans × share whose benefits expire 31 Dec.</li>
+<li>Year-end expiring production = plans whose benefits expire 31 Dec × average accepted-treatment value.</li>
+<li>Plans not yet contacted = plans whose benefits expire 31 Dec × (100% − current follow-up contact rate).</li>
+<li>Expected bookings if those remaining plans are followed up = plans not yet contacted × share that book after a follow-up.</li>
+<li>Estimated recoverable value before year-end = expected bookings × average accepted-treatment value.</li>
+<li>The current follow-up contact rate is the share of the year-end list you already contact. Recoverable value is the remaining uncontacted share.</li>
+<li>If the plan count, the expire share, the remaining uncontacted share, the booking share, or the average value is 0, the matching output is 0.</li>
+</ul>
+
+<h2>First-day-back callback checklist</h2>
+<p>Copy the checklist and replace the placeholders. It covers who pulls accepted-but-unscheduled treatment plans on the first day back, who calls the year-end list, and where results are logged. This template is not sent from this page.</p>
+<div class="box">
+<label for="checklist">Checklist</label>
+<textarea id="checklist" readonly>First-day-back unscheduled treatment callback checklist
+Practice: [Practice name]
+Who works the list: [Name]
+Backup: [Name]
+List source: [PMS unscheduled treatment report]
+Callback number: [phone]
+Year-end date: 31 Dec
+
+Pull the list
+- First thing on the first day back, pull accepted treatment plans that are not yet scheduled.
+- Mark plans whose remaining insurance benefits expire on 31 Dec. Work those first.
+- Separate plans already contacted from plans not yet contacted.
+
+Call back
+- Call each unscheduled plan on the year-end list. If nobody answers, leave a short message: first name, practice name, and the callback number. No treatment, tooth, diagnosis, insurance, or other clinical detail.
+- Offer a time before 31 Dec if the person still wants to schedule.
+- If the person already scheduled, mark that and stop.
+- If the person asks not to be contacted, honor that and stop.
+
+Log and close
+- Log every booking, hold, no-answer, and already-scheduled result in [PMS / list].
+- Hand unfinished callbacks to [Backup] before lunch if [Name] cannot finish them.
+- Emergencies go to [on-call number]. For a medical emergency, call 911.
+
+End of the first-day list
+- [Covering person] notes plans still waiting, messages left, and anything still to return before 31 Dec.</textarea>
+<p><button id="copyChecklist" type="button">Copy callback checklist</button></p>
+</div>
+
+<div class="note">
+<p><b>HIPAA / TCPA privacy note.</b> Call or text patients about unscheduled treatment only as your office already does for people who can be contacted. Keep any message to the minimum necessary: no treatment, tooth, diagnosis, insurance, or other clinical detail. Honor STOP and other opt-out replies. This page is an educational and operational estimate, not legal, financial, or HIPAA advice, and not a TCPA determination for your office.</p>
+</div>
+
+<h2>Common questions</h2>
+<h3>How is unscheduled production estimated?</h3>
+<p>Estimated unscheduled production equals the count of accepted-but-unscheduled treatment plans times the average accepted-treatment value. If either number is 0, unscheduled production is 0.</p>
+<h3>How is recoverable value before year-end estimated?</h3>
+<p>Plans whose benefits expire 31 Dec equal accepted-but-unscheduled treatment plans times the share whose benefits expire 31 Dec. Plans not yet contacted equal those year-end plans times 100 percent minus the current follow-up contact rate. Expected bookings equal plans not yet contacted times the share that book after a follow-up. Estimated recoverable value before year-end equals those expected bookings times the average accepted-treatment value. If the expire share, the remaining uncontacted share, the booking share, or the average value is 0, recoverable value is 0.</p>
+<h3>How is this different from the recall calculator and the holiday call planner?</h3>
+<p>This page counts accepted treatment plans that were never scheduled, especially when remaining insurance benefits expire 31 Dec. The <a href="https://akiba-labs.github.io/dental-recall-revenue-calc/">recall calculator</a> counts overdue hygiene. The <a href="https://akiba-labs.github.io/dental-holiday-call-planner/">holiday call planner</a> counts missed calls while the office is closed.</p>
+<h3>What does the first-day-back callback checklist include?</h3>
+<p>The checklist names who pulls accepted-but-unscheduled treatment plans on the first day back, who calls the year-end list, what a short message may include, and where results are logged. It uses placeholders. It is not a staffing schedule and it is not sent from this page.</p>
+<h3>Is anything stored?</h3>
+<p>No. The calculation runs in your browser. Nothing is sent or saved.</p>
+
+<p class="next-step"><strong>Next step.</strong> <a href="https://akiba-labs.github.io/first-ring/#audit">See the Front-Desk Missed-Call Audit</a>. It turns a phone check into a one-page report on your after-hours and lunch calls, in 3 business days. It does not work an unscheduled treatment list.</p>
+
+<p><small>Related free tools: <a href="https://akiba-labs.github.io/dental-recall-revenue-calc/">Dental Hygiene Recall &amp; Unfilled Chair-Time Revenue Calculator</a>, <a href="https://akiba-labs.github.io/dental-holiday-call-planner/">Dental Holiday Closure &amp; Year-End Benefits Call Planner</a>, <a href="https://akiba-labs.github.io/first-ring/">First Ring</a>. We also run First Ring as a paid after-hours receptionist for dental practices in Phoenix. This page stays free. No signup.</small></p>
+<p><small><b>Educational estimate only.</b> Not legal, financial, or HIPAA advice. The result is arithmetic on the numbers you type. Those numbers are user-entered estimates. It is not a treatment-acceptance forecast and not a promise that a first-day-back callback produces this revenue. Nothing is stored or sent. Updated 2026-12-27.</small></p>
+<p><small>More free tools: <a href="https://akiba-labs.github.io/?utm_source=dental-unscheduled-treatment">akiba-labs.github.io</a></small></p>
+<noscript><p>Turn on JavaScript to calculate. The math runs only in your browser. Nothing is sent or stored. The formula is written out above. The callback checklist is on this page without JavaScript.</p></noscript>
+<script src="calc.js"></script>
+<script>
+const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function readForm(){
+  return {
+    unscheduledPlans:$('unscheduledPlans').value,
+    expirePct:$('expirePct').value,
+    treatmentValue:$('treatmentValue').value,
+    contactRatePct:$('contactRatePct').value,
+    bookAfterFollowUpPct:$('bookAfterFollowUpPct').value
+  };
+}
+function copyFrom(id, btnId, idle){
+  const t=$(id);
+  const btn=$(btnId);
+  const done=()=>{btn.textContent='Copied'; setTimeout(()=>{btn.textContent=idle}, 1500)};
+  t.focus();
+  t.select();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{
+      try{document.execCommand('copy')}catch(e){}
+      done();
+    });
+    return;
+  }
+  try{document.execCommand('copy')}catch(e){}
+  done();
+}
+function render(){
+  const r=DUTF.calc(readForm());
+  if(r.error){
+    $('out').innerHTML='<p class="err">'+E(r.error)+'</p>';
+    return;
+  }
+  if(r.incomplete){
+    $('out').innerHTML='<p>Enter your own numbers to see unscheduled production and recoverable value before year-end. Placeholders are examples of the kind of number to type. They are not defaults for this practice.</p>';
+    return;
+  }
+  let h='<p class="big">'+E(r.sentence)+'</p>';
+  h+='<p class="big">Estimated unscheduled production: <b>'+E(DUTF.money(r.unscheduledProduction))+'</b></p>';
+  h+='<p class="big">Estimated recoverable value before year-end: <b>'+E(DUTF.money(r.recoverableValue))+'</b></p>';
+  h+='<p>Plans whose benefits expire 31 Dec: '+E(DUTF.fmt2(r.yearEndPlans))+'. Year-end expiring production: '+E(DUTF.money(r.yearEndProduction))+'. Plans not yet contacted: '+E(DUTF.fmt2(r.notYetContacted))+'. Expected bookings if those remaining plans are followed up: '+E(DUTF.fmt2(r.expectedBookings))+'.</p>';
+  h+='<h3>Formula and assumptions, in plain words</h3><ul>';
+  r.plain.forEach(function(line){ h+='<li>'+E(line)+'</li>'; });
+  h+='</ul>';
+  h+='<label for="summary">Copyable summary</label>';
+  h+='<textarea id="summary" readonly></textarea>';
+  h+='<p><button id="copy" type="button">Copy summary</button></p>';
+  $('out').innerHTML=h;
+  $('summary').value=r.summary;
+}
+$('out').addEventListener('click',function(e){
+  if(e.target && e.target.id==='copy') copyFrom('summary','copy','Copy summary');
+});
+document.body.addEventListener('input',render);
+document.body.addEventListener('change',render);
+$('reset').onclick=function(){
+  $('unscheduledPlans').value='';
+  $('expirePct').value='';
+  $('treatmentValue').value='';
+  $('contactRatePct').value='';
+  $('bookAfterFollowUpPct').value='';
+  render();
+};
+$('copyChecklist').onclick=function(){ copyFrom('checklist','copyChecklist','Copy callback checklist'); };
+render();
+</script></body></html>
