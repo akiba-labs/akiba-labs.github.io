@@ -1,0 +1,156 @@
+# Hello
+
+This is Akiba Labs. We publish free, no-signup tools for visiting and living in Japan, plus small founder tools and dental front-desk tools. Everything here is educational. It is not legal, tax, or medical advice.
+
+# Connect
+
+- mcp https://free-agent-tools.vercel.app/mcp Free streamable HTTP MCP server
+
+# Guide
+
+Start at the hub. The same catalog is in llms.txt. The groups below are the ones already listed there.
+
+- [Akiba Labs hub](https://akiba-labs.github.io/): free no-signup tools for visiting and living in Japan, plus founder and dental front-desk tools
+- [llms.txt](https://akiba-labs.github.io/llms.txt): agent catalog of the hub tools
+
+## Visiting Japan
+
+- [Japan Trip Brain](https://akiba-labs.github.io/japan-trip-brain/): travel planner by city, month, and traveler
+- [Japan Tax Free Refund](https://akiba-labs.github.io/japan-tax-free-refund/): tax-free shopping refund checker
+- [Japan Customs Allowance](https://akiba-labs.github.io/japan-customs-allowance/): duty-free allowance checker for arrivals
+- [Japan Luggage](https://akiba-labs.github.io/japan-luggage/): Shinkansen baggage rule and forwarding cost
+- [Japan Driving Check](https://akiba-labs.github.io/japan-driving-check/): whether a foreign license can be used in Japan
+- [Japan Dual Pricing](https://akiba-labs.github.io/japan-dual-pricing/): resident vs visitor prices at tourist sites
+- [Japan Lost Item](https://akiba-labs.github.io/japan-lost-item/): who to contact and what to stop first
+- [Japan Alert Decoder](https://akiba-labs.github.io/japan-alert-decoder/): decoder for Japanese emergency alerts
+- [Kyushu Travel Discount](https://akiba-labs.github.io/kyushu-travel-discount/): Kyushu stay discount calculator
+- [Japan TB Screening](https://akiba-labs.github.io/japan-tb-screening/): pre-entry TB screening checker
+- [Japan Pet Quarantine](https://akiba-labs.github.io/japan-pet-quarantine/): pet import and export date calculator
+- [Japan Intl Postage](https://akiba-labs.github.io/japan-intl-postage/): Japan Post international postage calculator
+- [Japan EU Parcel](https://akiba-labs.github.io/japan-eu-parcel/): sending parcels from Japan to the EU
+- [Japan Disaster Prep](https://akiba-labs.github.io/japan-disaster-prep/): household emergency stockpile checker
+- [Japan Cosplay Rules Check](https://akiba-labs.github.io/cosplay-rules/): trains, streets, events, parks, and props
+- [Japan 2027 Arrival Changes Checker](https://akiba-labs.github.io/japan-2027-arrival/): what changes for visitors in 2026-2027
+
+## Living and working in Japan
+
+- [Japan Visa Fee](https://akiba-labs.github.io/japan-visa-fee/): visa and residence permit fee calculator
+- [Japan Visa Renewal](https://akiba-labs.github.io/japan-visa-renewal/): when to renew a period of stay or residence card
+- [Japan Reentry Check](https://akiba-labs.github.io/japan-reentry-check/): when a foreign resident must be back in Japan
+- [Japan PR Check](https://akiba-labs.github.io/japan-pr-check/): permanent residence guideline checker
+- [Japan HSP Points](https://akiba-labs.github.io/japan-hsp-points/): Highly Skilled Professional points calculator
+- [Japan Graduate Visa](https://akiba-labs.github.io/japan-graduate-visa/): student-to-work visa timing checker
+- [Japan Parttime Check](https://akiba-labs.github.io/japan-parttime-check/): part-time work rules on a Japanese visa
+- [Japan JLPT Check](https://akiba-labs.github.io/japan-jlpt-check/): which JLPT level a status needs
+- [Japan My Number Card Check](https://akiba-labs.github.io/japan-mynumber-card-check/): My Number Card expiry and next steps
+- [Japan Medical Cost Cap](https://akiba-labs.github.io/japan-medical-cost-cap/): high-cost medical expense calculator
+- [Japan Overseas Dependents](https://akiba-labs.github.io/japan-overseas-dependents/): claiming family abroad as dependents
+- [Overseas Dependent Deduction Fact Check](https://akiba-labs.github.io/overseas-dependent-deduction/): 国外扶養控除 eligibility and documents
+- [Japan Leaving Tax](https://akiba-labs.github.io/japan-leaving-tax/): tax and paperwork when leaving Japan
+- [Japan Job Loss](https://akiba-labs.github.io/japan-job-loss/): checker for losing a job in Japan
+- [HSP salary floor check, April 2027 proposed](https://akiba-labs.github.io/hsp-2027/): today vs proposed HSP salary minimums
+- [Savings in Japan by Prefecture](https://akiba-labs.github.io/savings-japan/): how long savings last in each prefecture
+- [What your yen buys now vs 2015](https://akiba-labs.github.io/yen-buying-power/): CPI change for everyday items and wages
+
+## Hotels and short-term rentals
+
+- [House Rules Check](https://akiba-labs.github.io/house-rules-check/): short-term rental house-rule checker
+- [Hotel OTA Calculator](https://akiba-labs.github.io/hotel-ota-calculator/): Booking.com and Expedia commission cost
+
+## Founders, creators and marketers
+
+- [Agent Outbox Check](https://akiba-labs.github.io/agent-outbox-check/): pre-send check for an agent-drafted message
+- [Ads Risk Check](https://akiba-labs.github.io/ads-risk-check/): Google and Meta Ads notice risk card
+- [AI Bottleneck Map](https://akiba-labs.github.io/ai-bottleneck-map/): map of AI infrastructure bottlenecks
+- [Appgate Pack](https://akiba-labs.github.io/appgate-pack/): App Store wrapper precheck
+- [Faceless YT Risk Check](https://akiba-labs.github.io/faceless-yt-risk-check/): faceless YouTube expectation scorecard
+- [Founder Scorecard](https://akiba-labs.github.io/founder-scorecard/): idea, price, cash, and email-list checks
+- [Pitch Roast](https://akiba-labs.github.io/pitch-roast/): startup pitch score and one change
+- [SaaS Bill Cutter](https://akiba-labs.github.io/saas-bill-cutter/): open-source swaps for a SaaS bill
+- [Viral Attention Map](https://akiba-labs.github.io/viral-attention-map/): educational attention board
+
+## Dental clinics
+
+- [Dental Unscheduled Treatment Follow-Up Calculator](https://akiba-labs.github.io/dental-unscheduled-treatment/): accepted treatment that was never scheduled
+- [Overnight Web-Form Lead Response Calculator](https://akiba-labs.github.io/dental-web-lead-response/): after-hours web-form callback delay
+- [Dental Holiday Closure & Year-End Benefits Call Planner](https://akiba-labs.github.io/dental-holiday-call-planner/): missed calls across planned closures
+- [Dental No-Show & Cancellation Waitlist Calculator + PTO Coverage Runbook](https://akiba-labs.github.io/dental-noshow-waitlist-calc/): empty-chair cost and waitlist fill
+- [Dental Hygiene Recall & Unfilled Chair-Time Revenue Calculator](https://akiba-labs.github.io/dental-recall-revenue-calc/): overdue hygiene recall revenue
+- [Dental Insurance Verification Time & Denial-Cost Calculator](https://akiba-labs.github.io/dental-insurance-check-cost/): eligibility-check hours and denial rework
+- [AI Receptionist Call-Log Failure Audit](https://akiba-labs.github.io/ai-call-failure-audit/): AI receptionist call-log failure audit
+- [Dental PMS AI-Integration Checker](https://akiba-labs.github.io/dental-pms-ai-check/): whether an AI receptionist can connect to the PMS
+- [AI Visibility Prompt Test](https://akiba-labs.github.io/ai-visibility-test/): clinic mentions in assistant answers
+- [Dental Front-Desk Cost](https://akiba-labs.github.io/dental-front-desk-cost/): front-desk cost today vs staff plus an AI tool
+- [Dental Review-Request Kit](https://akiba-labs.github.io/dental-review-request-kit/): same Google review ask for every patient
+- [Dental Missed-Call Cost Calculator](https://akiba-labs.github.io/dental-missed-call-cost/): missed new patients from unanswered calls
+- [Review Reply Polisher](https://akiba-labs.github.io/review-reply/): safer Google review replies
+- [AI Clinic Check](https://akiba-labs.github.io/ai-clinic-check/): public signals maps and assistants draw on
+- [AI Receptionist Test-Call Scorecard](https://akiba-labs.github.io/ai-receptionist-scorecard/): scripted test calls for an AI receptionist
+
+## Services
+
+- [First Ring](https://akiba-labs.github.io/first-ring/): after-hours answering and review replies for dental practices
+
+# Map
+
+- https://akiba-labs.github.io/ en
+- https://akiba-labs.github.io/japan-trip-brain/ en
+- https://akiba-labs.github.io/japan-tax-free-refund/ en
+- https://akiba-labs.github.io/japan-customs-allowance/ en
+- https://akiba-labs.github.io/japan-luggage/ en
+- https://akiba-labs.github.io/japan-driving-check/ en
+- https://akiba-labs.github.io/japan-dual-pricing/ en
+- https://akiba-labs.github.io/japan-lost-item/ en
+- https://akiba-labs.github.io/japan-alert-decoder/ en
+- https://akiba-labs.github.io/kyushu-travel-discount/ en
+- https://akiba-labs.github.io/japan-tb-screening/ en
+- https://akiba-labs.github.io/japan-pet-quarantine/ en
+- https://akiba-labs.github.io/japan-intl-postage/ en
+- https://akiba-labs.github.io/japan-eu-parcel/ en
+- https://akiba-labs.github.io/japan-disaster-prep/ en
+- https://akiba-labs.github.io/japan-visa-fee/ en
+- https://akiba-labs.github.io/japan-visa-renewal/ en
+- https://akiba-labs.github.io/japan-reentry-check/ en
+- https://akiba-labs.github.io/japan-pr-check/ en
+- https://akiba-labs.github.io/japan-hsp-points/ en
+- https://akiba-labs.github.io/japan-graduate-visa/ en
+- https://akiba-labs.github.io/japan-parttime-check/ en
+- https://akiba-labs.github.io/japan-jlpt-check/ en
+- https://akiba-labs.github.io/japan-mynumber-card-check/ en
+- https://akiba-labs.github.io/japan-medical-cost-cap/ en
+- https://akiba-labs.github.io/japan-overseas-dependents/ en
+- https://akiba-labs.github.io/japan-leaving-tax/ en
+- https://akiba-labs.github.io/japan-job-loss/ en
+- https://akiba-labs.github.io/house-rules-check/ en
+- https://akiba-labs.github.io/hotel-ota-calculator/ en
+- https://akiba-labs.github.io/ads-risk-check/ en
+- https://akiba-labs.github.io/ai-bottleneck-map/ en
+- https://akiba-labs.github.io/appgate-pack/ en
+- https://akiba-labs.github.io/faceless-yt-risk-check/ en
+- https://akiba-labs.github.io/founder-scorecard/ en
+- https://akiba-labs.github.io/pitch-roast/ en
+- https://akiba-labs.github.io/saas-bill-cutter/ en
+- https://akiba-labs.github.io/viral-attention-map/ en
+- https://akiba-labs.github.io/hsp-2027/ 2026-12-05 en
+- https://akiba-labs.github.io/review-reply/ 2026-12-06 en
+- https://akiba-labs.github.io/ai-clinic-check/ 2026-12-07 en
+- https://akiba-labs.github.io/cosplay-rules/ 2026-12-08 en
+- https://akiba-labs.github.io/first-ring/ 2026-12-15 en
+- https://akiba-labs.github.io/savings-japan/ 2026-12-09 en
+- https://akiba-labs.github.io/japan-2027-arrival/ 2026-12-10 en
+- https://akiba-labs.github.io/agent-outbox-check/ 2026-12-11 en
+- https://akiba-labs.github.io/yen-buying-power/ 2026-12-12 en
+- https://akiba-labs.github.io/ai-receptionist-scorecard/ 2026-12-13 en
+- https://akiba-labs.github.io/overseas-dependent-deduction/ 2026-12-14 en
+- https://akiba-labs.github.io/dental-missed-call-cost/ 2026-12-15 en
+- https://akiba-labs.github.io/dental-review-request-kit/ 2026-12-15 en
+- https://akiba-labs.github.io/dental-front-desk-cost/ 2026-12-17 en
+- https://akiba-labs.github.io/ai-visibility-test/ 2026-12-17 en
+- https://akiba-labs.github.io/dental-pms-ai-check/ 2026-12-18 en
+- https://akiba-labs.github.io/ai-call-failure-audit/ 2026-12-19 en
+- https://akiba-labs.github.io/dental-insurance-check-cost/ 2026-12-20 en
+- https://akiba-labs.github.io/dental-recall-revenue-calc/ 2026-12-21 en
+- https://akiba-labs.github.io/dental-noshow-waitlist-calc/ 2026-12-24 en
+- https://akiba-labs.github.io/dental-holiday-call-planner/ 2026-12-25 en
+- https://akiba-labs.github.io/dental-web-lead-response/ 2026-12-26 en
+- https://akiba-labs.github.io/dental-unscheduled-treatment/ 2026-12-27 en
